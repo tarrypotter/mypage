@@ -1,321 +1,58 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta
-name="viewport"
-content="width=device-width, initial-scale=1, shrink-to-fit=no"
-/>
-<link
-href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
-rel="stylesheet"
-integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
-crossorigin="anonymous"
-/>
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-<script
-src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
-integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
-crossorigin="anonymous"
-></script>
-<title>스파르타 피디아</title>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
-<script src="prac.js"></script>
-<script src="mise.js"></script>
-<link
-href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap"
-rel="stylesheet"
-/>
-<style>
-* {
-font-family: "Gowun Dodum", sans-serif;
-}
-.mytitle {
-width: 100%;
-height: 250px;
-background-image: linear-gradient(
-0deg,
-rgba(0, 0, 0, 0.5),
-rgba(0, 0, 0, 0.5)
-),
-url("https://movie-phinf.pstatic.net/20210715_95/1626338192428gTnJl_JPEG/movie_image.jpg");
-background-position: center;
-background-size: cover;
-color: blue;
-display: flex;
-flex-direction: column;
-align-items: center;
-justify-content: center;
-}
-.mytitle > button {
-width: 200px;
-height: 50px;
-background-color: transparent;
-color: blue;
-border-radius: 50px;
-border: 1px solid blueviolet;
-margin-top: 10px;
-}
-.mytitle > button:hover {
-border: 2px solid red;
-}
-.mycomment {
-color: gray;
-}
-.mycards {
-margin: 20px auto 0px auto;
-width: 95%;
-max-width: 1200px;
-}
-.mypost {
-width: 95%;
-max-width: 500px;
-margin: 20px auto 0px auto;
-padding: 20px;
-box-shadow: 0px 0px 3px 0px blue;
-}
-.mybtns {
-display: flex;
-flex-direction: row;
-align-items: center;
-justify-content: center;
-margin-top: 20px;
-}
-.mybtns > button {
-margin-right: 10px;
-}
-</style>
-<script>
-$(document).ready(function() {
-fetch("http://spartacodingclub.shop/sparta_api/weather/seoul")
-.then(res => res.json())
-.then(data => {
-// console.log(data)
-let temp = data['temp']
-$('#temp').text(temp)
-})
-})
-</script>
-</head>
-<body>
-    
+<html>
+    <head>
+        <title>자바스크립트 문법 연습하기!</title>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    </head>
+    <style>
+        .button-part {
+            display: flex;
+            height: 50px;
+        }
+    </style>
+    <script>
+        function checkResult(){
+          let a  = ['사과','배','감','귤']  
+          $('#q1').text(a[1])
+          $('#q1').css('font-size','25px')
+          $('#q1').css('color','red')
 
-    <div class="mytitle">
-    <h1>내 생애 최고의 영화들</h1>
-    <div>현재 서울의 날씨 : <span id="temp">20</span>도</div>
-    <button>영화 기록하기</button>
-    </div>
-    <div class="mypost">
-    <div class="form-floating mb-3">
-    <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
-    <label for="floatingInput">영화URL</label>
-    </div>
-    <div class="input-group mb-3">
-    <label class="input-group-text" for="inputGroupSelect01">별점</label>
-    <select class="form-select" id="inputGroupSelect01">
-    <option selected>-- 선택하기 --</option>
-    <option value="1">⭐</option>
-    <option value="2">⭐⭐</option>
-    <option value="3">⭐⭐⭐</option>
-    <option value="4">⭐⭐⭐⭐</option>
-    <option value="5">⭐⭐⭐⭐⭐</option>
-    </select>
-    </div>
-    <div class="form-floating">
-    <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea2"
-    style="height: 100px"></textarea>
-<label for="floatingTextarea2">코멘트</label>
-</div>
-<div class="mybtns">
-<button type="button" class="btn btn-info">기록하기</button>
-<button type="button" class="btn btn-outline-info">닫기</button>
-</div>
-
- <!-- Carousel -->
- <div id="demo" class="carousel slide" data-bs-ride="carousel">
-
-    <!-- Indicators/dots -->
-    <div class="carousel-indicators">
-      <button type="button" data-bs-target="#demo" data-bs-slide-to="0" class="active"></button>
-      <button type="button" data-bs-target="#demo" data-bs-slide-to="1"></button>
-      <button type="button" data-bs-target="#demo" data-bs-slide-to="2"></button>
-    </div>
-    
-    <!-- The slideshow/carousel -->
-    <div class="carousel-inner">
-      <div class="carousel-item active">
-        <img src="https://images2.alphacoders.com/982/982248.jpg" alt="curry" class="d-block" style="width:100% ">
-      </div>
-      <div class="carousel-item">
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZTqxxeR5OPr_er9Gufj9BlLPkprEwH1WK2g&usqp=CAU" alt="son" class="d-block" style="width:100%">
-      </div>
-      <div class="carousel-item">
-        <img src="data:image/jpeg;base64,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" alt="gugugu!" class="d-block" style="width:100%  ">
-      </div>
-    </div>
-    
-    <!-- Left and right controls/icons -->
-    <button class="carousel-control-prev" type="button" data-bs-target="#demo" data-bs-slide="prev">
-      <span class="carousel-control-prev-icon"></span>
-    </button>
-    <button class="carousel-control-next" type="button" data-bs-target="#demo" data-bs-slide="next">
-      <span class="carousel-control-next-icon"></span>
-    </button>
-  </div>
-</div>
-
-<div class="mycards">
-<div class="row row-cols-1 row-cols-md-4 g-4">
-<div class="col">
-<div class="card h-100">
-<img
-src="https://t1.daumcdn.net/movie/c494327481c5901de5735d2cc75a351d8ff418f0"
-class="card-img-top"
-alt="..."
-/>
-<div class="card-body">
-<h5 class="card-title">스페이스 잼</h5>
-<p class="card-text">실제 NBA선수인 르브론 제임스가 출현하는 영화 .</p>
-<p>⭐⭐⭐</p>
-<p class="mycomment">정보만 알고 보지 않아서 3개.</p>
-</div>
-</div>
-</div>
-<div class="col">
-<div class="card h-100">
-<img
-src="https://upload.wikimedia.org/wikipedia/ko/c/ce/%EB%8D%94_%ED%8D%BC%EC%8A%A4%ED%8A%B8_%EC%8A%AC%EB%9E%A8%EB%8D%A9%ED%81%AC_%ED%8F%AC%EC%8A%A4%ED%84%B0.jpg"
-class="card-img-top"
-alt="..."
-/>
-<div class="card-body">
-<h5 class="card-title">슬램덩크 영화</h5>
-<p class="card-text">슬램덩크 만화 기반 영화.</p>
-<p>⭐⭐⭐⭐⭐</p>
-<p class="mycomment">슬램덩크를 좋아하는 사람으로써 만족.</p>
-</div>
-</div>
-</div>
-<div class="col">
-<div class="card h-100">
-<img
-src="https://www.ilec.go.kr/UpFiles/Fboard_37/%ED%95%B4%EB%A6%AC%ED%8F%AC%ED%84%B0%EC%99%80%20%EC%A3%BD%EC%9D%8C%EC%9D%98%20%EC%84%B1%EB%AC%BC2.jpg"
-class="card-img-top"
-alt="..."
-/>
-<div class="card-body">
-<h5 class="card-title">해리포터 죽음의 성물</h5>
-<p class="card-text">교수직을 거부당하자 학교정복을 시도하는 빌런을 막는 이야기.</p>
-<p>⭐⭐⭐⭐⭐</p>
-<p class="mycomment">해리포터는 그냥 명작이다 무슨말이 필요한가.</p>
-</div>
-</div>
-</div>
-<div class="col">
-    <div class="card h-100">
-    <img
-    src="https://t1.daumcdn.net/cfile/24362D44542A35C934"
-    class="card-img-top"
-    alt="..."
-    />
-    <div class="card-body">
-    <h5 class="card-title">애나벨 1</h5>
-    <p class="card-text">인형 따위가 관심 받고 싶어서 난리를 치는데 사람이 안 받아 주니 깐  사람에게 화풀이 하는 인형의 관종 짓  을 그려낸 영화!.</p>
-    <p>⭐⭐⭐⭐⭐</p>
-    <p class="mycomment">관종으로 표현해서 그렇지만 이것은 명작이다.</p>
-    </div>
-
-    
-    
-    </div>
-    </div>
-    </div>
-    </div>
-
-    <div class="mycards">
-      <div class="row row-cols-1 row-cols-md-4 g-4">
-      <div class="col">
-      <div class="card h-100">
-      <img
-      src="https://upload.wikimedia.org/wikipedia/ko/2/29/%EC%BF%B5%ED%91%B8_%ED%8C%AC%EB%8D%94_%ED%8F%AC%EC%8A%A4%ED%84%B0.jpg"
-      class="card-img-top"
-      alt="..."
-      />
-      <div class="card-body">
-      <h5 class="card-title">쿵푸팬더</h5>
-      <p class="card-text">팬더 스토리 (귀찮음 설명) .</p>
-      <p>⭐⭐⭐⭐⭐</p>
-      <p class="mycomment">아 몰랑 귀찮아 .</p>
-      </div>
-      </div>
-      </div>
-      <div class="col">
-      <div class="card h-100">
-      <img
-      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmFQbJGogGV72Z0XKs8dhS15qCoor8xDd4cpn55D7_&s"
-      class="card-img-top"
-      alt="..."
-      />
-      <div class="card-body">
-      <h5 class="card-title">ET </h5>
-      <p class="card-text">ET ET ET ET ET ET ET ET ET ET ET ET.</p>
-      <p>⭐⭐⭐⭐⭐</p>
-      <p class="mycomment">ET ET ET ET ET ET ET ET ET ET ET ET.</p>
-      </div>
-      </div>
-      </div>
-      <div class="col">
-      <div class="card h-100">
-      <img
-      src="https://upload.wikimedia.org/wikipedia/ko/thumb/f/f2/%EC%96%B4%EB%B2%A4%EC%A0%B8%EC%8A%A4-_%EC%97%94%EB%93%9C%EA%B2%8C%EC%9E%84_%ED%8F%AC%EC%8A%A4%ED%84%B0.jpg/640px-%EC%96%B4%EB%B2%A4%EC%A0%B8%EC%8A%A4-_%EC%97%94%EB%93%9C%EA%B2%8C%EC%9E%84_%ED%8F%AC%EC%8A%A4%ED%84%B0.jpg"
-      class="card-img-top"
-      alt="..."
-      />
-      <div class="card-body">
-      <h5 class="card-title">어벤져스 앤드게임</h5>
-      <p class="card-text">...아이언맨.......아이언맨.......아이언맨.......아이언맨....</p>
-      <p>⭐⭐⭐⭐⭐</p>
-      <p class="mycomment">아이언맨....</p>
-      </div>
-      </div>
-      </div>
-      <div class="col">
-          <div class="card h-100">
-          <img
-          src="data:image/jpeg;base64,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"
-          class="card-img-top"
-          alt="..."
-          />
-          <div class="card-body">
-          <h5 class="card-title">더 넌 </h5>
-          <p class="card-text">녀가 결혼할 남자가 없자 결혼 안해를 선언(못하는거지만) 난 안씻겠다고 선언하여 온몸이 때로 물들어 버린 상태에서 갑자기 관심이 필요한지 관심을 강렬하게 어필하는 이야기!.</p>
-          <p>⭐⭐⭐⭐</p>
-          <p class="mycomment">너무 못생기고 너무 약해서 4개 좀 씻어라 좀!!!.</p>
-          </div>
-      
+          let b = {'name' : '영수' , 'age' : 30}
+          $('#q2').text(b['name'])
+          $('#q2').css('font-size','25px')
+          $('#q2').css('color','blue')
           
-          
-          </div>
-          </div>
-          </div>
-          </div>
-      
-     <!--
-    <center>
-        <h1 style="color:red;"><야야야야야 신난다~~~뇌에에에에절파아아아티></h1>
-        <h1>-----------------------------------------------------------</h1>
-        <h1 style="color:SlateBlue;">중요한건</h1>
-        <h1 style="background-color:SlateBlue;">꺽이지 않는 마음</h1>
-        <h1 style="color:SlateBlue;">중요한건</h1>
-        <h1 style="background-color:SlateBlue;">꺽이지 않는 마음</h1>
-        <h1 style="color:SlateBlue;">중요한건</h1>
-        <h1 style="background-color:SlateBlue;">꺽이지 않는 마음</h1>
-        <h1 style="color:SlateBlue;">중요한건</h1>
-        <h1 style="background-color:SlateBlue;">꺽이지 않는 마음</h1>
-    </center>
-      -->
+          let c = [
+            {'name' : '영수' , 'age' : 30},
+            {'name' : '철수' , 'age' : 35}
+                  ]
+          $('#q3').text(c[1]['age'])
+          $('#q3').css('font-size','25px')
+          $('#q3').css('color','green')
 
-    
+        }
+    </script>
+    <body>
+        <div class="top-part">
+            <h1>자바스크립트 문법 연습하기!</h1>
+        </div>
+        <hr/>
+        <br>
+        <h2>1. 함수</h2>
+        <div class="button-part">
+            <button onclick="checkResult()">결과 확인하기!</button>
+        </div>
+        <div class="list-part">
+            <h2>2. 리스트</h2>
+            <div id="q1">테스트1</div>
+        </div>
+        <div class="dict-part">
+            <h2>3. 딕셔너리</h2>
+            <div id="q2">테스트2</div>
+        </div>
+        <div>
+            <h2>4. 리스트 딕셔너리</h2>
+            <div id="q3">테스트3</div>
+        </div>
     </body>
-    </html>
-    
+</html>

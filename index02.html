@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1, shrink-to-fit=no"
+/>
+<link
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+rel="stylesheet"
+integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+crossorigin="anonymous"
+/>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script
+src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+crossorigin="anonymous"
+></script>
+<title>스파르타 피디아</title>
+<link
+href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap"
+rel="stylesheet"
+/>
+<style>
+* {
+font-family: "Gowun Dodum", sans-serif;
+}
+.mytitle {
+width: 100%;
+height: 250px;
+background-image: linear-gradient(
+0deg,
+rgba(0, 0, 0, 0.5),
+rgba(0, 0, 0, 0.5)
+),
+url("https://movie-phinf.pstatic.net/20210715_95/1626338192428gTnJl_JPEG/movie_image.jpg");
+background-position: center;
+background-size: cover;
+color: blue;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+}
+.mytitle > button {
+width: 200px;
+height: 50px;
+background-color: transparent;
+color: blue;
+border-radius: 50px;
+border: 1px solid blueviolet;
+margin-top: 10px;
+}
+.mytitle > button:hover {
+border: 2px solid red;
+}
+.mycomment {
+color: gray;
+}
+.mycards {
+margin: 20px auto 0px auto;
+width: 95%;
+max-width: 1200px;
+}
+.mypost {
+width: 95%;
+max-width: 500px;
+margin: 20px auto 0px auto;
+padding: 20px;
+box-shadow: 0px 0px 3px 0px blue;
+}
+.mybtns {
+display: flex;
+flex-direction: row;
+align-items: center;
+justify-content: center;
+margin-top: 20px;
+}
+.mybtns > button {
+margin-right: 10px;
+}
+</style>
+</head>
+<body>
+    <div class="mytitle">
+    <h1>내 생애 최고의 영화들</h1>
+    <button>영화 기록하기</button>
+    </div>
+    <div class="mypost">
+    <div class="form-floating mb-3">
+    <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+    <label for="floatingInput">영화URL</label>
+    </div>
+    <div class="input-group mb-3">
+    <label class="input-group-text" for="inputGroupSelect01">별점</label>
+    <select class="form-select" id="inputGroupSelect01">
+    <option selected>-- 선택하기 --</option>
+    <option value="1">⭐</option>
+    <option value="2">⭐⭐</option>
+    <option value="3">⭐⭐⭐</option>
+    <option value="4">⭐⭐⭐⭐</option>
+    <option value="5">⭐⭐⭐⭐⭐</option>
+    </select>
+    </div>
+    <div class="form-floating">
+    <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea2"
+    style="height: 100px"></textarea>
+<label for="floatingTextarea2">코멘트</label>
+</div>
+<div class="mybtns">
+<button type="button" class="btn btn-info">기록하기</button>
+<button type="button" class="btn btn-outline-info">닫기</button>
+</div>
+</div>
+<div class="mycards">
+<div class="row row-cols-1 row-cols-md-4 g-4">
+<div class="col">
+<div class="card h-100">
+<img
+src="https://t1.daumcdn.net/movie/c494327481c5901de5735d2cc75a351d8ff418f0"
+class="card-img-top"
+alt="..."
+/>
+<div class="card-body">
+<h5 class="card-title">스페이스 잼</h5>
+<p class="card-text">실제 NBA선수인 르브론 제임스가 출현하는 영화 .</p>
+<p>⭐⭐⭐</p>
+<p class="mycomment">정보만 알고 보지 않아서 3개.</p>
+</div>
+</div>
+</div>
+<div class="col">
+<div class="card h-100">
+<img
+src="https://upload.wikimedia.org/wikipedia/ko/c/ce/%EB%8D%94_%ED%8D%BC%EC%8A%A4%ED%8A%B8_%EC%8A%AC%EB%9E%A8%EB%8D%A9%ED%81%AC_%ED%8F%AC%EC%8A%A4%ED%84%B0.jpg"
+class="card-img-top"
+alt="..."
+/>
+<div class="card-body">
+<h5 class="card-title">슬램덩크 영화</h5>
+<p class="card-text">슬램덩크 만화 기반 영화.</p>
+<p>⭐⭐⭐⭐⭐</p>
+<p class="mycomment">슬램덩크를 좋아하는 사람으로써 만족.</p>
+</div>
+</div>
+</div>
+<div class="col">
+<div class="card h-100">
+<img
+src="https://www.ilec.go.kr/UpFiles/Fboard_37/%ED%95%B4%EB%A6%AC%ED%8F%AC%ED%84%B0%EC%99%80%20%EC%A3%BD%EC%9D%8C%EC%9D%98%20%EC%84%B1%EB%AC%BC2.jpg"
+class="card-img-top"
+alt="..."
+/>
+<div class="card-body">
+<h5 class="card-title">해리포터 죽음의 성물</h5>
+<p class="card-text">교수직을 거부당하자 학교정복을 시도하는 빌런을 막는 이야기.</p>
+<p>⭐⭐⭐⭐⭐</p>
+<p class="mycomment">해리포터는 그냥 명작이다 무슨말이 필요한가.</p>
+</div>
+</div>
+</div>
+<div class="col">
+    <div class="card h-100">
+    <img
+    src="https://t1.daumcdn.net/cfile/24362D44542A35C934"
+    class="card-img-top"
+    alt="..."
+    />
+    <div class="card-body">
+    <h5 class="card-title">애나벨 1</h5>
+    <p class="card-text">인형 따위가 관심 받고 싶어서 난리를 치는데 사람이 안 받아 주니 깐  사람에게 화풀이 하는 인형의 관종 짓  을 그려낸 영화!.</p>
+    <p>⭐⭐⭐⭐⭐</p>
+    <p class="mycomment">관종으로 표현해서 그렇지만 이것은 명작이다.</p>
+    </div>
+    </div>
+    </div>
+    </div>
+    </div>
+    </body>
+    </html>
+    
