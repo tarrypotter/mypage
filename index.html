@@ -3175,7 +3175,6 @@
       "nameEn": "Lee Taewoong",
       "handle": "@tarrypotter",
       "github": "https://github.com/tarrypotter",
-      "hubUrl": "https://tarrypotter.github.io/tw-hub/",
       "birth": "1998년 11월 28일, 부천",
       "education": "대전보건대학교 컴퓨터공학과 졸업",
       "focus": "웹 · 웹앱 · 앱 개발",
@@ -3184,23 +3183,22 @@
     },
     "categories": [
       { "id": "all", "label": "전체" },
-      { "id": "tools", "label": "허브 · 일상 도구" },
+      { "id": "tools", "label": "일상 도구" },
       { "id": "sim", "label": "시뮬레이션 · 게임" },
       { "id": "faith", "label": "교회 · 말씀" },
       { "id": "lab", "label": "3D · 보안 · 아카이브" }
     ],
     "projects": [
       {
-        "id": "tw-hub",
-        "title": "TW HUB",
-        "url": "https://tarrypotter.github.io/tw-hub/",
+        "id": "moneynote",
+        "title": "MoneyNote",
+        "url": "https://tarrypotter.github.io/moneynote/",
         "category": "tools",
         "host": "GitHub Pages",
-        "stack": ["Rust", "WebAssembly", "PWA"],
-        "icon": "i-layers",
+        "stack": ["Flutter", "IndexedDB", "PWA"],
+        "icon": "i-note",
         "featured": false,
-        "why": "만든 앱과 게임을 한곳에 모아 둔 곳이라 애착이 갑니다.",
-        "summary": "직접 만든 웹앱과 게임을 한곳에 묶은 통합 허브 PWA입니다."
+        "summary": "로그인 없이 쓰는 가계부입니다. 지출·수입과 노트를 기기에만 저장하고 JSON 파일로 백업합니다."
       },
       {
         "id": "albalog",
@@ -3743,7 +3741,7 @@
         <div class="section-head">
           <div>
             <h2 class="section-title" id="featuredHeading">대표 프로젝트</h2>
-            <p class="section-sub">30개 중 먼저 보여 드리고 싶은 5개입니다. 카드를 누르면 설명과 링크가 열립니다.</p>
+            <p class="section-sub">30개 중 먼저 보여 드리고 싶은 4개입니다. 카드를 누르면 설명과 링크가 열립니다.</p>
           </div>
           <button type="button" class="text-link-arrow" data-goto="projects">
             <span>전체 보기</span>
@@ -3966,7 +3964,7 @@
         <article class="letter-item">
           <span class="letter-label">할 수 있는 일</span>
           <h3 class="letter-title">직접 만들어 배포한 프로젝트가 30개입니다</h3>
-          <p>통합 허브 PWA인 TW HUB, 창고 관리 흐름을 체험하는 WMS Simulator, Three.js로 만든 3D 웹뷰어, 7가지 도구를 담은 Meridian Suite처럼 웹, 웹앱, 앱을 직접 만들었습니다. GitHub Pages로 23개, Firebase로 5개, Cloudflare Workers로 2개를 배포해 운영하고 있습니다.</p>
+          <p>로그인 없이 쓰는 Flutter 가계부 MoneyNote, 창고 관리 흐름을 체험하는 WMS Simulator, Three.js로 만든 3D 웹뷰어, 7가지 도구를 담은 Meridian Suite처럼 웹, 웹앱, 앱을 직접 만들었습니다. GitHub Pages로 23개, Firebase로 5개, Cloudflare Workers로 2개를 배포해 운영하고 있습니다.</p>
           <button type="button" class="text-link-arrow letter-link" data-goto="projects">
             <span>프로젝트 30개 보기</span>
             <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg>
@@ -4332,7 +4330,7 @@
 
           <div class="settings-card">
             <h2 class="settings-card-title">JSON 백업 · 복원</h2>
-            <p class="settings-card-desc">이 기기의 모든 데이터(설정, 즐겨찾기, 메모, 방문 기록, 추가 링크)를 파일로 옮길 수 있습니다.</p>
+            <p class="settings-card-desc">이 기기의 모든 데이터(설정, 즐겨찾기, 메모, 방문 기록, 추가 링크, 퀘스트)를 파일로 옮길 수 있습니다.</p>
 
             <div class="d-flex flex-wrap gap-2 mb-3">
               <button type="button" class="btn-primary-solid btn-sm-flat" id="btnExportJson">
@@ -4357,7 +4355,7 @@
             <div class="setting-row">
               <div>
                 <span class="setting-label">저장된 데이터 초기화</span>
-                <span class="setting-hint">즐겨찾기, 메모, 방문 기록, 직접 추가한 링크를 모두 삭제합니다.</span>
+                <span class="setting-hint">즐겨찾기, 메모, 방문 기록, 직접 추가한 링크, 퀘스트 기록을 모두 삭제합니다.</span>
               </div>
               <button type="button" class="btn-danger-flat" id="btnOpenResetConfirm">초기화</button>
             </div>
@@ -4403,7 +4401,6 @@
       <div>© 2026 이태웅. 웹, 웹앱, 앱을 만듭니다.</div>
       <div class="footer-links">
         <a href="https://github.com/tarrypotter" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://tarrypotter.github.io/tw-hub/" target="_blank" rel="noopener noreferrer">TW HUB</a>
         <button type="button" data-goto="settings">백업 · 설정</button>
       </div>
     </footer>
@@ -4576,7 +4573,7 @@
         <div class="col-6">
           <label for="newLinkCategory" class="field-label">카테고리</label>
           <select id="newLinkCategory" class="form-select-clean">
-            <option value="tools">허브 · 일상 도구</option>
+            <option value="tools">일상 도구</option>
             <option value="sim">시뮬레이션 · 게임</option>
             <option value="faith">교회 · 말씀</option>
             <option value="lab">3D · 보안 · 아카이브</option>
@@ -5728,7 +5725,8 @@
           bookmarks: Array.from(state.bookmarks),
           notes: Array.from(state.notes.values()),
           visits: Array.from(state.visits.values()),
-          customLinks: state.customLinks
+          customLinks: state.customLinks,
+          quest: window.MyQuest ? window.MyQuest.get() : null
         };
 
         const d = new Date(now);
@@ -5800,6 +5798,8 @@
             }
           }
 
+          if (data.quest && window.MyQuest) window.MyQuest.set(data.quest);
+
           renderAll();
           showToast("백업 데이터를 복원했습니다", "i-check");
         } catch {
@@ -5822,6 +5822,7 @@
         state.viewMode = state.settings.defaultView;
         saveSettings();
         applyPreferences();
+        if (window.MyQuest) window.MyQuest.reset();
         renderAll();
         showToast("로컬 데이터를 초기화했습니다", "i-check");
       }
@@ -6385,5 +6386,6 @@
       });
     }
   </script>
+  <script src="quest.js"></script>
 </body>
 </html>
