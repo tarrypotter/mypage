@@ -2293,6 +2293,13 @@
     .btn-primary-solid:hover { background-color: var(--accent-hover); color: #FFFFFF; }
     .btn-secondary-flat { background-color: var(--bg-sunken); color: var(--ink-primary); }
     .btn-secondary-flat:hover { background-color: var(--bg-press); border-color: transparent; }
+    /* 회색 바탕 위에 놓인 보조 버튼은 흰 면으로 띄워 버튼으로 보이게 */
+    .hero-actions .btn-secondary-flat,
+    .page-head .btn-secondary-flat,
+    .toolbar-row .btn-secondary-flat { background-color: var(--bg-surface); }
+    .hero-actions .btn-secondary-flat:hover,
+    .page-head .btn-secondary-flat:hover,
+    .toolbar-row .btn-secondary-flat:hover { background-color: var(--bg-hover); }
     .btn-danger-flat { background-color: var(--danger-soft); color: var(--danger); }
     .btn-primary-solid:active,
     .btn-secondary-flat:active,
