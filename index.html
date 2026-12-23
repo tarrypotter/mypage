@@ -2864,6 +2864,18 @@
     .intro-body { max-width: 40em; }
     .intro-body p { font-size: var(--fs-body); line-height: 1.8; color: var(--ink-secondary); margin: 0 0 var(--sp-3); }
     .intro-skills { margin: var(--sp-4) 0 0; }
+    .letter { display: grid; gap: var(--sp-4); }
+    .letter-item {
+      padding: var(--sp-6);
+      border-radius: var(--r-md);
+      background-color: var(--bg-surface);
+    }
+    .letter-label { display: block; font-size: var(--fs-small); font-weight: 600; color: var(--accent); margin-bottom: 6px; }
+    .letter-title { font-size: clamp(18px, 2.2vw, 20px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.45; margin: 0 0 var(--sp-3); }
+    .letter-item > p { max-width: 44em; font-size: var(--fs-body); line-height: 1.85; color: var(--ink-secondary); margin: 0 0 var(--sp-3); }
+    .letter-item .process-steps { margin-top: var(--sp-5); }
+    .letter-item .process-steps li { background-color: var(--bg-canvas, #F2F4F6); }
+    .letter-link { margin-top: var(--sp-2); }
     .story-timeline-col { max-width: 760px; }
     .story-profile-col { max-width: 640px; }
     .process-steps {
@@ -3682,11 +3694,9 @@
     <section class="view-panel" id="view-story" data-view="story" aria-labelledby="storyPageTitle">
       <div class="page-head intro-head">
         <h1 class="page-title" id="storyPageTitle">소개</h1>
-        <p class="intro-greeting">안녕하세요. 웹과 앱을 직접 만들고 배포하는 개발자 이태웅입니다.</p>
+        <p class="intro-greeting">웹, 웹앱, 앱을 직접 만들고 배포하는 신입 개발자 이태웅입니다.</p>
         <div class="intro-body">
-          <p>1998년 부천에서 태어나 지금은 대전에서 지내고 있습니다. 대전보건대학교 컴퓨터공학과에서 프로그래밍 기초를 배웠고, 마지막 학기에는 Spring Framework와 Java로 쇼핑몰과 게시판을 만들었습니다.</p>
-          <p>Java와 Spring Boot로 백엔드를, Flutter와 React로 웹과 모바일 화면을 만듭니다. 지금까지 웹, 웹앱, 앱으로 직접 만들어 배포한 프로젝트가 30개입니다.</p>
-          <p>막히는 곳이 생기면 다른 방법을 찾아 끝까지 완성하는 것을 가장 중요하게 생각합니다.</p>
+          <p>대전에서 지내며 Java와 Spring Boot로 백엔드를, Flutter와 React로 웹과 모바일 화면을 만듭니다. 지금까지 직접 만들어 배포한 프로젝트가 30개이고, 모두 지금 열어 볼 수 있습니다. 신입 개발자로 함께 일할 팀을 찾고 있습니다.</p>
         </div>
         <ul class="skill-row intro-skills" aria-label="자신 있는 기술">
           <li>Java</li>
@@ -3703,36 +3713,14 @@
         </ul>
       </div>
 
-      <section class="story-block" aria-labelledby="storyApproachHeading">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title" id="storyApproachHeading">이렇게 개발합니다</h2>
-            <p class="section-sub">막혀도 멈추지 않고, 지금 가진 환경에서 방법을 찾습니다.</p>
-          </div>
-        </div>
-        <div class="home-journey-grid">
-          <article class="journey-mini">
-            <h3>막히면 다른 길을 찾습니다</h3>
-            <p>유료 기능이든 기술 문제든 막히는 곳이 생기면 다른 방법을 찾아 끝까지 완성합니다. 처음 생각한 방법만 고집하지 않습니다.</p>
-          </article>
-          <article class="journey-mini">
-            <h3>장비가 없어도 멈추지 않았습니다</h3>
-            <p>맥북이 없던 때는 휴대폰과 아이패드에서 goorm IDE, Koder, Code App, Replit을 찾아 코딩을 이어 갔습니다.</p>
-          </article>
-          <article class="journey-mini">
-            <h3>가진 환경에 맞춰 만듭니다</h3>
-            <p>돈이 들거나 서버가 필요한 기능은 로컬에서 비슷하게 돌아가도록 바꿔 만들었고, 그렇게 만든 결과물이 지금 프로젝트에 많이 있습니다.</p>
-          </article>
-        </div>
-      </section>
+      <section class="story-block letter" aria-labelledby="storyLetterHeading">
+        <h2 class="visually-hidden" id="storyLetterHeading">자기소개서</h2>
 
-      <section class="story-block" aria-labelledby="storyProcessHeading">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title" id="storyProcessHeading">개발해 온 과정</h2>
-            <p class="section-sub">장비가 바뀌어도 코드는 계속 써 왔습니다.</p>
-          </div>
-        </div>
+        <article class="letter-item">
+          <span class="letter-label">성장 과정</span>
+          <h3 class="letter-title">장비가 바뀌어도 코드는 놓지 않았습니다</h3>
+          <p>2017년 대전보건대학교 컴퓨터공학과에 입학해 Java와 C 계열 언어로 프로그래밍 기초를 배웠습니다. 마지막 학기에는 Spring Framework, Java, Maven, Oracle 18c로 쇼핑몰과 게시판을 만들며 웹 서비스가 화면부터 데이터베이스까지 어떻게 이어지는지 직접 경험했습니다.</p>
+          <p>2022년 졸업 후에는 맥북이 없어 휴대폰과 아이패드로 코딩을 이어 갔고, 맥북을 산 뒤에는 Flutter로 앱 개발에 집중했습니다. 지금은 AI 도구와 React를 함께 써서 아이디어를 빠르게 만들고 배포합니다.</p>
         <ol class="process-steps">
           <li>
             <span class="process-when">2017년부터 2022년까지</span>
@@ -3755,6 +3743,24 @@
             <p>AI 도구와 React로 웹앱, 시뮬레이션, 3D 뷰어 등 30개를 만들어 실제로 배포했습니다.</p>
           </li>
         </ol>
+        </article>
+
+        <article class="letter-item">
+          <span class="letter-label">강점과 문제 해결</span>
+          <h3 class="letter-title">막히면 멈추지 않고 다른 길을 찾습니다</h3>
+          <p>맥북이 없던 때는 개발을 쉬는 대신 휴대폰과 아이패드에서 쓸 수 있는 goorm IDE, Koder, Code App, Replit을 찾아 Go와 Java 연습을 이어 갔습니다. 가진 장비로 할 수 있는 방법을 먼저 찾은 경험입니다.</p>
+          <p>돈이 들거나 서버가 필요한 기능을 만나면 IndexedDB와 LocalStorage를 써서 로컬에서 비슷하게 돌아가도록 바꿔 만들었습니다. 지금 사이트에 있는 프로젝트 중 많은 수가 이렇게 완성한 결과물입니다. 처음 생각한 방법만 고집하지 않고, 끝까지 동작하는 결과를 만드는 것을 가장 중요하게 생각합니다.</p>
+        </article>
+
+        <article class="letter-item">
+          <span class="letter-label">할 수 있는 일</span>
+          <h3 class="letter-title">직접 만들어 배포한 프로젝트가 30개입니다</h3>
+          <p>통합 허브 PWA인 TW HUB, 창고 관리 흐름을 체험하는 WMS Simulator, Three.js로 만든 3D 웹뷰어, 7가지 도구를 담은 Meridian Suite처럼 웹, 웹앱, 앱을 직접 만들었습니다. GitHub Pages로 23개, Firebase로 5개, Cloudflare Workers로 2개를 배포해 운영하고 있습니다.</p>
+          <button type="button" class="text-link-arrow letter-link" data-goto="projects">
+            <span>프로젝트 30개 보기</span>
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </button>
+        </article>
       </section>
 
       <section class="story-block" aria-labelledby="storyTimelineHeading">
