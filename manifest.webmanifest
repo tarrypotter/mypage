@@ -1,0 +1,23 @@
+{
+  "name": "이태웅 | 웹·앱 개발자 포트폴리오",
+  "short_name": "이태웅",
+  "description": "웹과 앱을 직접 만들고 배포하는 개발자 이태웅의 포트폴리오",
+  "lang": "ko",
+  "id": "/mypage/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F2F4F6",
+  "theme_color": "#F2F4F6",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "프로젝트", "url": "./#projects", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "소개", "url": "./#story", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

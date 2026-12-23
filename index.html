@@ -8,8 +8,20 @@
   <meta property="og:title" content="이태웅 | 웹·앱 개발자 포트폴리오" />
   <meta property="og:description" content="Java·Spring, Flutter, React로 만든 30개의 웹·웹앱·앱 모음." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tarrypotter.github.io/mypage/" />
+  <meta property="og:image" content="https://tarrypotter.github.io/mypage/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="이태웅" />
+  <meta name="application-name" content="이태웅" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png" />
   <title>이태웅 | 웹·앱 개발자 포트폴리오</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233182F6'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-size='13' font-weight='700' fill='%23FFFFFF' text-anchor='middle'%3ETW%3C/text%3E%3C/svg%3E" />
 
@@ -38,7 +50,7 @@
       /* 글자 (Ink) */
       --ink-primary: #191F28;
       --ink-secondary: #4E5968;
-      --ink-muted: #8B95A1;
+      --ink-muted: #6B7684;
       --ink-inverse: #FFFFFF;
 
       --line-subtle: #F2F4F6;
@@ -2972,6 +2984,56 @@
     }
     .contact-qrs { display: flex; gap: var(--sp-4); flex-wrap: wrap; }
     .contact-qr figcaption { margin-top: var(--sp-2); font-size: var(--fs-caption); color: var(--ink-muted); }
+
+    /* ============================================================
+       POLISH LAYER — v3 (대비, 리듬, 눌림 반응, 대표 카드 위계)
+       ============================================================ */
+    /* 키보드 포커스: 모든 조작 요소에 같은 링 */
+    :where(a, button, [role="button"], input, select, textarea, [tabindex]):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: var(--r-sm);
+    }
+    /* 손가락 크기: 작은 버튼도 누르기 쉽게 */
+    .hero-contact a, .hero-contact button { min-height: 36px; }
+    .tab-bar button, .tab-bar a { min-height: 48px; }
+    /* 눌렀을 때만 아주 살짝 반응 (스크롤 움직임은 없음) */
+    .project-card, .letter-item, .school-card, .journey-mini, .btn-primary-solid, .btn-secondary-flat, .school-report-btn {
+      transition: transform 120ms ease, background-color 120ms ease, box-shadow 120ms ease;
+    }
+    .project-card:active, .btn-primary-solid:active, .btn-secondary-flat:active, .school-report-btn:active { transform: scale(0.985); }
+    @media (prefers-reduced-motion: reduce) {
+      .project-card:active, .btn-primary-solid:active, .btn-secondary-flat:active, .school-report-btn:active { transform: none; }
+    }
+    /* 구역 사이 간격을 한 가지 리듬으로 */
+    .home-section, .story-block { margin-bottom: clamp(40px, 6vw, 64px); }
+    .section-head { margin-bottom: var(--sp-4); }
+    .section-sub { color: var(--ink-muted); }
+    /* 대표 프로젝트: 첫 카드를 크게 보여 위계를 만듦 (PC) */
+    @media (min-width: 640px) {
+      #featuredGrid > .project-card:first-child { grid-column: span 2; }
+    }
+    @media (min-width: 992px) {
+      #featuredGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      #featuredGrid > .project-card:first-child .card-title { font-size: var(--fs-h2, 22px); }
+      #featuredGrid > .project-card:first-child .card-desc { font-size: var(--fs-body-lg, 16px); max-width: 36em; }
+    }
+    /* 히어로 글 폭을 읽기 좋은 길이로 */
+    .hero-title { max-width: 18em; text-wrap: balance; }
+    .hero-lead { max-width: 36em; }
+    /* 소개 탭 바로가기 */
+    .story-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: var(--sp-5) 0 0; padding: 0; list-style: none; }
+    .story-jump button {
+      height: 36px; padding: 0 14px; border: 1px solid var(--line-subtle); border-radius: 999px;
+      background: var(--bg-surface); color: var(--ink-secondary); font: inherit; font-size: var(--fs-small); font-weight: 600; cursor: pointer;
+    }
+    .story-jump button:hover { color: var(--accent); border-color: var(--accent); }
+    .story-block[id], .story-block { scroll-margin-top: 84px; }
+    /* 카드 안 정보 위계 */
+    .card-desc { color: var(--ink-secondary); }
+    .meta-host { color: var(--ink-muted); }
+    /* 다크 모드에서도 이유 상자 대비 유지 */
+    [data-theme="dark"] .card-why { color: var(--ink-primary); }
   </style>
 </head>
 <body>
@@ -3147,6 +3209,7 @@
         "stack": ["Portal", "Community"],
         "icon": "i-grid",
         "featured": true,
+        "why": "큐티노트, 멀티노트 같은 아이디어를 담았고 실제로 잘 쓰이고 있어서, 다니는 교회에 자신 있게 내놓는 프로젝트입니다.",
         "summary": "세종월드교회에서 사용하는 다양한 웹앱을 모은 런처 페이지입니다."
       },
       {
@@ -3757,9 +3820,16 @@
           <li><button type="button" data-scroll-to="storyProfile"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-chat"/></svg><span>카카오톡 ai3309</span></button></li>
           <li><a href="https://www.instagram.com/ai330928" target="_blank" rel="noopener noreferrer"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-instagram"/></svg><span>@ai330928</span></a></li>
         </ul>
+        <ul class="story-jump" aria-label="소개 바로가기">
+          <li><button type="button" data-scroll-to="storyLetterSection">자기소개서</button></li>
+          <li><button type="button" data-scroll-to="storySchoolSection">학교 프로젝트</button></li>
+          <li><button type="button" data-scroll-to="storyTimelineSection">연도별 연혁</button></li>
+          <li><button type="button" data-scroll-to="storySkillsSection">기술과 도구</button></li>
+          <li><button type="button" data-scroll-to="storyContactSection">연락처</button></li>
+        </ul>
       </div>
 
-      <section class="story-block letter" aria-labelledby="storyLetterHeading">
+      <section id="storyLetterSection" tabindex="-1" class="story-block letter" aria-labelledby="storyLetterHeading">
         <h2 class="visually-hidden" id="storyLetterHeading">자기소개서</h2>
 
         <article class="letter-item">
@@ -3828,7 +3898,7 @@
         </article>
       </section>
 
-      <section class="story-block" aria-labelledby="storySchoolHeading">
+      <section id="storySchoolSection" tabindex="-1" class="story-block" aria-labelledby="storySchoolHeading">
         <div class="section-head">
           <div>
             <h2 class="section-title" id="storySchoolHeading">학교에서 만든 프로젝트</h2>
@@ -3870,7 +3940,7 @@
         </div>
       </section>
 
-      <section class="story-block" aria-labelledby="storyTimelineHeading">
+      <section id="storyTimelineSection" tabindex="-1" class="story-block" aria-labelledby="storyTimelineHeading">
         <div class="section-head story-timeline-head">
           <div>
             <h2 class="section-title" id="storyTimelineHeading">연도별로 걸어온 길</h2>
@@ -3886,7 +3956,7 @@
         </div>
       </section>
 
-      <section class="story-block" aria-labelledby="storySkillsHeading">
+      <section id="storySkillsSection" tabindex="-1" class="story-block" aria-labelledby="storySkillsHeading">
         <div class="section-head">
           <div>
             <h2 class="section-title" id="storySkillsHeading">다루는 기술과 도구</h2>
@@ -4017,7 +4087,7 @@
         </div>
       </section>
 
-      <section class="story-block story-closing" aria-labelledby="storyContactHeading">
+      <section id="storyContactSection" tabindex="-1" class="story-block story-closing" aria-labelledby="storyContactHeading">
         <div class="section-head">
           <div>
             <h2 class="section-title" id="storyContactHeading">함께 일하고 싶다면</h2>
@@ -6150,6 +6220,13 @@
 
       init();
     })();
+  </script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol === "https:") {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
