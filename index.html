@@ -2860,6 +2860,12 @@
     .story-contact { margin-top: var(--sp-4); }
     .story-block { margin-bottom: var(--sp-12); }
     .story-timeline-head { margin-bottom: var(--sp-4); }
+    .intro-greeting { font-size: clamp(19px, 2.4vw, 22px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.45; color: var(--ink-primary); margin: var(--sp-3) 0 var(--sp-4); max-width: 30em; }
+    .intro-body { max-width: 40em; }
+    .intro-body p { font-size: var(--fs-body); line-height: 1.8; color: var(--ink-secondary); margin: 0 0 var(--sp-3); }
+    .intro-skills { margin: var(--sp-4) 0 0; }
+    .story-timeline-col { max-width: 760px; }
+    .story-profile-col { max-width: 640px; }
     .process-steps {
       list-style: none;
       counter-reset: step;
@@ -3674,9 +3680,21 @@
 
     <!-- VIEW: STORY -->
     <section class="view-panel" id="view-story" data-view="story" aria-labelledby="storyPageTitle">
-      <div class="page-head">
+      <div class="page-head intro-head">
         <h1 class="page-title" id="storyPageTitle">소개</h1>
-        <p class="page-desc">어떻게 개발하는지, 어떤 과정을 거쳐 왔는지, 쓰는 기술과 연락처를 한곳에 모았습니다.</p>
+        <p class="intro-greeting">안녕하세요. 웹과 앱을 직접 만들고 배포하는 개발자 이태웅입니다.</p>
+        <div class="intro-body">
+          <p>1998년 부천에서 태어나 지금은 대전에서 지내고 있습니다. 대전보건대학교 컴퓨터공학과에서 프로그래밍 기초를 배웠고, 마지막 학기에는 Spring Framework와 Java로 쇼핑몰과 게시판을 만들었습니다.</p>
+          <p>Java와 Spring Boot로 백엔드를, Flutter와 React로 웹과 모바일 화면을 만듭니다. 지금까지 웹, 웹앱, 앱으로 직접 만들어 배포한 프로젝트가 30개입니다.</p>
+          <p>막히는 곳이 생기면 다른 방법을 찾아 끝까지 완성하는 것을 가장 중요하게 생각합니다.</p>
+        </div>
+        <ul class="skill-row intro-skills" aria-label="자신 있는 기술">
+          <li>Java</li>
+          <li>Spring Boot</li>
+          <li>Spring Framework</li>
+          <li>Flutter</li>
+          <li>React</li>
+        </ul>
         <ul class="hero-contact story-contact" aria-label="연락처">
           <li><a href="mailto:ai330928@gmail.com"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-mail"/></svg><span>ai330928@gmail.com</span></a></li>
           <li><a href="mailto:ai3309@naver.com"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-mail"/></svg><span>ai3309@naver.com</span></a></li>
@@ -3739,25 +3757,161 @@
         </ol>
       </section>
 
-      <div class="section-head story-timeline-head">
-        <div>
-          <h2 class="section-title">연도별로 걸어온 길</h2>
-          <p class="section-sub">태어난 해부터 지금까지 정리했습니다.</p>
+      <section class="story-block" aria-labelledby="storyTimelineHeading">
+        <div class="section-head story-timeline-head">
+          <div>
+            <h2 class="section-title" id="storyTimelineHeading">연도별로 걸어온 길</h2>
+            <p class="section-sub">태어난 해부터 지금까지 정리했습니다.</p>
+          </div>
         </div>
-      </div>
-      <div class="row g-4">
-        <div class="col-12 col-lg-7">
+        <div class="story-timeline-col">
           <div class="timeline-wrap" id="storyTimeline">
             <div class="timeline-track" aria-hidden="true"></div>
             <div class="timeline-progress" id="timelineProgress" aria-hidden="true"></div>
             <!-- Timeline items injected by JS -->
           </div>
         </div>
+      </section>
 
-        <div class="col-12 col-lg-5">
-          <div class="d-flex flex-column gap-3">
+      <section class="story-block" aria-labelledby="storySkillsHeading">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="storySkillsHeading">다루는 기술과 도구</h2>
+            <p class="section-sub">배운 언어, 써 본 도구, 배포해 본 서비스를 모았습니다.</p>
+          </div>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-lg-6 d-flex flex-column gap-3">
+                <div class="stack-card">
+                  <h3 class="stack-group-title">자신 있는 기술</h3>
+                  <p class="stack-lead">웹사이트, 웹앱, 모바일 앱을 이 기술로 만듭니다.</p>
+                  <div class="stack-list">
+                    <div class="stack-row">
+                      <span class="stack-name">Java</span>
+                      <span class="stack-note">객체지향 프로그래밍</span>
+                    </div>
+                    <div class="stack-row">
+                      <span class="stack-name">Spring Boot · Spring Framework</span>
+                      <span class="stack-note">백엔드 · 웹 서비스</span>
+                    </div>
+                    <div class="stack-row">
+                      <span class="stack-name">Flutter · Dart</span>
+                      <span class="stack-note">모바일 앱 · UI 설계</span>
+                    </div>
+                    <div class="stack-row">
+                      <span class="stack-name">React</span>
+                      <span class="stack-note">인터랙티브 웹앱 · 상태 관리</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="stack-card">
+                  <h3 class="stack-group-title">배포와 서비스</h3>
+                  <div class="stack-list">
+                    <div class="stack-row">
+                      <span class="stack-name">GitHub Pages</span>
+                      <span class="stack-note">23개 프로젝트 운영</span>
+                    </div>
+                    <div class="stack-row">
+                      <span class="stack-name">Firebase</span>
+                      <span class="stack-note">5개 웹앱 운영</span>
+                    </div>
+                    <div class="stack-row">
+                      <span class="stack-name">Cloudflare Workers</span>
+                      <span class="stack-note">2개 서비스 운영</span>
+                    </div>
+                    <div class="stack-row">
+                      <span class="stack-name">Supabase</span>
+                      <span class="stack-note">무료 플랜으로 사용해 봄</span>
+                    </div>
+                    <div class="stack-row">
+                      <span class="stack-name">IndexedDB · LocalStorage</span>
+                      <span class="stack-note">서버 없는 로컬 우선 저장</span>
+                    </div>
+                  </div>
+                </div>
+          </div>
+          <div class="col-12 col-lg-6 d-flex flex-column gap-3">
+                <div class="stack-card">
+                  <h3 class="stack-group-title">학교와 졸업 후 배운 언어</h3>
+                  <ul class="chip-list" aria-label="배운 언어">
+                    <li>Java</li>
+                    <li>C</li>
+                    <li>C++</li>
+                    <li>C#</li>
+                    <li>Go</li>
+                    <li>Dart</li>
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                  </ul>
+                  <p class="stack-sub">UI 프레임워크</p>
+                  <ul class="chip-list" aria-label="UI 프레임워크">
+                    <li>Flutter</li>
+                    <li>React</li>
+                    <li>Bootstrap</li>
+                  </ul>
+                  <p class="stack-note-line">Bootstrap은 언어는 아니지만 화면 완성도를 높이려고 꾸준히 써 왔습니다.</p>
+                  <p class="stack-sub">그 밖에 다뤄 본 기술</p>
+                  <ul class="chip-list" aria-label="그 밖에 다뤄 본 기술">
+                    <li>Three.js</li>
+                    <li>WebGL</li>
+                    <li>Rust</li>
+                    <li>WebAssembly</li>
+                    <li>Python</li>
+                    <li>R</li>
+                  </ul>
+                </div>
+                <div class="stack-card">
+                  <h3 class="stack-group-title">써 본 AI와 개발 도구</h3>
+                  <p class="stack-sub">AI 모델</p>
+                  <ul class="chip-list" aria-label="써 본 AI 모델">
+                    <li>ChatGPT</li>
+                    <li>Claude</li>
+                    <li>Gemini</li>
+                    <li>Grok</li>
+                    <li>baze</li>
+                    <li>readray</li>
+                  </ul>
+                  <p class="stack-sub">AI 비서</p>
+                  <ul class="chip-list" aria-label="써 본 AI 비서">
+                    <li>키링</li>
+                    <li>피클</li>
+                    <li>뮤즈</li>
+                    <li>Claude Duet</li>
+                  </ul>
+                  <p class="stack-sub">IDE</p>
+                  <ul class="chip-list" aria-label="써 본 IDE">
+                    <li>VS Code</li>
+                    <li>Google Antigravity</li>
+                  </ul>
+                  <p class="stack-sub">AI 코딩 도구</p>
+                  <ul class="chip-list" aria-label="써 본 AI 코딩 도구">
+                    <li>Claude Code</li>
+                    <li>Codex</li>
+                  </ul>
+                  <p class="stack-sub">모바일에서 쓴 IDE</p>
+                  <ul class="chip-list" aria-label="모바일에서 쓴 IDE">
+                    <li>Code App</li>
+                    <li>Koder</li>
+                    <li>goorm IDE</li>
+                    <li>Replit (PC · 모바일)</li>
+                  </ul>
+                  <p class="stack-note-line">맥북이 없던 때는 휴대폰과 아이패드에서 이 도구들로 코딩했습니다.</p>
+                </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="story-block story-closing" aria-labelledby="storyContactHeading">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="storyContactHeading">함께 일하고 싶다면</h2>
+            <p class="section-sub">채용이나 프로젝트 제안은 편한 방법으로 연락해 주세요. 읽어 주셔서 감사합니다.</p>
+          </div>
+        </div>
+        <div class="story-profile-col">
             <div class="profile-card" id="storyProfile" tabindex="-1">
-              <h2 class="stack-group-title">기본 정보</h2>
+              <h3 class="stack-group-title">기본 정보와 연락처</h3>
               <dl class="spec-list">
                 <div class="spec-row">
                   <dt class="spec-key">이름</dt>
@@ -3815,127 +3969,8 @@
                 </div>
               </dl>
             </div>
-
-            <div class="stack-card">
-              <h2 class="stack-group-title">자신 있는 기술</h2>
-              <p class="stack-lead">웹사이트, 웹앱, 모바일 앱을 이 기술로 만듭니다.</p>
-              <div class="stack-list">
-                <div class="stack-row">
-                  <span class="stack-name">Java</span>
-                  <span class="stack-note">객체지향 프로그래밍</span>
-                </div>
-                <div class="stack-row">
-                  <span class="stack-name">Spring Boot · Spring Framework</span>
-                  <span class="stack-note">백엔드 · 웹 서비스</span>
-                </div>
-                <div class="stack-row">
-                  <span class="stack-name">Flutter · Dart</span>
-                  <span class="stack-note">모바일 앱 · UI 설계</span>
-                </div>
-                <div class="stack-row">
-                  <span class="stack-name">React</span>
-                  <span class="stack-note">인터랙티브 웹앱 · 상태 관리</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="stack-card">
-              <h2 class="stack-group-title">학교와 졸업 후 배운 언어</h2>
-              <ul class="chip-list" aria-label="배운 언어">
-                <li>Java</li>
-                <li>C</li>
-                <li>C++</li>
-                <li>C#</li>
-                <li>Go</li>
-                <li>Dart</li>
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>JavaScript</li>
-              </ul>
-              <p class="stack-sub">UI 프레임워크</p>
-              <ul class="chip-list" aria-label="UI 프레임워크">
-                <li>Flutter</li>
-                <li>React</li>
-                <li>Bootstrap</li>
-              </ul>
-              <p class="stack-note-line">Bootstrap은 언어는 아니지만 화면 완성도를 높이려고 꾸준히 써 왔습니다.</p>
-              <p class="stack-sub">그 밖에 다뤄 본 기술</p>
-              <ul class="chip-list" aria-label="그 밖에 다뤄 본 기술">
-                <li>Three.js</li>
-                <li>WebGL</li>
-                <li>Rust</li>
-                <li>WebAssembly</li>
-                <li>Python</li>
-                <li>R</li>
-              </ul>
-            </div>
-
-            <div class="stack-card">
-              <h2 class="stack-group-title">써 본 AI와 개발 도구</h2>
-              <p class="stack-sub">AI 모델</p>
-              <ul class="chip-list" aria-label="써 본 AI 모델">
-                <li>ChatGPT</li>
-                <li>Claude</li>
-                <li>Gemini</li>
-                <li>Grok</li>
-                <li>baze</li>
-                <li>readray</li>
-              </ul>
-              <p class="stack-sub">AI 비서</p>
-              <ul class="chip-list" aria-label="써 본 AI 비서">
-                <li>키링</li>
-                <li>피클</li>
-                <li>뮤즈</li>
-                <li>Claude Duet</li>
-              </ul>
-              <p class="stack-sub">IDE</p>
-              <ul class="chip-list" aria-label="써 본 IDE">
-                <li>VS Code</li>
-                <li>Google Antigravity</li>
-              </ul>
-              <p class="stack-sub">AI 코딩 도구</p>
-              <ul class="chip-list" aria-label="써 본 AI 코딩 도구">
-                <li>Claude Code</li>
-                <li>Codex</li>
-              </ul>
-              <p class="stack-sub">모바일에서 쓴 IDE</p>
-              <ul class="chip-list" aria-label="모바일에서 쓴 IDE">
-                <li>Code App</li>
-                <li>Koder</li>
-                <li>goorm IDE</li>
-                <li>Replit (PC · 모바일)</li>
-              </ul>
-              <p class="stack-note-line">맥북이 없던 때는 휴대폰과 아이패드에서 이 도구들로 코딩했습니다.</p>
-            </div>
-
-            <div class="stack-card">
-              <h2 class="stack-group-title">배포와 서비스</h2>
-              <div class="stack-list">
-                <div class="stack-row">
-                  <span class="stack-name">GitHub Pages</span>
-                  <span class="stack-note">23개 프로젝트 운영</span>
-                </div>
-                <div class="stack-row">
-                  <span class="stack-name">Firebase</span>
-                  <span class="stack-note">5개 웹앱 운영</span>
-                </div>
-                <div class="stack-row">
-                  <span class="stack-name">Cloudflare Workers</span>
-                  <span class="stack-note">2개 서비스 운영</span>
-                </div>
-                <div class="stack-row">
-                  <span class="stack-name">Supabase</span>
-                  <span class="stack-note">무료 플랜으로 사용해 봄</span>
-                </div>
-                <div class="stack-row">
-                  <span class="stack-name">IndexedDB · LocalStorage</span>
-                  <span class="stack-note">서버 없는 로컬 우선 저장</span>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
-      </div>
+      </section>
     </section>
 
     <!-- VIEW: SAVED -->
