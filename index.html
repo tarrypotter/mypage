@@ -2858,6 +2858,43 @@
     .hero-contact a:hover .icon, .hero-contact button:hover .icon { color: var(--accent); }
     .spec-qr { display: block; width: 112px; height: 112px; margin: var(--sp-2) 0 0 auto; border-radius: var(--r-sm); background: #FFFFFF; }
     .story-contact { margin-top: var(--sp-4); }
+    .story-block { margin-bottom: var(--sp-12); }
+    .story-timeline-head { margin-bottom: var(--sp-4); }
+    .process-steps {
+      list-style: none;
+      counter-reset: step;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--sp-3);
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+    .process-steps li {
+      counter-increment: step;
+      position: relative;
+      padding: var(--sp-5);
+      padding-top: calc(var(--sp-5) + 36px);
+      border-radius: var(--r-md);
+      background-color: var(--bg-surface);
+    }
+    .process-steps li::before {
+      content: counter(step);
+      position: absolute;
+      top: var(--sp-5);
+      left: var(--sp-5);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: var(--fs-small);
+      font-weight: 700;
+      color: var(--accent);
+      background-color: var(--accent-soft, rgba(49,130,246,.12));
+    }
+    .process-when { display: block; font-size: var(--fs-small); font-weight: 600; color: var(--ink-muted); margin-bottom: 4px; }
+    .process-steps h3 { font-size: var(--fs-h4, 17px); font-weight: 700; letter-spacing: -0.02em; margin: 0 0 6px; }
+    .process-steps p { margin: 0; font-size: var(--fs-body); line-height: 1.7; color: var(--ink-secondary); }
     #storyProfile { scroll-margin-top: 84px; }
     #storyProfile:focus { outline: none; }
     .spec-val-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
@@ -3523,60 +3560,6 @@
         <div class="projects-grid" id="homeRecentGrid"></div>
       </section>
 
-      <!-- Compact Journey Preview -->
-      <section class="home-section" aria-labelledby="approachHeading">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title" id="approachHeading">개발하는 방식</h2>
-            <p class="section-sub">막혀도 멈추지 않고, 지금 가진 환경에서 방법을 찾습니다.</p>
-          </div>
-        </div>
-        <div class="home-journey-grid">
-          <article class="journey-mini">
-            <h3>막히면 다른 길을 찾습니다</h3>
-            <p>유료 기능이든 기술 문제든 막히는 곳이 생기면 다른 방법을 찾아서 끝까지 만듭니다. 꼭 같은 방법으로 만들 필요는 없다고 생각합니다.</p>
-          </article>
-          <article class="journey-mini">
-            <h3>장비가 없어도 코딩했습니다</h3>
-            <p>맥북이 없던 때는 휴대폰과 아이패드에서 goorm IDE, Koder, Code App, Replit을 찾아 코딩을 이어 갔습니다.</p>
-          </article>
-          <article class="journey-mini">
-            <h3>주어진 환경에 맞춰 만듭니다</h3>
-            <p>돈이 들거나 서버가 필요한 기능도 로컬에서 비슷하게 돌아가도록 바꿔 만들었고, 그렇게 만든 결과물이 지금 프로젝트에 많이 있습니다.</p>
-          </article>
-        </div>
-      </section>
-
-      <section aria-labelledby="journeyPreviewHeading">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title" id="journeyPreviewHeading">개발해 온 과정</h2>
-            <p class="section-sub">장비가 바뀌어도 코드는 계속 써 왔습니다.</p>
-          </div>
-          <button type="button" class="text-link-arrow" data-goto="story">
-            <span>자세히 보기</span>
-            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-          </button>
-        </div>
-        <div class="home-journey-grid">
-          <article class="journey-mini reveal">
-            <span class="journey-mini-num">아이패드 시절</span>
-            <h3>아이패드로 지켜낸 코딩</h3>
-            <p>컴퓨터공학과 졸업 후에도 아이패드로 코드를 놓지 않고 Go, Java 등 여러 언어를 꾸준히 연습했습니다.</p>
-          </article>
-          <article class="journey-mini reveal">
-            <span class="journey-mini-num">맥북과 Flutter</span>
-            <h3>본격적인 앱 개발 몰입</h3>
-            <p>맥북 구입 후 더 깊이 파고들며 Flutter를 중심으로 화면 설계와 모바일 사용자 경험을 다듬었습니다.</p>
-          </article>
-          <article class="journey-mini reveal">
-            <span class="journey-mini-num">AI와 React</span>
-            <h3>아이디어를 곧바로 배포</h3>
-            <p>다양한 AI 도구와 React 웹앱을 조합해 시뮬레이션, 3D 뷰어, 교회·일상 도구 30종을 완성했습니다.</p>
-          </article>
-        </div>
-      </section>
-
       <section class="contact-panel" id="contact" tabindex="-1" aria-labelledby="contactHeading">
         <div class="contact-main">
           <h2 class="section-title" id="contactHeading">함께 일하고 싶다면</h2>
@@ -3693,7 +3676,7 @@
     <section class="view-panel" id="view-story" data-view="story" aria-labelledby="storyPageTitle">
       <div class="page-head">
         <h1 class="page-title" id="storyPageTitle">소개</h1>
-        <p class="page-desc">태어난 해부터 지금까지 연도별로 정리했고, 연락처와 쓰는 기술도 함께 모았습니다.</p>
+        <p class="page-desc">어떻게 개발하는지, 어떤 과정을 거쳐 왔는지, 쓰는 기술과 연락처를 한곳에 모았습니다.</p>
         <ul class="hero-contact story-contact" aria-label="연락처">
           <li><a href="mailto:ai330928@gmail.com"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-mail"/></svg><span>ai330928@gmail.com</span></a></li>
           <li><a href="mailto:ai3309@naver.com"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-mail"/></svg><span>ai3309@naver.com</span></a></li>
@@ -3702,6 +3685,66 @@
         </ul>
       </div>
 
+      <section class="story-block" aria-labelledby="storyApproachHeading">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="storyApproachHeading">이렇게 개발합니다</h2>
+            <p class="section-sub">막혀도 멈추지 않고, 지금 가진 환경에서 방법을 찾습니다.</p>
+          </div>
+        </div>
+        <div class="home-journey-grid">
+          <article class="journey-mini">
+            <h3>막히면 다른 길을 찾습니다</h3>
+            <p>유료 기능이든 기술 문제든 막히는 곳이 생기면 다른 방법을 찾아 끝까지 완성합니다. 처음 생각한 방법만 고집하지 않습니다.</p>
+          </article>
+          <article class="journey-mini">
+            <h3>장비가 없어도 멈추지 않았습니다</h3>
+            <p>맥북이 없던 때는 휴대폰과 아이패드에서 goorm IDE, Koder, Code App, Replit을 찾아 코딩을 이어 갔습니다.</p>
+          </article>
+          <article class="journey-mini">
+            <h3>가진 환경에 맞춰 만듭니다</h3>
+            <p>돈이 들거나 서버가 필요한 기능은 로컬에서 비슷하게 돌아가도록 바꿔 만들었고, 그렇게 만든 결과물이 지금 프로젝트에 많이 있습니다.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="story-block" aria-labelledby="storyProcessHeading">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="storyProcessHeading">개발해 온 과정</h2>
+            <p class="section-sub">장비가 바뀌어도 코드는 계속 써 왔습니다.</p>
+          </div>
+        </div>
+        <ol class="process-steps">
+          <li>
+            <span class="process-when">2017년부터 2022년까지</span>
+            <h3>학교에서 기초를 다졌습니다</h3>
+            <p>컴퓨터공학과에서 Java와 C 계열 언어를 배우고, 마지막 학기에 Spring Framework로 쇼핑몰과 게시판을 만들었습니다.</p>
+          </li>
+          <li>
+            <span class="process-when">졸업 이후</span>
+            <h3>아이패드로 코딩을 이어 갔습니다</h3>
+            <p>휴대폰과 아이패드에서 Go, Java 등 여러 언어를 꾸준히 연습했습니다.</p>
+          </li>
+          <li>
+            <span class="process-when">맥북을 산 뒤</span>
+            <h3>Flutter로 앱을 만들었습니다</h3>
+            <p>Flutter로 화면 구조, 상태 관리, 모바일 사용자 경험을 반복해서 만들며 실력을 키웠습니다.</p>
+          </li>
+          <li>
+            <span class="process-when">지금</span>
+            <h3>AI 도구와 React로 배포합니다</h3>
+            <p>AI 도구와 React로 웹앱, 시뮬레이션, 3D 뷰어 등 30개를 만들어 실제로 배포했습니다.</p>
+          </li>
+        </ol>
+      </section>
+
+      <div class="section-head story-timeline-head">
+        <div>
+          <h2 class="section-title">연도별로 걸어온 길</h2>
+          <p class="section-sub">태어난 해부터 지금까지 정리했습니다.</p>
+        </div>
+      </div>
       <div class="row g-4">
         <div class="col-12 col-lg-7">
           <div class="timeline-wrap" id="storyTimeline">
