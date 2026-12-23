@@ -3034,6 +3034,38 @@
     .meta-host { color: var(--ink-muted); }
     /* 다크 모드에서도 이유 상자 대비 유지 */
     [data-theme="dark"] .card-why { color: var(--ink-primary); }
+    /* STATES LAYER — v5 (스플래시, 검색 제안, 로딩 뼈대, 오류, 오프라인) */
+    .app-splash { position: fixed; inset: 0; z-index: 3000; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: var(--bg-canvas); transition: opacity 280ms ease; }
+    .app-splash.show { display: flex; }
+    .app-splash.hide { opacity: 0; pointer-events: none; }
+    .app-splash-mark { width: 76px; height: 76px; border-radius: 20px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
+    .app-splash-name { font-size: 17px; font-weight: 700; color: var(--ink-primary); }
+    @media (prefers-reduced-motion: reduce) { .app-splash { transition: none; } }
+
+    .search-box { position: relative; }
+    .search-suggest { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 40; display: none; padding: 14px; border-radius: var(--r-md); background: var(--bg-surface); box-shadow: 0 12px 32px rgba(25, 31, 40, 0.14), 0 0 0 1px var(--line-subtle); }
+    .search-suggest.open { display: block; }
+    .search-suggest-title { margin: 0 0 8px; font-size: var(--fs-caption); font-weight: 600; color: var(--ink-muted); }
+    .search-suggest-title + .search-suggest-row { margin-bottom: 12px; }
+    .search-suggest-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .search-suggest-row:last-child { margin-bottom: 0; }
+    .search-suggest-chip { height: 32px; padding: 0 12px; border: none; border-radius: var(--r-pill); background: var(--bg-sunken); color: var(--ink-primary); font-size: 14px; font-weight: 500; }
+    .search-suggest-chip:hover { background: var(--accent-soft); color: var(--accent); }
+    .search-suggest-clear { border: none; background: none; padding: 0; margin-left: 6px; font-size: var(--fs-caption); color: var(--ink-muted); text-decoration: underline; }
+
+    .report-pages img { background: var(--bg-sunken); }
+    .report-pages img.is-loaded { background: #FFFFFF; }
+    .report-page-error { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 40px 16px; border-radius: var(--r-sm); background: var(--bg-surface); box-shadow: 0 0 0 1px var(--line-subtle); text-align: center; }
+    .report-page-error strong { font-size: var(--fs-body); color: var(--ink-primary); }
+    .report-page-error span { font-size: var(--fs-small); color: var(--ink-secondary); }
+
+    .offline-bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 10px); z-index: 1200; display: none; align-items: center; gap: 12px; width: min(560px, calc(100% - 24px)); padding: 12px 12px 12px 16px; border-radius: var(--r-md); background: var(--ink-primary); color: var(--ink-inverse); box-shadow: 0 10px 28px rgba(25, 31, 40, 0.22); }
+    .offline-bar.show { display: flex; }
+    .offline-bar-text { flex: 1; min-width: 0; font-size: var(--fs-small); line-height: 1.45; }
+    .offline-bar-text strong { display: block; font-size: var(--fs-body); }
+    .offline-bar button { flex: none; height: 36px; padding: 0 14px; border: none; border-radius: var(--r-pill); background: var(--accent); color: #fff; font-size: 14px; font-weight: 600; }
+    @media (min-width: 992px) { .offline-bar { bottom: 20px; } }
+
     /* POLISH LAYER — v4 (모바일 밀도: 필터를 한눈에, 카드 간격, 가로로 넘기는 칩) */
     @media (max-width: 575.98px) {
       #view-projects .page-head { flex-wrap: nowrap !important; align-items: flex-start !important; }
@@ -3059,6 +3091,30 @@
   </style>
 </head>
 <body>
+  <div class="app-splash" id="appSplash" aria-hidden="true">
+    <div class="app-splash-mark">TW</div>
+    <div class="app-splash-name">이태웅</div>
+  </div>
+  <script>
+    (function () {
+      var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+      if (!standalone) return;
+      var el = document.getElementById("appSplash");
+      el.classList.add("show");
+      var done = false;
+      function hide() {
+        if (done) return; done = true;
+        el.classList.add("hide");
+        setTimeout(function () { el.classList.remove("show"); }, 320);
+      }
+      window.addEventListener("load", function () { setTimeout(hide, 450); });
+      setTimeout(hide, 2500);
+    })();
+  </script>
+  <div class="offline-bar" id="offlineBar" role="status" aria-live="polite">
+    <div class="offline-bar-text"><strong>인터넷 연결이 끊겼어요</strong>저장해 둔 화면을 보여 드리고 있어요. 연결되면 다시 불러올게요.</div>
+    <button type="button" id="offlineRetry">다시 연결</button>
+  </div>
   <!-- ============================================================
        INLINE SVG ICON SPRITE (Clean 1.75px Line Icons)
        ============================================================ -->
@@ -3773,6 +3829,7 @@
               <button type="button" class="search-clear" id="btnClearSearch" aria-label="검색어 지우기">
                 <svg class="icon icon-sm" aria-hidden="true"><use href="#i-x"/></svg>
               </button>
+              <div class="search-suggest" id="searchSuggest"></div>
             </div>
           </div>
           <div class="col-6 col-md-3">
@@ -5003,6 +5060,20 @@
           img.loading = i <= 2 ? "eager" : "lazy";
           img.decoding = "async";
           img.alt = r.title + " " + i + "쪽";
+          img.addEventListener("load", () => img.classList.add("is-loaded"));
+          img.addEventListener("error", () => {
+            const box = document.createElement("div");
+            box.className = "report-page-error";
+            box.innerHTML = `<strong>${i}쪽을 불러오지 못했어요</strong><span>인터넷 연결을 확인한 뒤 다시 시도해 주세요.</span><button type="button" class="btn-secondary-flat btn-sm-flat">다시 시도</button>`;
+            box.querySelector("button").addEventListener("click", () => {
+              const again = img.cloneNode();
+              again.classList.remove("is-loaded");
+              again.src = r.dir + "/" + i + ".jpg?retry=" + Date.now();
+              again.addEventListener("load", () => again.classList.add("is-loaded"));
+              box.replaceWith(again);
+            });
+            img.replaceWith(box);
+          });
           pages.appendChild(img);
         }
         document.getElementById("reportViewerBody").scrollTop = 0;
@@ -5974,6 +6045,62 @@
           clearSearch.classList.toggle("show", state.search.length > 0);
           renderProjectsView();
         });
+        // Search suggestions: recent + popular
+        const suggestBox = document.getElementById("searchSuggest");
+        const RECENT_KEY = "mypage.recentSearches";
+        const POPULAR = ["React", "Flutter", "Firebase", "PWA", "3D", "시뮬레이션", "교회"];
+        const readRecent = () => { try { return JSON.parse(localStorage.getItem(RECENT_KEY) || "[]").slice(0, 5); } catch (e) { return []; } };
+        const saveRecent = (q) => {
+          q = (q || "").trim();
+          if (q.length < 2) return;
+          const list = [q, ...readRecent().filter((x) => x !== q)].slice(0, 5);
+          try { localStorage.setItem(RECENT_KEY, JSON.stringify(list)); } catch (e) {}
+        };
+        const chip = (q) => `<button type="button" class="search-suggest-chip" data-suggest="${escapeHtml(q)}">${escapeHtml(q)}</button>`;
+        const renderSuggest = () => {
+          const recent = readRecent();
+          suggestBox.innerHTML =
+            (recent.length ? `<p class="search-suggest-title">최근 검색어<button type="button" class="search-suggest-clear" data-suggest-clear>지우기</button></p><div class="search-suggest-row">${recent.map(chip).join("")}</div>` : "") +
+            `<p class="search-suggest-title">자주 찾는 검색어</p><div class="search-suggest-row">${POPULAR.map(chip).join("")}</div>`;
+        };
+        const toggleSuggest = () => {
+          const open = document.activeElement === searchInput && searchInput.value.trim() === "";
+          if (open) renderSuggest();
+          suggestBox.classList.toggle("open", open);
+        };
+        searchInput.addEventListener("focus", toggleSuggest);
+        searchInput.addEventListener("input", toggleSuggest);
+        searchInput.addEventListener("blur", () => { saveRecent(searchInput.value); setTimeout(toggleSuggest, 0); });
+        searchInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") { saveRecent(searchInput.value); searchInput.blur(); }
+          if (e.key === "Escape") suggestBox.classList.remove("open");
+        });
+        suggestBox.addEventListener("mousedown", (e) => e.preventDefault());
+        suggestBox.addEventListener("click", (e) => {
+          if (e.target.closest("[data-suggest-clear]")) {
+            try { localStorage.removeItem(RECENT_KEY); } catch (err) {}
+            renderSuggest();
+            return;
+          }
+          const b = e.target.closest("[data-suggest]");
+          if (!b) return;
+          searchInput.value = b.dataset.suggest;
+          searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+          saveRecent(b.dataset.suggest);
+          searchInput.blur();
+        });
+
+        // Offline banner
+        const offlineBar = document.getElementById("offlineBar");
+        const syncOnline = () => offlineBar.classList.toggle("show", navigator.onLine === false);
+        window.addEventListener("online", syncOnline);
+        window.addEventListener("offline", syncOnline);
+        document.getElementById("offlineRetry").addEventListener("click", () => {
+          if (navigator.onLine) location.reload();
+          else showToast("아직 인터넷에 연결되지 않았어요", "i-x");
+        });
+        syncOnline();
+
         clearSearch.addEventListener("click", () => {
           state.search = "";
           searchInput.value = "";
