@@ -3050,6 +3050,7 @@
     .search-suggest-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .search-suggest-row:last-child { margin-bottom: 0; }
     .search-suggest-chip { height: 32px; padding: 0 12px; border: none; border-radius: var(--r-pill); background: var(--bg-sunken); color: var(--ink-primary); font-size: 14px; font-weight: 500; }
+    .search-suggest-num { margin-left: 2px; font-size: var(--fs-caption); color: var(--ink-muted); }
     .search-suggest-chip:hover { background: var(--accent-soft); color: var(--accent); }
     .search-suggest-clear { border: none; background: none; padding: 0; margin-left: 6px; font-size: var(--fs-caption); color: var(--ink-muted); text-decoration: underline; }
 
@@ -6048,7 +6049,11 @@
         // Search suggestions: recent + popular
         const suggestBox = document.getElementById("searchSuggest");
         const RECENT_KEY = "mypage.recentSearches";
-        const POPULAR = ["React", "Flutter", "Firebase", "PWA", "3D", "시뮬레이션", "교회"];
+        const POPULAR = ["Firebase", "PWA", "시뮬레이션", "교회", "노트", "3D", "축구", "Cloudflare"];
+        const countFor = (q) => {
+          q = q.toLowerCase();
+          return getAllProjects().filter((p) => `${p.title} ${p.summary || ""} ${p.url} ${p.host} ${(p.stack || []).join(" ")} ${getCategoryLabel(p.category)}`.toLowerCase().includes(q)).length;
+        };
         const readRecent = () => { try { return JSON.parse(localStorage.getItem(RECENT_KEY) || "[]").slice(0, 5); } catch (e) { return []; } };
         const saveRecent = (q) => {
           q = (q || "").trim();
@@ -6061,7 +6066,7 @@
           const recent = readRecent();
           suggestBox.innerHTML =
             (recent.length ? `<p class="search-suggest-title">최근 검색어<button type="button" class="search-suggest-clear" data-suggest-clear>지우기</button></p><div class="search-suggest-row">${recent.map(chip).join("")}</div>` : "") +
-            `<p class="search-suggest-title">자주 찾는 검색어</p><div class="search-suggest-row">${POPULAR.map(chip).join("")}</div>`;
+            `<p class="search-suggest-title">자주 찾는 검색어</p><div class="search-suggest-row">${POPULAR.map((q) => [q, countFor(q)]).filter(([, n]) => n > 0).map(([q, n]) => `<button type="button" class="search-suggest-chip" data-suggest="${escapeHtml(q)}">${escapeHtml(q)} <span class="search-suggest-num">${n}</span></button>`).join("")}</div>`;
         };
         const toggleSuggest = () => {
           const open = document.activeElement === searchInput && searchInput.value.trim() === "";
