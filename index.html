@@ -3034,6 +3034,8 @@
     .meta-host { color: var(--ink-muted); }
     /* 다크 모드에서도 이유 상자 대비 유지 */
     [data-theme="dark"] .card-why { color: var(--ink-primary); }
+    .card-extra-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-subtle); background: var(--bg-surface); color: var(--ink-primary); font-size: var(--fs-small); font-weight: 600; text-decoration: none; }
+    .card-extra-link:hover { color: var(--accent); border-color: var(--accent); }
   </style>
 </head>
 <body>
@@ -3210,6 +3212,7 @@
         "icon": "i-grid",
         "featured": true,
         "why": "큐티노트, 멀티노트 같은 아이디어를 담았고 실제로 잘 쓰이고 있어서, 다니는 교회에 자신 있게 내놓는 프로젝트입니다.",
+        "links": [{ "label": "교회 유튜브", "url": "https://youtube.com/@poongyo_church" }],
         "summary": "세종월드교회에서 사용하는 다양한 웹앱을 모은 런처 페이지입니다."
       },
       {
@@ -5105,6 +5108,7 @@
                 </div>
                 <p class="card-desc">${escapeHtml(project.summary || "링크를 열어 확인해 보세요.")}</p>
                 ${project.why ? `<p class="card-why">${escapeHtml(project.why)}</p>` : ""}
+                ${(project.links || []).map((l) => `<a class="card-extra-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${iconSvg("i-external", "icon icon-sm")}<span>${escapeHtml(l.label)}</span></a>`).join("")}
                 ${extraNote ? `<div class="note-preview">${escapeHtml(extraNote)}</div>` : ""}
               </div>
             </div>
