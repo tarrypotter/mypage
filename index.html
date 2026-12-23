@@ -3146,7 +3146,7 @@
         "host": "GitHub Pages",
         "stack": ["Portal", "Community"],
         "icon": "i-grid",
-        "featured": false,
+        "featured": true,
         "summary": "세종월드교회에서 사용하는 다양한 웹앱을 모은 런처 페이지입니다."
       },
       {
@@ -3599,7 +3599,7 @@
         <div class="section-head">
           <div>
             <h2 class="section-title" id="featuredHeading">대표 프로젝트</h2>
-            <p class="section-sub">30개 중 먼저 보여 드리고 싶은 4개입니다. 카드를 누르면 설명과 링크가 열립니다.</p>
+            <p class="section-sub">30개 중 먼저 보여 드리고 싶은 5개입니다. 카드를 누르면 설명과 링크가 열립니다.</p>
           </div>
           <button type="button" class="text-link-arrow" data-goto="projects">
             <span>전체 보기</span>
@@ -5178,14 +5178,14 @@
 
       function renderHomeView() {
         renderHeroLauncher();
-        const FEATURED_ORDER = ["wms-sim", "devportal-os", "tw-hub", "draftxi"];
+        const FEATURED_ORDER = ["wms-sim", "devportal-os", "tw-hub", "draftxi", "sejong-apps"];
         const featured = INITIAL_DATA.projects
           .filter((p) => p.featured)
           .sort((a, b) => {
             const ia = FEATURED_ORDER.indexOf(a.id), ib = FEATURED_ORDER.indexOf(b.id);
             return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
           })
-          .slice(0, 4);
+          .slice(0, 5);
         document.getElementById("featuredGrid").innerHTML = featured.map((p) => renderProjectCard(p)).join("");
 
         const recentSection = document.getElementById("homeRecentSection");
