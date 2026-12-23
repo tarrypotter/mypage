@@ -2829,6 +2829,46 @@
     .contact-row a:hover { color: var(--accent); }
     .contact-qr { margin: 0; text-align: center; }
     .contact-qr img { display: block; width: 128px; height: 128px; border-radius: var(--r-sm); background: #FFFFFF; }
+    .contact-panel { scroll-margin-top: 84px; }
+    .contact-panel:focus { outline: none; }
+    .hero-contact {
+      list-style: none;
+      margin: var(--sp-5) 0 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+    .hero-contact a, .hero-contact button {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 0;
+      border: 0;
+      background: none;
+      font: inherit;
+      font-size: var(--fs-small);
+      font-weight: 500;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .hero-contact a:hover, .hero-contact button:hover { color: var(--accent); }
+    .hero-contact .icon { color: var(--ink-muted); }
+    .hero-contact a:hover .icon, .hero-contact button:hover .icon { color: var(--accent); }
+    .spec-val-stack { display: flex; flex-direction: column; gap: 2px; }
+    .spec-inline-btn {
+      margin-left: 8px;
+      padding: 2px 10px;
+      border: 1px solid var(--line-subtle);
+      border-radius: 999px;
+      background: var(--bg-surface);
+      font: inherit;
+      font-size: var(--fs-caption);
+      font-weight: 600;
+      color: var(--accent);
+      cursor: pointer;
+    }
     .contact-qr figcaption { margin-top: var(--sp-2); font-size: var(--fs-caption); color: var(--ink-muted); }
   </style>
 </head>
@@ -2848,6 +2888,8 @@
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 4C7 4 3 7.2 3 11.2c0 2.5 1.6 4.7 4 6l-.8 3.3 3.7-2.3c.7.1 1.4.2 2.1.2 5 0 9-3.2 9-7.2S17 4 12 4Z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></symbol>
     <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M10 14L20 4M19 14v5a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4 19V7a1.5 1.5 0 0 1 1.5-1.5H10"/></symbol>
     <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
@@ -3378,6 +3420,9 @@
           <span class="cmd-label">검색</span>
           <span class="cmd-kbd">⌘K</span>
         </button>
+        <button type="button" class="icon-btn bordered" data-jump-contact aria-label="연락처 보기" title="연락처">
+          <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+        </button>
         <button type="button" class="icon-btn bordered" id="btnThemeToggle" aria-label="다크 모드 전환" title="테마 전환">
           <svg class="icon" id="themeIcon" aria-hidden="true"><use href="#i-moon"/></svg>
         </button>
@@ -3420,10 +3465,12 @@
                 <span>소개 보기</span>
               </button>
             </div>
-            <p class="hero-note">
-              모두 지금 열어볼 수 있는 실제 배포 링크입니다.
-              <a href="https://github.com/tarrypotter" target="_blank" rel="noopener noreferrer">GitHub 프로필</a>
-            </p>
+            <ul class="hero-contact" aria-label="연락처">
+              <li><a href="mailto:ai330928@gmail.com"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-mail"/></svg><span>ai330928@gmail.com</span></a></li>
+              <li><button type="button" data-jump-contact><svg class="icon icon-sm" aria-hidden="true"><use href="#i-chat"/></svg><span>카카오톡 ai3309</span></button></li>
+              <li><a href="https://www.instagram.com/ai330928" target="_blank" rel="noopener noreferrer"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-instagram"/></svg><span>@ai330928</span></a></li>
+              <li><a href="https://github.com/tarrypotter" target="_blank" rel="noopener noreferrer"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span></a></li>
+            </ul>
           </div>
 
           <div class="col-12 col-lg-5">
@@ -3525,7 +3572,7 @@
         </div>
       </section>
 
-      <section class="contact-panel" aria-labelledby="contactHeading">
+      <section class="contact-panel" id="contact" tabindex="-1" aria-labelledby="contactHeading">
         <div class="contact-main">
           <h2 class="section-title" id="contactHeading">함께 일하고 싶다면</h2>
           <p class="section-sub">채용이나 프로젝트 제안은 편한 방법으로 연락해 주세요.</p>
@@ -3671,6 +3718,21 @@
                 <div class="spec-row">
                   <dt class="spec-key">자신 있는 기술</dt>
                   <dd class="spec-val">Java, Spring Boot, Spring Framework, Flutter, React</dd>
+                </div>
+                <div class="spec-row">
+                  <dt class="spec-key">이메일</dt>
+                  <dd class="spec-val spec-val-stack">
+                    <a href="mailto:ai330928@gmail.com">ai330928@gmail.com</a>
+                    <a href="mailto:ai3309@naver.com">ai3309@naver.com</a>
+                  </dd>
+                </div>
+                <div class="spec-row">
+                  <dt class="spec-key">카카오톡</dt>
+                  <dd class="spec-val">ID ai3309 <button type="button" class="spec-inline-btn" data-jump-contact>QR 보기</button></dd>
+                </div>
+                <div class="spec-row">
+                  <dt class="spec-key">인스타그램</dt>
+                  <dd class="spec-val"><a href="https://www.instagram.com/ai330928" target="_blank" rel="noopener noreferrer">@ai330928</a></dd>
                 </div>
                 <div class="spec-row">
                   <dt class="spec-key">GitHub</dt>
@@ -4531,6 +4593,17 @@
         requestAnimationFrame(observeReveals);
       }
 
+      function jumpToContact() {
+        if (isAnyOverlayOpen()) closeAllOverlays();
+        if (state.view !== "home") navigate("home");
+        requestAnimationFrame(() => {
+          const el = document.getElementById("contact");
+          if (!el) return;
+          el.scrollIntoView({ behavior: state.settings.reduceMotion ? "auto" : "smooth", block: "start" });
+          el.focus({ preventScroll: true });
+        });
+      }
+
       function handleBack() {
         // Close open overlays first
         if (isAnyOverlayOpen()) {
@@ -5043,6 +5116,7 @@
           { group: "이동", label: "홈으로 이동", meta: "HOME", icon: "i-home", run: () => navigate("home") },
           { group: "이동", label: "전체 프로젝트 보기", meta: "PROJECTS", icon: "i-grid", run: () => navigate("projects") },
           { group: "이동", label: "소개 보기", meta: "소개", icon: "i-timeline", run: () => navigate("story") },
+          { group: "이동", label: "연락처 보기", meta: "이메일, 카카오톡, 인스타그램", icon: "i-mail", run: () => jumpToContact() },
           { group: "이동", label: "저장함 열기", meta: "SAVED", icon: "i-bookmark", run: () => navigate("saved") },
           { group: "이동", label: "설정 · 데이터 열기", meta: "SETTINGS", icon: "i-settings", run: () => navigate("settings") },
           { group: "명령", label: "새 프로젝트 링크 추가", meta: "+ ADD", icon: "i-plus", run: () => openAddLinkModal() },
@@ -5300,6 +5374,13 @@
 
         // Navigation buttons
         document.addEventListener("click", (e) => {
+          const contactBtn = e.target.closest("[data-jump-contact]");
+          if (contactBtn) {
+            e.preventDefault();
+            jumpToContact();
+            return;
+          }
+
           const navBtn = e.target.closest("[data-nav], [data-goto]");
           if (navBtn) {
             const target = navBtn.dataset.nav || navBtn.dataset.goto;
