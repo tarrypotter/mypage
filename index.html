@@ -2857,6 +2857,9 @@
     .hero-contact .icon { color: var(--ink-muted); }
     .hero-contact a:hover .icon, .hero-contact button:hover .icon { color: var(--accent); }
     .spec-qr { display: block; width: 112px; height: 112px; margin: var(--sp-2) 0 0 auto; border-radius: var(--r-sm); background: #FFFFFF; }
+    .story-contact { margin-top: var(--sp-4); }
+    #storyProfile { scroll-margin-top: 84px; }
+    #storyProfile:focus { outline: none; }
     .spec-val-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
     .spec-inline-btn {
       margin-left: 8px;
@@ -3683,7 +3686,13 @@
     <section class="view-panel" id="view-story" data-view="story" aria-labelledby="storyPageTitle">
       <div class="page-head">
         <h1 class="page-title" id="storyPageTitle">소개</h1>
-        <p class="page-desc">태어난 해부터 지금까지 연도별로 정리했습니다. 오른쪽에는 쓰는 기술을 모았습니다.</p>
+        <p class="page-desc">태어난 해부터 지금까지 연도별로 정리했고, 연락처와 쓰는 기술도 함께 모았습니다.</p>
+        <ul class="hero-contact story-contact" aria-label="연락처">
+          <li><a href="mailto:ai330928@gmail.com"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-mail"/></svg><span>ai330928@gmail.com</span></a></li>
+          <li><a href="mailto:ai3309@naver.com"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-mail"/></svg><span>ai3309@naver.com</span></a></li>
+          <li><button type="button" data-scroll-to="storyProfile"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-chat"/></svg><span>카카오톡 ai3309 (QR)</span></button></li>
+          <li><a href="https://www.instagram.com/ai330928" target="_blank" rel="noopener noreferrer"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-instagram"/></svg><span>@ai330928</span></a></li>
+        </ul>
       </div>
 
       <div class="row g-4">
@@ -3697,7 +3706,7 @@
 
         <div class="col-12 col-lg-5">
           <div class="d-flex flex-column gap-3">
-            <div class="profile-card">
+            <div class="profile-card" id="storyProfile" tabindex="-1">
               <h2 class="stack-group-title">기본 정보</h2>
               <dl class="spec-list">
                 <div class="spec-row">
@@ -5378,6 +5387,16 @@
 
         // Navigation buttons
         document.addEventListener("click", (e) => {
+          const scrollBtn = e.target.closest("[data-scroll-to]");
+          if (scrollBtn) {
+            const el = document.getElementById(scrollBtn.dataset.scrollTo);
+            if (el) {
+              el.scrollIntoView({ behavior: state.settings.reduceMotion ? "auto" : "smooth", block: "start" });
+              el.focus({ preventScroll: true });
+            }
+            return;
+          }
+
           const contactBtn = e.target.closest("[data-jump-contact]");
           if (contactBtn) {
             e.preventDefault();
