@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#F7F7F5" id="metaThemeColor" />
+  <meta name="theme-color" content="#F2F4F6" id="metaThemeColor" />
   <meta name="description" content="98년생 개발자 이태웅의 반응형 포트폴리오 & 프로젝트 아카이브. 대전보건대 컴퓨터공학과 졸업 후 아이패드 코딩, Go·Java, 맥북·Flutter, AI·React 웹앱까지 30개의 프로젝트를 한곳에 모았습니다." />
   <meta property="og:title" content="이태웅 — 개발자 포트폴리오 & 프로젝트 아카이브" />
   <meta property="og:description" content="Flutter와 React를 중심으로 만든 30개의 웹앱·시뮬레이션·3D·도구 모음." />
@@ -11,111 +11,130 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>이태웅 — 개발자 포트폴리오 & 프로젝트 아카이브</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141413'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' font-weight='700' fill='%23FFFFFF' text-anchor='middle'%3ETW%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233182F6'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-size='13' font-weight='700' fill='%23FFFFFF' text-anchor='middle'%3ETW%3C/text%3E%3C/svg%3E" />
 
-  <!-- Typography: Pretendard & JetBrains Mono -->
+  <!-- Typography: Pretendard -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 
   <!-- Bootstrap 5.3.3 -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
 
   <style>
     /* ============================================================
-       DESIGN SYSTEM — Editorial Single-Accent Tokens
+       DESIGN TOKENS — v2
+       회색 바탕 + 흰 면으로 구역을 나누고, 포인트 색은 파랑 하나만 씁니다.
        ============================================================ */
     :root {
-      --bg-canvas: #F6F6F3;
+      /* 면 (Surface) */
+      --bg-canvas: #F2F4F6;
       --bg-surface: #FFFFFF;
-      --bg-sunken: #EDECE7;
-      --bg-hover: #F1F0EC;
-      --bg-glass: rgba(246, 246, 243, 0.88);
-      --bg-nav-glass: rgba(255, 255, 255, 0.92);
+      --bg-sunken: #F2F4F6;
+      --bg-hover: #F7F8FA;
+      --bg-press: #EEF0F3;
+      --bg-glass: rgba(242, 244, 246, 0.86);
+      --bg-nav-glass: rgba(255, 255, 255, 0.94);
 
-      --ink-primary: #141413;
-      --ink-secondary: #52524E;
-      --ink-muted: #767670;
+      /* 글자 (Ink) */
+      --ink-primary: #191F28;
+      --ink-secondary: #4E5968;
+      --ink-muted: #8B95A1;
       --ink-inverse: #FFFFFF;
 
-      --line-subtle: rgba(20, 20, 19, 0.08);
-      --line-default: rgba(20, 20, 19, 0.13);
-      --line-strong: rgba(20, 20, 19, 0.24);
+      --line-subtle: #F2F4F6;
+      --line-default: #E5E8EB;
+      --line-strong: #D1D6DB;
 
-      /* Single solid accent (Cobalt Studio Blue) */
-      --accent: #2563EB;
-      --accent-hover: #1D4ED8;
-      --accent-soft: #EFF4FF;
-      --accent-border: rgba(37, 99, 235, 0.24);
+      /* 단색 포인트 */
+      --accent: #3182F6;
+      --accent-hover: #1B64DA;
+      --accent-soft: #E8F3FF;
+      --accent-border: rgba(49, 130, 246, 0.28);
 
-      --danger: #DC2626;
-      --danger-soft: #FEF2F2;
-      --success: #16A34A;
-      --success-soft: #F0FDF4;
+      --danger: #E42939;
+      --danger-soft: #FFEEEE;
+      --success: #03B26C;
+      --success-soft: #E5F8EF;
 
-      /* Consistent Radius Scale */
-      --r-xs: 6px;
-      --r-sm: 10px;
-      --r-md: 14px;
+      /* 라운드 규칙: 칩 8 · 버튼/입력/아이콘 12 · 면 20 */
+      --r-xs: 8px;
+      --r-sm: 12px;
+      --r-md: 20px;
       --r-lg: 20px;
       --r-pill: 999px;
 
-      /* Subtle editorial elevation */
-      --shadow-xs: 0 1px 2px rgba(20, 20, 19, 0.04);
-      --shadow-sm: 0 4px 14px rgba(20, 20, 19, 0.06);
-      --shadow-lg: 0 18px 48px rgba(20, 20, 19, 0.14);
+      /* 그림자는 떠 있는 요소(시트·모달·토스트)에만 */
+      --shadow-xs: none;
+      --shadow-sm: none;
+      --shadow-lg: 0 16px 48px rgba(0, 23, 51, 0.16);
 
-      /* Layout Metrics */
-      --appbar-h: 58px;
-      --tabbar-h: 64px;
+      /* 글자 단계 */
+      --fs-caption: 12px;
+      --fs-small: 13px;
+      --fs-body: 15px;
+      --fs-title: 17px;
+      --fs-h3: 20px;
+      --fs-h2: 26px;
+      --fs-h1: clamp(30px, 5vw, 40px);
+
+      /* 간격 (4의 배수) */
+      --sp-1: 4px;
+      --sp-2: 8px;
+      --sp-3: 12px;
+      --sp-4: 16px;
+      --sp-5: 20px;
+      --sp-6: 24px;
+      --sp-8: 32px;
+      --sp-10: 40px;
+      --sp-12: 48px;
+
+      --appbar-h: 56px;
+      --tabbar-h: 62px;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
       --safe-left: env(safe-area-inset-left, 0px);
       --safe-right: env(safe-area-inset-right, 0px);
 
-      /* Motion (emil-design-eng curves) */
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
-      --dur-fast: 150ms;
-      --dur-base: 240ms;
-      --dur-slow: 380ms;
+      /* 모션: 짧고 감속하는 곡선 하나 */
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-spring: cubic-bezier(0.23, 1, 0.32, 1);
+      --dur-fast: 120ms;
+      --dur-base: 200ms;
+      --dur-slow: 320ms;
 
-      --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
     html[data-theme="dark"] {
-      --bg-canvas: #111110;
-      --bg-surface: #1A1A18;
-      --bg-sunken: #232320;
-      --bg-hover: #252522;
-      --bg-glass: rgba(17, 17, 16, 0.88);
-      --bg-nav-glass: rgba(26, 26, 24, 0.92);
+      --bg-canvas: #101113;
+      --bg-surface: #1C1D21;
+      --bg-sunken: #26282D;
+      --bg-hover: #222428;
+      --bg-press: #2B2D33;
+      --bg-glass: rgba(16, 17, 19, 0.86);
+      --bg-nav-glass: rgba(28, 29, 33, 0.94);
 
-      --ink-primary: #F4F3EF;
-      --ink-secondary: #B5B4AC;
-      --ink-muted: #8E8D85;
-      --ink-inverse: #111110;
+      --ink-primary: #ECEEF1;
+      --ink-secondary: #B0B8C1;
+      --ink-muted: #7E8691;
+      --ink-inverse: #101113;
 
-      --line-subtle: rgba(255, 255, 255, 0.07);
-      --line-default: rgba(255, 255, 255, 0.12);
-      --line-strong: rgba(255, 255, 255, 0.24);
+      --line-subtle: #26282D;
+      --line-default: #2E3036;
+      --line-strong: #3D4047;
 
-      --accent: #3B82F6;
-      --accent-hover: #60A5FA;
-      --accent-soft: rgba(59, 130, 246, 0.14);
-      --accent-border: rgba(59, 130, 246, 0.32);
+      --accent: #4C94FF;
+      --accent-hover: #74ACFF;
+      --accent-soft: rgba(76, 148, 255, 0.16);
+      --accent-border: rgba(76, 148, 255, 0.34);
 
-      --danger: #F87171;
-      --danger-soft: rgba(248, 113, 113, 0.12);
-      --success: #4ADE80;
-      --success-soft: rgba(74, 222, 128, 0.12);
+      --danger: #FF6B6B;
+      --danger-soft: rgba(255, 107, 107, 0.14);
+      --success: #3DD68C;
+      --success-soft: rgba(61, 214, 140, 0.14);
 
-      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
-      --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.35);
-      --shadow-lg: 0 22px 56px rgba(0, 0, 0, 0.55);
+      --shadow-lg: 0 18px 56px rgba(0, 0, 0, 0.6);
     }
 
     /* ============================================================
@@ -177,7 +196,6 @@
     }
 
     .mono {
-      font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
     }
 
@@ -324,7 +342,6 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-family: var(--font-mono);
       font-size: 12px;
       font-weight: 600;
       letter-spacing: -0.04em;
@@ -349,7 +366,6 @@
     .brand-sub {
       font-size: 11px;
       color: var(--ink-muted);
-      font-family: var(--font-mono);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -415,7 +431,6 @@
     }
 
     .nav-count {
-      font-family: var(--font-mono);
       font-size: 10.5px;
       font-weight: 600;
       padding: 1px 5px;
@@ -453,7 +468,6 @@
     }
 
     .cmd-kbd {
-      font-family: var(--font-mono);
       font-size: 11px;
       padding: 2px 5px;
       border-radius: 5px;
@@ -577,7 +591,6 @@
       border-radius: var(--r-pill);
       background-color: var(--accent);
       color: #FFFFFF;
-      font-family: var(--font-mono);
       font-size: 9.5px;
       font-weight: 600;
       display: inline-flex;
@@ -753,17 +766,6 @@
       }
     }
 
-    .eyebrow {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--accent);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 14px;
-      display: block;
-    }
-
     .hero-title {
       font-size: clamp(2rem, 5.2vw, 3.25rem);
       font-weight: 800;
@@ -788,54 +790,6 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 12px;
-    }
-
-    /* Profile Spec Sheet (Right Column on Desktop) */
-    .profile-sheet {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--line-default);
-      border-radius: var(--r-lg);
-      padding: 22px;
-      box-shadow: var(--shadow-xs);
-    }
-
-    .profile-header {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--line-subtle);
-      margin-bottom: 14px;
-    }
-
-    .profile-monogram {
-      width: 52px;
-      height: 52px;
-      border-radius: var(--r-md);
-      background-color: var(--ink-primary);
-      color: var(--ink-inverse);
-      font-family: var(--font-mono);
-      font-size: 18px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      letter-spacing: -0.04em;
-      flex-shrink: 0;
-    }
-
-    .profile-name {
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin: 0 0 2px;
-    }
-
-    .profile-handle {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      color: var(--ink-muted);
-      margin: 0;
     }
 
     .spec-list {
@@ -869,47 +823,6 @@
       font-weight: 500;
       text-align: right;
       word-break: keep-all;
-    }
-
-    /* Stats Strip (Lucian #426 clean hairline grid) */
-    .stats-strip {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1px;
-      background-color: var(--line-subtle);
-      border: 1px solid var(--line-subtle);
-      border-radius: var(--r-md);
-      overflow: hidden;
-      margin: 28px 0 40px;
-    }
-
-    @media (min-width: 768px) {
-      .stats-strip {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        margin: 32px 0 52px;
-      }
-    }
-
-    .stat-cell {
-      background-color: var(--bg-surface);
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .stat-num {
-      font-family: var(--font-mono);
-      font-size: clamp(1.5rem, 2.8vw, 1.95rem);
-      font-weight: 600;
-      color: var(--ink-primary);
-      letter-spacing: -0.04em;
-      line-height: 1.1;
-    }
-
-    .stat-label {
-      font-size: 12.5px;
-      color: var(--ink-muted);
     }
 
     /* Section Header */
@@ -1071,7 +984,6 @@
     }
 
     .tag-featured {
-      font-family: var(--font-mono);
       font-size: 10px;
       font-weight: 600;
       padding: 2px 6px;
@@ -1122,7 +1034,6 @@
     }
 
     .meta-host {
-      font-family: var(--font-mono);
       font-size: 11px;
       color: var(--ink-muted);
       white-space: nowrap;
@@ -1195,7 +1106,6 @@
 
     .row-host-desktop {
       display: none;
-      font-family: var(--font-mono);
       font-size: 11.5px;
       color: var(--ink-muted);
       white-space: nowrap;
@@ -1404,7 +1314,6 @@
     }
 
     .cat-tab-num {
-      font-family: var(--font-mono);
       font-size: 11px;
       color: var(--ink-muted);
     }
@@ -1567,7 +1476,6 @@
     }
 
     .timeline-step {
-      font-family: var(--font-mono);
       font-size: 11.5px;
       font-weight: 600;
       color: var(--accent);
@@ -1606,12 +1514,9 @@
     }
 
     .stack-group-title {
-      font-family: var(--font-mono);
       font-size: 11.5px;
       font-weight: 600;
       color: var(--ink-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
       margin: 0 0 12px;
     }
 
@@ -1668,7 +1573,6 @@
     }
 
     .journey-mini-num {
-      font-family: var(--font-mono);
       font-size: 12px;
       font-weight: 600;
       color: var(--accent);
@@ -2012,11 +1916,9 @@
     }
 
     .cmd-group-label {
-      font-family: var(--font-mono);
       font-size: 11px;
       color: var(--ink-muted);
       padding: 8px 10px 4px;
-      text-transform: uppercase;
     }
 
     .cmd-item {
@@ -2056,7 +1958,6 @@
     }
 
     .cmd-item-meta {
-      font-family: var(--font-mono);
       font-size: 11px;
       color: var(--ink-muted);
       flex-shrink: 0;
@@ -2263,6 +2164,562 @@
     .helper-err.show {
       display: block;
     }
+
+    /* ============================================================
+       COMPONENT LAYER — v2
+       위 기본 규칙 위에 덮어쓰는 디자인 정리본입니다.
+       원칙: 회색 바탕 위 흰 면, 테두리·그림자 대신 면 색으로 구분,
+       포인트 색은 주 버튼·선택 상태에만, 장식 라벨과 반복 애니메이션은 쓰지 않습니다.
+       ============================================================ */
+    body {
+      font-size: var(--fs-body);
+      line-height: 1.6;
+      letter-spacing: -0.015em;
+      word-break: keep-all;
+    }
+
+    .scroll-progress { display: none; }
+
+    /* App bar */
+    .app-bar {
+      border-bottom-color: transparent;
+      backdrop-filter: saturate(160%) blur(16px);
+      -webkit-backdrop-filter: saturate(160%) blur(16px);
+    }
+    .app-bar.scrolled { border-bottom-color: var(--line-default); }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--r-xs);
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand-name { font-size: var(--fs-body); font-weight: 700; }
+    .brand-sub { font-size: var(--fs-caption); }
+
+    .desktop-nav {
+      background: transparent;
+      border: none;
+      padding: 0;
+      gap: 2px;
+    }
+    .desktop-nav-pill {
+      top: 0;
+      bottom: 0;
+      left: 0;
+      border: none;
+      border-radius: var(--r-sm);
+      background-color: var(--bg-surface);
+      box-shadow: none;
+    }
+    .desktop-nav-btn {
+      font-size: var(--fs-body);
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: var(--r-sm);
+      color: var(--ink-muted);
+    }
+    .desktop-nav-btn[aria-current="page"] { color: var(--ink-primary); font-weight: 600; }
+    .nav-count {
+      font-size: var(--fs-caption);
+      font-weight: 600;
+      padding: 0;
+      background: transparent;
+      color: inherit;
+      opacity: 0.7;
+    }
+
+    .icon-btn { border-radius: var(--r-sm); }
+    .icon-btn:hover { background-color: var(--bg-press); }
+    .icon-btn.bordered { border-color: transparent; background-color: var(--bg-surface); }
+
+    .cmd-trigger {
+      height: 38px;
+      border: none;
+      border-radius: var(--r-sm);
+      background-color: var(--bg-surface);
+      color: var(--ink-muted);
+      font-size: var(--fs-small);
+    }
+    .cmd-trigger:hover { color: var(--ink-primary); background-color: var(--bg-surface); }
+    .cmd-kbd {
+      font-size: 11px;
+      padding: 3px 6px;
+      border: none;
+      border-radius: 6px;
+      background-color: var(--bg-sunken);
+      color: var(--ink-muted);
+    }
+
+    /* Bottom tab bar: 선택 탭은 진한 글자, 나머지는 회색 */
+    .tab-bar {
+      background-color: var(--bg-nav-glass);
+      border-top: 1px solid var(--line-default);
+    }
+    .tab-btn {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      gap: 3px;
+    }
+    .tab-btn::before { display: none; }
+    .tab-btn[aria-current="page"] { color: var(--ink-primary); font-weight: 600; }
+    .tab-btn .icon { width: 22px; height: 22px; }
+    .tab-badge { font-size: 10px; top: 5px; }
+
+    /* Views: 화면 전환은 짧은 페이드 하나만 */
+    .view-panel.active { animation: viewFade var(--dur-base) var(--ease-out); }
+    @keyframes viewFade { from { opacity: 0; } to { opacity: 1; } }
+
+    .reveal, .reveal.in { opacity: 1; transform: none; transition: none; }
+
+    /* Buttons: 주 버튼 하나, 나머지는 회색 면 버튼 */
+    .btn-primary-solid,
+    .btn-secondary-flat,
+    .btn-danger-flat {
+      height: 52px;
+      padding: 0 22px;
+      border: none;
+      border-radius: var(--r-sm);
+      font-size: 16px;
+      font-weight: 600;
+      gap: 8px;
+    }
+    .btn-primary-solid { background-color: var(--accent); color: #FFFFFF; }
+    .btn-primary-solid:hover { background-color: var(--accent-hover); color: #FFFFFF; }
+    .btn-secondary-flat { background-color: var(--bg-sunken); color: var(--ink-primary); }
+    .btn-secondary-flat:hover { background-color: var(--bg-press); border-color: transparent; }
+    .btn-danger-flat { background-color: var(--danger-soft); color: var(--danger); }
+    .btn-primary-solid:active,
+    .btn-secondary-flat:active,
+    .btn-danger-flat:active { transform: scale(0.97); }
+    .btn-sm-flat {
+      height: 38px;
+      padding: 0 14px;
+      font-size: 14px;
+      border-radius: var(--r-sm);
+    }
+
+    .text-link-arrow {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      gap: 2px;
+    }
+    .text-link-arrow:hover { color: var(--ink-primary); }
+
+    /* ---------------- Home: hero ---------------- */
+    .hero-section {
+      padding: 20px 0 40px;
+      border-bottom: none;
+    }
+    @media (min-width: 768px) {
+      .hero-section { padding: 36px 0 56px; }
+    }
+    .hero-title {
+      font-size: var(--fs-h1);
+      font-weight: 700;
+      line-height: 1.32;
+      letter-spacing: -0.03em;
+      margin: 0 0 var(--sp-4);
+    }
+    .hero-lead {
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--ink-secondary);
+      max-width: 34em;
+      margin: 0 0 var(--sp-8);
+    }
+    .hero-actions { gap: var(--sp-4); }
+    .hero-note {
+      margin: var(--sp-5) 0 0;
+      font-size: var(--fs-small);
+      color: var(--ink-muted);
+    }
+    .hero-note a { color: var(--ink-secondary); text-decoration: underline; text-underline-offset: 3px; }
+
+    /* 프로젝트 런처: 만든 앱을 앱 아이콘처럼 한눈에 */
+    .launcher-panel {
+      background-color: var(--bg-surface);
+      border-radius: var(--r-md);
+      padding: var(--sp-5);
+    }
+    @media (min-width: 992px) {
+      .launcher-panel { padding: var(--sp-6); }
+    }
+    .launcher-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--sp-3);
+      margin-bottom: var(--sp-5);
+    }
+    .launcher-title {
+      font-size: var(--fs-title);
+      font-weight: 700;
+      margin: 0;
+    }
+    .launcher-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--sp-5) var(--sp-2);
+    }
+    @media (min-width: 576px) and (max-width: 991.98px) {
+      .launcher-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    }
+    .launcher-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--sp-2);
+      min-width: 0;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+    .launcher-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--r-sm);
+      background-color: var(--bg-sunken);
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+    }
+    .launcher-icon .icon { width: 24px; height: 24px; }
+    .launcher-tile:hover .launcher-icon { background-color: var(--bg-press); }
+    .launcher-tile:active .launcher-icon { transform: scale(0.92); }
+    .launcher-label {
+      width: 100%;
+      font-size: var(--fs-caption);
+      line-height: 1.3;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .launcher-tile.is-extra { display: none; }
+    @media (min-width: 576px) {
+      .launcher-tile.is-extra { display: flex; }
+    }
+
+    /* Section heads */
+    .section-head { align-items: center; margin-bottom: var(--sp-4); }
+    .section-title {
+      font-size: var(--fs-h3);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0 0 2px;
+    }
+    .section-sub { font-size: 14px; color: var(--ink-muted); }
+    .home-section { margin-bottom: var(--sp-12); }
+
+    .page-head {
+      margin-bottom: var(--sp-6);
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .page-title {
+      font-size: var(--fs-h2);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin: 0 0 var(--sp-1);
+    }
+    .page-desc { font-size: var(--fs-body); color: var(--ink-secondary); }
+
+    /* ---------------- Project cards ---------------- */
+    .projects-grid { gap: var(--sp-3); }
+    @media (min-width: 640px) { .projects-grid { gap: var(--sp-4); } }
+
+    .project-card {
+      border: none;
+      border-radius: var(--r-md);
+      padding: var(--sp-5);
+      gap: var(--sp-4);
+      transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+    }
+    .project-card:hover {
+      border-color: transparent;
+      box-shadow: none;
+      transform: none;
+      background-color: var(--bg-hover);
+    }
+    .project-card:active { transform: scale(0.985); }
+    .compact-cards .project-card { padding: var(--sp-4); gap: var(--sp-3); }
+
+    .project-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--r-sm);
+      background-color: var(--bg-sunken);
+      color: var(--ink-primary);
+    }
+    .project-icon .icon { width: 22px; height: 22px; }
+    .project-card:hover .project-icon { background-color: var(--bg-press); color: var(--ink-primary); }
+
+    .card-body { gap: var(--sp-1); }
+    .card-title {
+      font-size: var(--fs-title);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .card-desc {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+    }
+    .tag-featured {
+      font-size: var(--fs-caption);
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+    .card-meta {
+      padding-top: 0;
+      border-top: none;
+      font-size: var(--fs-caption);
+    }
+    .meta-tags { gap: var(--sp-1); flex-wrap: nowrap; }
+    .meta-chip {
+      font-size: var(--fs-caption);
+      font-weight: 500;
+      color: var(--ink-secondary);
+      background-color: var(--bg-sunken);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .project-card:hover .meta-chip { background-color: var(--bg-press); }
+    .meta-host { font-size: var(--fs-caption); color: var(--ink-muted); }
+    .open-inline-link { width: 32px; height: 32px; border-radius: var(--r-xs); }
+    .open-inline-link:hover { background-color: var(--bg-press); color: var(--ink-primary); }
+    .bookmark-btn.saved { color: var(--ink-primary); }
+    .bookmark-btn.saved svg { fill: currentColor; }
+
+    /* List view */
+    .projects-list {
+      border: none;
+      border-radius: var(--r-md);
+      background-color: var(--bg-surface);
+      overflow: hidden;
+    }
+    .project-row { border-bottom: 1px solid var(--line-subtle); padding: 14px var(--sp-5); }
+    .project-row:hover { background-color: var(--bg-hover); }
+    .row-title { font-size: var(--fs-body); font-weight: 600; }
+    .row-host-desktop, .row-sub-mobile { font-size: var(--fs-caption); }
+
+    /* ---------------- Filters & forms ---------------- */
+    .filter-panel {
+      border: none;
+      border-radius: var(--r-md);
+      background-color: var(--bg-surface);
+      padding: var(--sp-5);
+      box-shadow: none;
+    }
+    .field-label {
+      font-size: var(--fs-small);
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 6px;
+    }
+    .form-control-clean,
+    .form-select-clean,
+    .textarea-clean {
+      border: 1px solid transparent;
+      border-radius: var(--r-sm);
+      background-color: var(--bg-sunken);
+      color: var(--ink-primary);
+      font-size: var(--fs-body);
+    }
+    .form-control-clean, .form-select-clean { height: 48px; }
+    .form-control-clean:focus,
+    .form-select-clean:focus,
+    .textarea-clean:focus {
+      background-color: var(--bg-surface);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .form-control-clean::placeholder, .textarea-clean::placeholder { color: var(--ink-muted); }
+
+    .cat-tabs { gap: var(--sp-2); padding: 0; background: transparent; border: none; }
+    .cat-tab-pill { display: none; }
+    .cat-tab {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: var(--r-pill);
+      background-color: var(--bg-sunken);
+      color: var(--ink-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+    }
+    .cat-tab[aria-selected="true"] {
+      background-color: var(--ink-primary);
+      color: var(--ink-inverse);
+      font-weight: 600;
+    }
+    .cat-tab-num { font-size: var(--fs-caption); color: inherit; opacity: 0.6; }
+    .cat-tab[aria-selected="true"] .cat-tab-num { color: inherit; opacity: 0.7; }
+
+    .toolbar-row { margin: var(--sp-5) 0 var(--sp-3); }
+    .result-meta { font-size: 14px; color: var(--ink-muted); }
+    .result-meta strong { color: var(--ink-primary); }
+    .view-toggle {
+      border: none;
+      border-radius: var(--r-sm);
+      background-color: var(--bg-surface);
+      padding: 3px;
+    }
+    .view-toggle-btn { border-radius: 9px; color: var(--ink-muted); }
+    .view-toggle-btn.active { background-color: var(--bg-sunken); color: var(--ink-primary); box-shadow: none; }
+
+    .empty-state {
+      border: none;
+      border-radius: var(--r-md);
+      background-color: var(--bg-surface);
+    }
+    .empty-icon { border-radius: var(--r-sm); background-color: var(--bg-sunken); color: var(--ink-muted); }
+    .empty-title { font-size: var(--fs-title); font-weight: 700; }
+    .empty-desc { font-size: 14px; }
+
+    /* ---------------- Story ---------------- */
+    .timeline-card {
+      border: none;
+      border-radius: var(--r-md);
+      background-color: var(--bg-surface);
+      padding: var(--sp-5);
+      box-shadow: none;
+    }
+    .timeline-item.lit .timeline-card { border-color: transparent; box-shadow: none; }
+    .timeline-track { background-color: var(--line-strong); }
+    .timeline-progress { background-color: var(--ink-primary); }
+    .timeline-dot { border-color: var(--bg-canvas); background-color: var(--line-strong); }
+    .timeline-item.lit .timeline-dot { background-color: var(--ink-primary); box-shadow: none; }
+    .timeline-step {
+      font-size: var(--fs-small);
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .timeline-heading { font-size: var(--fs-title); font-weight: 700; letter-spacing: -0.02em; }
+    .timeline-body { font-size: var(--fs-body); line-height: 1.7; color: var(--ink-secondary); }
+
+    .stack-card,
+    .settings-card,
+    .profile-card {
+      border: none;
+      border-radius: var(--r-md);
+      background-color: var(--bg-surface);
+      padding: var(--sp-6);
+      box-shadow: none;
+    }
+    .stack-group-title,
+    .settings-card-title {
+      font-size: var(--fs-title);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+      margin: 0 0 var(--sp-3);
+    }
+    .settings-card-desc { font-size: 14px; color: var(--ink-muted); }
+    .stack-row { padding: 12px 0; border-bottom-color: var(--line-subtle); }
+    .stack-name { font-size: var(--fs-body); font-weight: 600; }
+    .stack-note { font-size: 14px; color: var(--ink-muted); }
+
+    .profile-card .spec-row { padding: 12px 0; font-size: var(--fs-body); }
+    .profile-card .spec-key { font-size: 14px; }
+    .profile-card .spec-val a { color: var(--accent); }
+
+    .home-journey-grid { gap: var(--sp-3); }
+    .journey-mini {
+      border: none;
+      border-radius: var(--r-md);
+      background-color: var(--bg-surface);
+      padding: var(--sp-5);
+    }
+    .journey-mini-num {
+      font-size: var(--fs-small);
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: var(--sp-2);
+    }
+    .journey-mini h3 { font-size: var(--fs-title); font-weight: 700; }
+    .journey-mini p { font-size: 14px; line-height: 1.65; color: var(--ink-secondary); }
+
+    /* ---------------- Settings ---------------- */
+    .setting-row { border-bottom-color: var(--line-subtle); padding: 16px 0; }
+    .setting-label { font-size: var(--fs-body); font-weight: 600; }
+    .setting-hint { font-size: var(--fs-small); color: var(--ink-muted); }
+    .seg-control { border: none; border-radius: var(--r-sm); background-color: var(--bg-sunken); padding: 3px; }
+    .seg-btn { border-radius: 9px; font-size: 14px; }
+    .seg-btn.active { background-color: var(--bg-surface); color: var(--ink-primary); box-shadow: none; font-weight: 600; }
+    .ui-switch input:checked + .ui-switch-track { background-color: var(--accent); }
+    .spec-table th { color: var(--ink-muted); font-weight: 500; }
+    .spec-table th, .spec-table td { font-size: 14px; border-bottom-color: var(--line-subtle); }
+
+    .sub-tabs {
+      display: flex;
+      padding: 0;
+      border-radius: 0;
+      background: transparent;
+      border-bottom: 1px solid var(--line-default);
+      gap: var(--sp-5);
+      margin-bottom: var(--sp-5);
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .sub-tab-btn {
+      font-size: var(--fs-body);
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding: 10px 0;
+      border-radius: 0;
+      background: transparent;
+      white-space: nowrap;
+    }
+    .sub-tab-btn.active { color: var(--ink-primary); font-weight: 600; background: transparent; box-shadow: inset 0 -2px 0 var(--ink-primary); }
+
+    .note-preview { border-radius: var(--r-xs); background-color: var(--bg-sunken); border: none; font-size: var(--fs-small); }
+
+    /* ---------------- Overlays ---------------- */
+    .detail-sheet, .dialog-modal { border: none; box-shadow: var(--shadow-lg); }
+    @media (min-width: 768px) {
+      .detail-sheet, .dialog-modal { border-radius: var(--r-md); }
+    }
+    @media (max-width: 767.98px) {
+      .detail-sheet { border-radius: var(--r-md) var(--r-md) 0 0; }
+    }
+    .sheet-head { border-bottom-color: transparent; }
+    .sheet-foot { border-top-color: transparent; }
+    .url-copy-box { border: none; border-radius: var(--r-sm); background-color: var(--bg-sunken); }
+    .url-copy-text { font-size: var(--fs-small); }
+
+    .cmd-input-wrap { border-bottom-color: var(--line-default); }
+    .cmd-group-label { font-size: var(--fs-caption); font-weight: 600; color: var(--ink-muted); }
+    .cmd-item { border-radius: var(--r-sm); }
+    .cmd-item:hover, .cmd-item.selected { background-color: var(--bg-sunken); }
+
+    .toast-item {
+      border: none;
+      border-radius: var(--r-sm);
+      background-color: var(--ink-primary);
+      color: var(--ink-inverse);
+      box-shadow: var(--shadow-lg);
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .toast-item .icon { color: inherit; }
+
+    .site-footer { border-top: none; font-size: var(--fs-small); color: var(--ink-muted); }
   </style>
 </head>
 <body>
@@ -2725,7 +3182,7 @@
         <button type="button" class="desktop-nav-btn" data-nav="projects">프로젝트 <span class="nav-count" id="navProjectCount">30</span></button>
         <button type="button" class="desktop-nav-btn" data-nav="story">스토리</button>
         <button type="button" class="desktop-nav-btn" data-nav="saved">저장함 <span class="nav-count" id="navSavedCount" style="display:none">0</span></button>
-        <button type="button" class="desktop-nav-btn" data-nav="settings">설정 · 데이터</button>
+        <button type="button" class="desktop-nav-btn" data-nav="settings">설정</button>
       </nav>
 
       <div class="app-bar-right">
@@ -2752,95 +3209,50 @@
       <div class="hero-section">
         <div class="row g-4 g-lg-5 align-items-center">
           <div class="col-12 col-lg-7">
-            <span class="eyebrow">1998 · Daejeon · Developer</span>
             <h1 class="hero-title" id="heroHeading">
-              아이패드로 놓지 않았던 코드,<br />
-              이제 <span class="tabular" id="heroCountText">30</span>개의 웹앱으로.
+              아이패드로 놓지 않았던 코드가<br />
+              <span class="tabular" id="heroCountText">30</span>개의 웹앱이 되었습니다.
             </h1>
             <p class="hero-lead">
-              대전보건대 컴퓨터공학과를 졸업한 이태웅입니다.
-              아이패드로 Go와 Java를 익히던 시절을 지나 맥북에서 Flutter에 몰입했고,
-              지금은 다양한 AI 도구와 React를 결합해 시뮬레이션·3D·일상 도구 웹앱을 만들고 배포합니다.
+              대전보건대학교 컴퓨터공학과를 졸업한 98년생 개발자 이태웅입니다.
+              맥북에서 Flutter로 모바일 화면을 익혔고, 지금은 React와 AI 도구로
+              일상 도구, 시뮬레이션, 3D 웹앱을 직접 만들어 배포합니다.
             </p>
             <div class="hero-actions">
               <button type="button" class="btn-primary-solid" data-goto="projects">
-                <span>프로젝트 둘러보기</span>
-                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                <span>프로젝트 <span class="tabular" id="heroCtaCount">30</span>개 보기</span>
               </button>
               <button type="button" class="btn-secondary-flat" data-goto="story">
-                <span>개발 스토리 보기</span>
+                <span>걸어온 과정</span>
               </button>
             </div>
+            <p class="hero-note">
+              모두 지금 열어볼 수 있는 실제 배포 링크입니다.
+              <a href="https://github.com/tarrypotter" target="_blank" rel="noopener noreferrer">GitHub 프로필</a>
+            </p>
           </div>
 
           <div class="col-12 col-lg-5">
-            <aside class="profile-sheet" aria-label="개발자 기본 정보">
-              <div class="profile-header">
-                <div class="profile-monogram" aria-hidden="true">TW</div>
-                <div>
-                  <h2 class="profile-name">이태웅</h2>
-                  <p class="profile-handle">@tarrypotter · Lee Taewoong</p>
-                </div>
+            <aside class="launcher-panel" aria-labelledby="launcherHeading">
+              <div class="launcher-head">
+                <h2 class="launcher-title" id="launcherHeading">직접 만든 앱</h2>
+                <button type="button" class="text-link-arrow" data-goto="projects">
+                  <span>전체 보기</span>
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                </button>
               </div>
-              <dl class="spec-list">
-                <div class="spec-row">
-                  <dt class="spec-key">출생</dt>
-                  <dd class="spec-val tabular">1998년생</dd>
-                </div>
-                <div class="spec-row">
-                  <dt class="spec-key">학력</dt>
-                  <dd class="spec-val">대전보건대 컴퓨터공학과 졸업</dd>
-                </div>
-                <div class="spec-row">
-                  <dt class="spec-key">주력 분야</dt>
-                  <dd class="spec-val">Flutter · React · 웹앱</dd>
-                </div>
-                <div class="spec-row">
-                  <dt class="spec-key">경험 언어</dt>
-                  <dd class="spec-val">Go · Java · Dart · JS · Python</dd>
-                </div>
-                <div class="spec-row">
-                  <dt class="spec-key">만드는 것</dt>
-                  <dd class="spec-val">프로필 · 시뮬레이션 · 3D · PWA</dd>
-                </div>
-                <div class="spec-row">
-                  <dt class="spec-key">GitHub</dt>
-                  <dd class="spec-val">
-                    <a href="https://github.com/tarrypotter" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">github.com/tarrypotter</a>
-                  </dd>
-                </div>
-              </dl>
+              <div class="launcher-grid" id="heroLauncher"></div>
             </aside>
           </div>
         </div>
       </div>
 
-      <!-- Clean Stats Strip -->
-      <div class="stats-strip" aria-label="핵심 지표">
-        <div class="stat-cell">
-          <span class="stat-num" id="statTotalProjects">30</span>
-          <span class="stat-label">배포된 프로젝트</span>
-        </div>
-        <div class="stat-cell">
-          <span class="stat-num">4</span>
-          <span class="stat-label">분류 카테고리</span>
-        </div>
-        <div class="stat-cell">
-          <span class="stat-num">3</span>
-          <span class="stat-label">호스팅 플랫폼</span>
-        </div>
-        <div class="stat-cell">
-          <span class="stat-num" id="statSavedCount">0</span>
-          <span class="stat-label">내 기기 저장 항목</span>
-        </div>
-      </div>
-
       <!-- Featured Projects -->
-      <section class="mb-5" aria-labelledby="featuredHeading">
+      <section class="home-section" aria-labelledby="featuredHeading">
         <div class="section-head">
           <div>
             <h2 class="section-title" id="featuredHeading">대표 프로젝트</h2>
-            <p class="section-sub">카드를 눌러 상세 정보, 개인 메모, 바로가기를 확인할 수 있습니다.</p>
+            <p class="section-sub">카드를 누르면 설명과 사용한 기술, 바로가기 링크가 열립니다.</p>
           </div>
           <button type="button" class="text-link-arrow" data-goto="projects">
             <span>전체 보기</span>
@@ -2851,11 +3263,11 @@
       </section>
 
       <!-- Recent / Saved dynamic strip -->
-      <section class="mb-5" id="homeRecentSection" style="display:none" aria-labelledby="recentHeading">
+      <section class="home-section" id="homeRecentSection" style="display:none" aria-labelledby="recentHeading">
         <div class="section-head">
           <div>
             <h2 class="section-title" id="recentHeading">최근 열어본 프로젝트</h2>
-            <p class="section-sub">이 기기의 IndexedDB에 기록된 방문 내역입니다.</p>
+            <p class="section-sub">이 기기에서 최근에 열어본 프로젝트입니다.</p>
           </div>
           <button type="button" class="text-link-arrow" data-goto="saved">
             <span>저장함 열기</span>
@@ -2870,26 +3282,26 @@
         <div class="section-head">
           <div>
             <h2 class="section-title" id="journeyPreviewHeading">걸어온 흐름</h2>
-            <p class="section-sub">환경보다 꾸준함으로 이어온 개발 기록입니다.</p>
+            <p class="section-sub">장비가 바뀌어도 코드는 계속 써 왔습니다.</p>
           </div>
           <button type="button" class="text-link-arrow" data-goto="story">
-            <span>연혁 자세히 보기</span>
+            <span>자세히 보기</span>
             <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg>
           </button>
         </div>
         <div class="home-journey-grid">
           <article class="journey-mini reveal">
-            <span class="journey-mini-num">STEP 01 · iPad</span>
+            <span class="journey-mini-num">아이패드 시절</span>
             <h3>아이패드로 지켜낸 코딩</h3>
             <p>컴퓨터공학과 졸업 후에도 아이패드로 코드를 놓지 않고 Go, Java 등 여러 언어를 꾸준히 연습했습니다.</p>
           </article>
           <article class="journey-mini reveal">
-            <span class="journey-mini-num">STEP 02 · MacBook &amp; Flutter</span>
+            <span class="journey-mini-num">맥북과 Flutter</span>
             <h3>본격적인 앱 개발 몰입</h3>
             <p>맥북 구입 후 더 깊이 파고들며 Flutter를 중심으로 화면 설계와 모바일 사용자 경험을 다듬었습니다.</p>
           </article>
           <article class="journey-mini reveal">
-            <span class="journey-mini-num">STEP 03 · AI &amp; React</span>
+            <span class="journey-mini-num">AI와 React</span>
             <h3>아이디어를 곧바로 배포</h3>
             <p>다양한 AI 도구와 React 웹앱을 조합해 시뮬레이션, 3D 뷰어, 교회·일상 도구 30종을 완성했습니다.</p>
           </article>
@@ -2902,9 +3314,9 @@
       <div class="page-head d-flex flex-wrap align-items-end justify-content-between gap-3">
         <div>
           <h1 class="page-title" id="projectsPageTitle">프로젝트 아카이브</h1>
-          <p class="page-desc">직접 만들고 배포한 30개의 링크와 내가 추가한 링크를 검색·분류·메모할 수 있습니다.</p>
+          <p class="page-desc">직접 만들어 배포한 30개 프로젝트입니다. 카드를 누르면 설명과 링크가 열립니다.</p>
         </div>
-        <button type="button" class="btn-primary-solid btn-sm-flat" id="btnOpenAddLink">
+        <button type="button" class="btn-secondary-flat btn-sm-flat" id="btnOpenAddLink">
           <svg class="icon icon-sm" aria-hidden="true"><use href="#i-plus"/></svg>
           <span>링크 추가</span>
         </button>
@@ -2974,7 +3386,7 @@
     <section class="view-panel" id="view-story" data-view="story" aria-labelledby="storyPageTitle">
       <div class="page-head">
         <h1 class="page-title" id="storyPageTitle">개발 스토리</h1>
-        <p class="page-desc">아이패드에서 맥북으로, Flutter에서 AI·React 웹앱까지 걸어온 과정과 기술 정리입니다.</p>
+        <p class="page-desc">아이패드에서 맥북으로, Flutter에서 AI와 React 웹앱까지 걸어온 과정과 쓰는 기술입니다.</p>
       </div>
 
       <div class="row g-4">
@@ -2988,6 +3400,34 @@
 
         <div class="col-12 col-lg-5">
           <div class="d-flex flex-column gap-3">
+            <div class="profile-card">
+              <h2 class="stack-group-title">기본 정보</h2>
+              <dl class="spec-list">
+                <div class="spec-row">
+                  <dt class="spec-key">이름</dt>
+                  <dd class="spec-val">이태웅 (Lee Taewoong)</dd>
+                </div>
+                <div class="spec-row">
+                  <dt class="spec-key">출생</dt>
+                  <dd class="spec-val tabular">1998년생</dd>
+                </div>
+                <div class="spec-row">
+                  <dt class="spec-key">학력</dt>
+                  <dd class="spec-val">대전보건대학교 컴퓨터공학과 졸업</dd>
+                </div>
+                <div class="spec-row">
+                  <dt class="spec-key">주력 분야</dt>
+                  <dd class="spec-val">Flutter, React, 웹앱</dd>
+                </div>
+                <div class="spec-row">
+                  <dt class="spec-key">GitHub</dt>
+                  <dd class="spec-val">
+                    <a href="https://github.com/tarrypotter" target="_blank" rel="noopener noreferrer">github.com/tarrypotter</a>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
             <div class="stack-card">
               <h2 class="stack-group-title">주력 스택</h2>
               <div class="stack-list">
@@ -3096,7 +3536,7 @@
     <!-- VIEW: SETTINGS & DATA -->
     <section class="view-panel" id="view-settings" data-view="settings" aria-labelledby="settingsPageTitle">
       <div class="page-head">
-        <h1 class="page-title" id="settingsPageTitle">설정 · 데이터</h1>
+        <h1 class="page-title" id="settingsPageTitle">설정과 데이터</h1>
         <p class="page-desc">화면 설정은 LocalStorage에, 북마크·메모·커스텀 링크·방문 기록은 IndexedDB에 저장됩니다.</p>
       </div>
 
@@ -3691,7 +4131,7 @@
         const runUpdate = () => {
           document.documentElement.setAttribute("data-theme", resolved);
           const meta = document.getElementById("metaThemeColor");
-          if (meta) meta.setAttribute("content", resolved === "dark" ? "#111110" : "#F6F6F3");
+          if (meta) meta.setAttribute("content", resolved === "dark" ? "#101113" : "#F2F4F6");
           const icon = document.getElementById("themeIcon");
           if (icon) icon.innerHTML = `<use href="#${resolved === "dark" ? "i-sun" : "i-moon"}"/>`;
           document.querySelectorAll("[data-theme-choice]").forEach((btn) => {
@@ -3859,8 +4299,7 @@
 
         document.getElementById("navProjectCount").textContent = total;
         document.getElementById("heroCountText").textContent = total;
-        document.getElementById("statTotalProjects").textContent = total;
-        document.getElementById("statSavedCount").textContent = bmCount + noteCount;
+        document.getElementById("heroCtaCount").textContent = total;
 
         const navSaved = document.getElementById("navSavedCount");
         if (savedTotal > 0) {
@@ -3909,8 +4348,8 @@
               <div class="card-body mt-2">
                 <div class="card-title-row">
                   <h3 class="card-title">${escapeHtml(project.title)}</h3>
-                  ${project.featured ? `<span class="tag-featured">PICK</span>` : ""}
-                  ${project.custom ? `<span class="tag-featured">CUSTOM</span>` : ""}
+                  ${project.featured ? `<span class="tag-featured">대표</span>` : ""}
+                  ${project.custom ? `<span class="tag-featured">직접 추가</span>` : ""}
                 </div>
                 <p class="card-desc">${escapeHtml(project.summary || "링크를 열어 확인해 보세요.")}</p>
                 ${extraNote ? `<div class="note-preview">${escapeHtml(extraNote)}</div>` : ""}
@@ -3918,10 +4357,9 @@
             </div>
             <div class="card-meta">
               <div class="meta-tags">
-                <span class="meta-chip">${escapeHtml(catLabel)}</span>
-                <span class="meta-host">${escapeHtml(project.host)}</span>
+                ${(project.stack && project.stack.length ? project.stack.slice(0, 3) : [catLabel]).map((t) => `<span class="meta-chip">${escapeHtml(t)}</span>`).join("")}
               </div>
-              ${visit && visit.count > 0 ? `<span class="mono" style="font-size:11px;flex-shrink:0">${visit.count}회</span>` : ""}
+              <span class="meta-host">${escapeHtml(project.host)}</span>
             </div>
           </article>
         `;
@@ -3937,7 +4375,7 @@
             <div class="row-title-wrap">
               <div class="row-title">
                 ${escapeHtml(project.title)}
-                ${project.custom ? `<span class="tag-featured ms-1">CUSTOM</span>` : ""}
+                ${project.custom ? `<span class="tag-featured ms-1">직접 추가</span>` : ""}
               </div>
               <div class="row-sub-mobile">${escapeHtml(catLabel)} · ${escapeHtml(project.host)}</div>
             </div>
@@ -4040,7 +4478,23 @@
         }
       }
 
+      function renderHeroLauncher() {
+        const launcher = document.getElementById("heroLauncher");
+        if (!launcher) return;
+        const ordered = [
+          ...INITIAL_DATA.projects.filter((p) => p.featured),
+          ...INITIAL_DATA.projects.filter((p) => !p.featured)
+        ].slice(0, 12);
+        launcher.innerHTML = ordered.map((p, idx) => `
+          <button type="button" class="launcher-tile ${idx >= 8 ? "is-extra" : ""}" data-open-detail="${escapeHtml(p.id)}" aria-label="${escapeHtml(p.title)} 상세 보기">
+            <span class="launcher-icon">${iconSvg(p.icon || "i-layers")}</span>
+            <span class="launcher-label">${escapeHtml(p.title)}</span>
+          </button>
+        `).join("");
+      }
+
       function renderHomeView() {
+        renderHeroLauncher();
         const featured = INITIAL_DATA.projects.filter((p) => p.featured).slice(0, 6);
         document.getElementById("featuredGrid").innerHTML = featured.map((p) => renderProjectCard(p)).join("");
 
@@ -4641,6 +5095,10 @@
 
           // Open project detail drawer
           const card = e.target.closest("[data-open-detail]");
+          if (card && card.matches("button.launcher-tile")) {
+            openDetail(card.dataset.openDetail);
+            return;
+          }
           if (card && !e.target.closest("a, button")) {
             openDetail(card.dataset.openDetail);
             return;
