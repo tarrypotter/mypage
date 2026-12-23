@@ -2882,6 +2882,7 @@
     .school-shots { display: grid; gap: var(--sp-2); margin: 0 0 var(--sp-4); }
     .school-shots img { display: block; width: 100%; height: auto; border-radius: var(--r-sm); border: 1px solid var(--line-subtle); background: #FFFFFF; }
     .school-card .chip-list { margin-top: auto; }
+    .card-why { margin: 8px 0 0; padding: 8px 10px; border-radius: var(--r-sm); background-color: var(--accent-soft); color: var(--ink-secondary); font-size: var(--fs-small); line-height: 1.55; }
     .school-report-btn { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; margin: 0 0 var(--sp-4); text-decoration: none; }
     .school-report-btn + .chip-list { margin-top: 0; }
     html.report-open, html.report-open body { overflow: hidden; }
@@ -3056,6 +3057,7 @@
         "stack": ["Rust", "WebAssembly", "PWA"],
         "icon": "i-layers",
         "featured": true,
+        "why": "만든 앱과 게임을 한곳에 모아 둔 곳이라 애착이 갑니다.",
         "summary": "직접 만든 웹앱과 게임을 한곳에 묶은 통합 허브 PWA입니다."
       },
       {
@@ -3077,7 +3079,8 @@
         "host": "GitHub Pages",
         "stack": ["Simulation", "Sports"],
         "icon": "i-trophy",
-        "featured": false,
+        "featured": true,
+        "why": "만들고 나니 생각보다 더 애착이 생긴 프로젝트입니다.",
         "summary": "26/27 시즌 축구 스쿼드를 드래프트하고 조합해보는 시뮬레이터입니다."
       },
       {
@@ -3165,7 +3168,7 @@
         "host": "GitHub Pages",
         "stack": ["3D", "WebGL"],
         "icon": "i-cube",
-        "featured": true,
+        "featured": false,
         "summary": "입체 공간에서 하늘 정거장 장면을 탐험하는 3D 웹 프로젝트입니다."
       },
       {
@@ -3176,7 +3179,7 @@
         "host": "GitHub Pages",
         "stack": ["Simulation", "Game"],
         "icon": "i-gamepad",
-        "featured": true,
+        "featured": false,
         "summary": "사장·손님·알바 관점으로 운영하는 햄버거 가게 시뮬레이터입니다."
       },
       {
@@ -3286,7 +3289,7 @@
         "host": "GitHub Pages",
         "stack": ["Three.js", "3D"],
         "icon": "i-cube",
-        "featured": true,
+        "featured": false,
         "summary": "대전 자성교회 3층 식당 공간을 Three.js로 구현한 3D 웹뷰어입니다."
       },
       {
@@ -3297,7 +3300,7 @@
         "host": "GitHub Pages",
         "stack": ["PWA", "7 Modules", "LocalStorage"],
         "icon": "i-layers",
-        "featured": true,
+        "featured": false,
         "summary": "노트·포커스·캘린더·가계부·타이핑·급여계산기·감정노트 7종 도구를 담은 설치형 PWA입니다."
       },
       {
@@ -3320,6 +3323,7 @@
         "stack": ["Firebase", "React", "Simulation"],
         "icon": "i-box",
         "featured": true,
+        "why": "한 달 동안 붙잡고 완성해서 가장 애착이 가는 프로젝트입니다.",
         "summary": "창고 관리 시스템(WMS)의 입출고·재고 흐름을 체험해 보는 시뮬레이터입니다."
       },
       {
@@ -3330,7 +3334,8 @@
         "host": "Firebase",
         "stack": ["Firebase", "Workspace UI"],
         "icon": "i-terminal",
-        "featured": false,
+        "featured": true,
+        "why": "운영체제 바탕화면처럼 만든다는 아이디어가 마음에 들어 애착이 갑니다.",
         "summary": "운영체제 데스크톱 감성으로 구성한 개발자 포털 웹앱입니다."
       },
       {
@@ -3554,7 +3559,7 @@
     <section class="view-panel active" id="view-home" data-view="home" aria-labelledby="heroHeading">
       <div class="hero-section">
         <div class="row g-4 g-lg-5 align-items-center">
-          <div class="col-12 col-lg-7">
+          <div class="col-12 col-lg-9">
             <h1 class="hero-title" id="heroHeading">
               웹과 앱을 직접 만들고<br />
               배포하는 개발자 이태웅입니다.
@@ -3586,19 +3591,6 @@
               <li><a href="https://github.com/tarrypotter" target="_blank" rel="noopener noreferrer"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span></a></li>
             </ul>
           </div>
-
-          <div class="col-12 col-lg-5">
-            <aside class="launcher-panel" aria-labelledby="launcherHeading">
-              <div class="launcher-head">
-                <h2 class="launcher-title" id="launcherHeading">직접 만든 앱</h2>
-                <button type="button" class="text-link-arrow" data-goto="projects">
-                  <span>전체 보기</span>
-                  <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-                </button>
-              </div>
-              <div class="launcher-grid" id="heroLauncher"></div>
-            </aside>
-          </div>
         </div>
       </div>
 
@@ -3607,7 +3599,7 @@
         <div class="section-head">
           <div>
             <h2 class="section-title" id="featuredHeading">대표 프로젝트</h2>
-            <p class="section-sub">30개 중 먼저 보여 드리고 싶은 6개입니다. 카드를 누르면 설명과 링크가 열립니다.</p>
+            <p class="section-sub">30개 중 먼저 보여 드리고 싶은 4개입니다. 카드를 누르면 설명과 링크가 열립니다.</p>
           </div>
           <button type="button" class="text-link-arrow" data-goto="projects">
             <span>전체 보기</span>
@@ -5042,6 +5034,7 @@
                   ${project.custom ? `<span class="tag-featured">직접 추가</span>` : ""}
                 </div>
                 <p class="card-desc">${escapeHtml(project.summary || "링크를 열어 확인해 보세요.")}</p>
+                ${project.why ? `<p class="card-why">${escapeHtml(project.why)}</p>` : ""}
                 ${extraNote ? `<div class="note-preview">${escapeHtml(extraNote)}</div>` : ""}
               </div>
             </div>
@@ -5185,7 +5178,14 @@
 
       function renderHomeView() {
         renderHeroLauncher();
-        const featured = INITIAL_DATA.projects.filter((p) => p.featured).slice(0, 6);
+        const FEATURED_ORDER = ["wms-sim", "devportal-os", "tw-hub", "draftxi"];
+        const featured = INITIAL_DATA.projects
+          .filter((p) => p.featured)
+          .sort((a, b) => {
+            const ia = FEATURED_ORDER.indexOf(a.id), ib = FEATURED_ORDER.indexOf(b.id);
+            return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+          })
+          .slice(0, 4);
         document.getElementById("featuredGrid").innerHTML = featured.map((p) => renderProjectCard(p)).join("");
 
         const recentSection = document.getElementById("homeRecentSection");
