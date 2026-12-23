@@ -3012,6 +3012,7 @@
     /* 대표 프로젝트: 첫 카드를 크게 보여 위계를 만듦 (PC) */
     @media (min-width: 640px) {
       #featuredGrid > .project-card:first-child { grid-column: span 2; }
+      #featuredGrid > .project-card:last-child:nth-child(4) { grid-column: span 2; }
     }
     @media (min-width: 992px) {
       #featuredGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -3197,7 +3198,7 @@
         "host": "GitHub Pages",
         "stack": ["Rust", "WebAssembly", "PWA"],
         "icon": "i-layers",
-        "featured": true,
+        "featured": false,
         "why": "만든 앱과 게임을 한곳에 모아 둔 곳이라 애착이 갑니다.",
         "summary": "직접 만든 웹앱과 게임을 한곳에 묶은 통합 허브 PWA입니다."
       },
@@ -5344,7 +5345,7 @@
 
       function renderHomeView() {
         renderHeroLauncher();
-        const FEATURED_ORDER = ["wms-sim", "devportal-os", "tw-hub", "draftxi", "sejong-apps"];
+        const FEATURED_ORDER = ["wms-sim", "devportal-os", "draftxi", "sejong-apps"];
         const featured = INITIAL_DATA.projects
           .filter((p) => p.featured)
           .sort((a, b) => {
