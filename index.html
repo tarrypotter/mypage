@@ -6057,7 +6057,7 @@
         const readRecent = () => { try { return JSON.parse(localStorage.getItem(RECENT_KEY) || "[]").slice(0, 5); } catch (e) { return []; } };
         const saveRecent = (q) => {
           q = (q || "").trim();
-          if (q.length < 2) return;
+          if (q.length < 2 || countFor(q) === 0) return;
           const list = [q, ...readRecent().filter((x) => x !== q)].slice(0, 5);
           try { localStorage.setItem(RECENT_KEY, JSON.stringify(list)); } catch (e) {}
         };
