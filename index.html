@@ -2764,6 +2764,42 @@
     .timeline-tags { margin-top: var(--sp-3); }
     .timeline-item { padding-bottom: var(--sp-4); }
     .timeline-item .timeline-dot { top: 22px; }
+
+    /* 칩 목록 (배운 언어, 졸업 작품 기술) */
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .chip-list li {
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 10px;
+      border-radius: var(--r-xs);
+      background-color: var(--bg-sunken);
+      color: var(--ink-primary);
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .stack-lead { margin: calc(-1 * var(--sp-2)) 0 var(--sp-2); font-size: 14px; color: var(--ink-muted); }
+    .stack-sub { margin: var(--sp-5) 0 var(--sp-2); font-size: var(--fs-small); font-weight: 600; color: var(--ink-secondary); }
+    .stack-note-line { margin: var(--sp-2) 0 0; font-size: var(--fs-small); color: var(--ink-muted); }
+
+    /* 졸업 작품 카드 */
+    .case-card {
+      background-color: var(--bg-surface);
+      border-radius: var(--r-md);
+      padding: var(--sp-6);
+      margin-bottom: var(--sp-6);
+    }
+    .case-head { margin-bottom: var(--sp-2); }
+    .case-kicker { display: block; font-size: var(--fs-small); font-weight: 600; color: var(--ink-muted); margin-bottom: 2px; }
+    .case-title { font-size: var(--fs-h3); font-weight: 700; letter-spacing: -0.025em; margin: 0; }
+    .case-body { font-size: var(--fs-body); line-height: 1.75; color: var(--ink-secondary); max-width: 46em; margin: 0 0 var(--sp-4); }
   </style>
 </head>
 <body>
@@ -3223,18 +3259,19 @@
       {
         "step": "2022",
         "title": "대전보건대학교 컴퓨터공학과 졸업",
-        "body": "2월에 졸업했습니다.",
+        "body": "2월에 졸업했습니다. 졸업 작품으로 Spring Framework와 Java로 쇼핑몰과 게시판을 만들었습니다.",
         "tags": []
       },
       {
         "step": "2022년 졸업 이후",
         "title": "아이패드 하나로 코딩을 놓지 않았던 시간",
-        "body": "졸업 후 완벽한 개발 환경이 아닐 때도 아이패드로 코드를 작성하며 감각을 유지했습니다. Go, Java 등 다양한 언어를 직접 부딪치며 익혔습니다.",
+        "body": "맥북이 없을 때도 코딩을 놓고 싶지 않아 휴대폰과 아이패드에서 goorm IDE, Koder, Code App, Replit을 찾아 썼습니다. Go, Java 등 여러 언어를 직접 부딪치며 익혔습니다.",
         "tags": [
           "iPad",
+          "goorm IDE",
+          "Replit",
           "Go",
-          "Java",
-          "꾸준함"
+          "Java"
         ]
       },
       {
@@ -3324,7 +3361,7 @@
               지금까지 웹, 웹앱, 앱으로 직접 만들어 배포한 프로젝트가
               <span class="tabular" id="heroCountText">30</span>개입니다.
             </p>
-            <ul class="skill-row" aria-label="할 수 있는 기술">
+            <ul class="skill-row" aria-label="자신 있는 기술">
               <li>Java</li>
               <li>Spring Boot</li>
               <li>Spring Framework</li>
@@ -3391,6 +3428,29 @@
       </section>
 
       <!-- Compact Journey Preview -->
+      <section class="home-section" aria-labelledby="approachHeading">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="approachHeading">개발하는 방식</h2>
+            <p class="section-sub">막혀도 멈추지 않고, 지금 가진 환경에서 방법을 찾습니다.</p>
+          </div>
+        </div>
+        <div class="home-journey-grid">
+          <article class="journey-mini">
+            <h3>막히면 다른 길을 찾습니다</h3>
+            <p>유료 기능이든 기술 문제든 막히는 곳이 생기면 다른 방법을 찾아서 끝까지 만듭니다. 꼭 같은 방법으로 만들 필요는 없다고 생각합니다.</p>
+          </article>
+          <article class="journey-mini">
+            <h3>장비가 없어도 코딩했습니다</h3>
+            <p>맥북이 없던 때는 휴대폰과 아이패드에서 goorm IDE, Koder, Code App, Replit을 찾아 코딩을 이어 갔습니다.</p>
+          </article>
+          <article class="journey-mini">
+            <h3>주어진 환경에 맞춰 만듭니다</h3>
+            <p>돈이 들거나 서버가 필요한 기능도 로컬에서 비슷하게 돌아가도록 바꿔 만들었고, 그렇게 만든 결과물이 지금 프로젝트에 많이 있습니다.</p>
+          </article>
+        </div>
+      </section>
+
       <section aria-labelledby="journeyPreviewHeading">
         <div class="section-head">
           <div>
@@ -3499,8 +3559,29 @@
     <section class="view-panel" id="view-story" data-view="story" aria-labelledby="storyPageTitle">
       <div class="page-head">
         <h1 class="page-title" id="storyPageTitle">소개</h1>
-        <p class="page-desc">태어난 해부터 지금까지 연도별로 정리했습니다. 오른쪽에는 할 수 있는 기술을 모았습니다.</p>
+        <p class="page-desc">태어난 해부터 지금까지 연도별로 정리했습니다. 졸업 작품과 쓰는 기술도 함께 정리했습니다.</p>
       </div>
+
+      <article class="case-card" aria-labelledby="gradHeading">
+        <div class="case-head">
+          <span class="case-kicker">졸업 작품</span>
+          <h2 class="case-title" id="gradHeading">쇼핑몰과 게시판</h2>
+        </div>
+        <p class="case-body">
+          Spring Framework와 Java로 쇼핑몰과 게시판을 만들었습니다.
+          Maven으로 프로젝트를 구성하고 Oracle 18c에 데이터를 저장했으며,
+          화면은 Bootstrap 4와 HTML, CSS, JavaScript로 꾸몄습니다.
+          Java의 List로도 데이터를 넣고 다뤄 보며 자료 구조를 직접 익혔습니다.
+        </p>
+        <ul class="chip-list" aria-label="졸업 작품 기술">
+          <li>Spring Framework</li>
+          <li>Java</li>
+          <li>Maven</li>
+          <li>Oracle 18c</li>
+          <li>Bootstrap 4</li>
+          <li>HTML · CSS · JS</li>
+        </ul>
+      </article>
 
       <div class="row g-4">
         <div class="col-12 col-lg-7">
@@ -3530,10 +3611,10 @@
                 </div>
                 <div class="spec-row">
                   <dt class="spec-key">개발 분야</dt>
-                  <dd class="spec-val">웹, 웹앱, 앱</dd>
+                  <dd class="spec-val">웹사이트, 웹앱, 모바일 앱</dd>
                 </div>
                 <div class="spec-row">
-                  <dt class="spec-key">할 수 있는 기술</dt>
+                  <dt class="spec-key">자신 있는 기술</dt>
                   <dd class="spec-val">Java, Spring Boot, Spring Framework, Flutter, React</dd>
                 </div>
                 <div class="spec-row">
@@ -3546,7 +3627,8 @@
             </div>
 
             <div class="stack-card">
-              <h2 class="stack-group-title">할 수 있는 기술</h2>
+              <h2 class="stack-group-title">자신 있는 기술</h2>
+              <p class="stack-lead">웹사이트, 웹앱, 모바일 앱을 이 기술로 만듭니다.</p>
               <div class="stack-list">
                 <div class="stack-row">
                   <span class="stack-name">Java</span>
@@ -3564,53 +3646,58 @@
                   <span class="stack-name">React</span>
                   <span class="stack-note">인터랙티브 웹앱 · 상태 관리</span>
                 </div>
-                <div class="stack-row">
-                  <span class="stack-name">HTML · CSS · JavaScript</span>
-                  <span class="stack-note">단일 파일 웹앱 · PWA</span>
-                </div>
               </div>
             </div>
 
             <div class="stack-card">
-              <h2 class="stack-group-title">경험한 언어 · 기술</h2>
-              <div class="stack-list">
-                <div class="stack-row">
-                  <span class="stack-name">Go</span>
-                  <span class="stack-note">기초 문법 · 실습</span>
-                </div>
-                <div class="stack-row">
-                  <span class="stack-name">AI 도구</span>
-                  <span class="stack-note">빠른 프로토타이핑 · 실험</span>
-                </div>
-                <div class="stack-row">
-                  <span class="stack-name">Three.js · WebGL</span>
-                  <span class="stack-note">3D 공간 웹 뷰어</span>
-                </div>
-                <div class="stack-row">
-                  <span class="stack-name">Rust · WebAssembly</span>
-                  <span class="stack-note">TW HUB 통합 허브</span>
-                </div>
-                <div class="stack-row">
-                  <span class="stack-name">Python · C · R</span>
-                  <span class="stack-note">전공 학습 · 데이터 실습</span>
-                </div>
-              </div>
+              <h2 class="stack-group-title">학교와 졸업 후 배운 언어</h2>
+              <ul class="chip-list" aria-label="배운 언어">
+                <li>Java</li>
+                <li>C</li>
+                <li>C++</li>
+                <li>C#</li>
+                <li>Go</li>
+                <li>Dart</li>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+              </ul>
+              <p class="stack-sub">UI 프레임워크</p>
+              <ul class="chip-list" aria-label="UI 프레임워크">
+                <li>Flutter</li>
+                <li>React</li>
+                <li>Bootstrap</li>
+              </ul>
+              <p class="stack-note-line">Bootstrap은 언어는 아니지만 화면 완성도를 높이려고 꾸준히 써 왔습니다.</p>
+              <p class="stack-sub">그 밖에 다뤄 본 기술</p>
+              <ul class="chip-list" aria-label="그 밖에 다뤄 본 기술">
+                <li>Three.js</li>
+                <li>WebGL</li>
+                <li>Rust</li>
+                <li>WebAssembly</li>
+                <li>Python</li>
+                <li>R</li>
+              </ul>
             </div>
 
             <div class="stack-card">
-              <h2 class="stack-group-title">배포 · 저장 환경</h2>
+              <h2 class="stack-group-title">배포와 서비스</h2>
               <div class="stack-list">
                 <div class="stack-row">
                   <span class="stack-name">GitHub Pages</span>
                   <span class="stack-note">23개 프로젝트 운영</span>
                 </div>
                 <div class="stack-row">
-                  <span class="stack-name">Firebase Hosting</span>
+                  <span class="stack-name">Firebase</span>
                   <span class="stack-note">5개 웹앱 운영</span>
                 </div>
                 <div class="stack-row">
                   <span class="stack-name">Cloudflare Workers</span>
                   <span class="stack-note">2개 서비스 운영</span>
+                </div>
+                <div class="stack-row">
+                  <span class="stack-name">Supabase</span>
+                  <span class="stack-note">무료 플랜으로 사용해 봄</span>
                 </div>
                 <div class="stack-row">
                   <span class="stack-name">IndexedDB · LocalStorage</span>
