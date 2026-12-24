@@ -23,7 +23,6 @@
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png" />
   <title>이태웅 | 웹·앱 개발자 포트폴리오</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233182F6'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-size='13' font-weight='700' fill='%23FFFFFF' text-anchor='middle'%3ETW%3C/text%3E%3C/svg%3E" />
 
   <!-- Typography: Pretendard -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -3152,11 +3151,66 @@
     }
     .card-extra-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-subtle); background: var(--bg-surface); color: var(--ink-primary); font-size: var(--fs-small); font-weight: 600; text-decoration: none; }
     .card-extra-link:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* LOGO LAYER — v8
+       로고에서 가져온 세 가지: 파란 바탕, 흰 액자, 선으로 이어진 점.
+       파란색은 이것 하나만 강하게 쓰고, 그림은 모두 흰 액자에 담습니다. */
+    :root { --logo-blue: #4793F0; }
+    .brand-link { gap: 0; }
+    .brand-logo { width: 34px; height: 34px; border-radius: 9px; display: block; flex: none; }
+    .app-splash { background: var(--logo-blue); }
+    .app-splash-mark { width: 96px; height: 96px; border-radius: 24px; background: none; }
+    .app-splash-name { color: #fff; }
+
+    .logo-stage { background: var(--logo-blue); display: flex; justify-content: center; align-items: center; padding: 8px 0; margin: 0 0 40px; }
+    .logo-stage-title { margin: 0; line-height: 0; }
+    .logo-stage-img { display: block; width: min(68vw, 340px); height: auto; aspect-ratio: 1 / 1; }
+    @media (max-width: 767.98px) {
+      .logo-stage { margin: -20px -16px 32px; }
+    }
+    @media (max-width: 380px) {
+      .logo-stage { margin-left: -14px; margin-right: -14px; }
+    }
+    @media (orientation: landscape) and (max-height: 520px) {
+      .logo-stage { margin-top: -14px; }
+      .logo-stage-img { width: min(42vh, 240px); }
+    }
+
+    .showcase .section-head { align-items: center; margin-bottom: 18px; }
+    .showcase-track { --gap: 18px; display: flex; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; padding-bottom: 4px; }
+    .showcase-track::-webkit-scrollbar { display: none; }
+    .shot-card { position: relative; flex: 0 0 84%; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px; padding: 24px 0 0; margin: 0; background: none; border: 0; text-align: left; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .shot-card::before { content: ""; position: absolute; top: 5px; left: 6px; right: calc(-1 * var(--gap)); height: 2px; background: var(--accent-border); }
+    .shot-card:last-child::before { right: 0; }
+    .shot-node { position: absolute; top: 0; left: 0; z-index: 1; width: 12px; height: 12px; border-radius: 50%; background: var(--bg-canvas); border: 2px solid var(--logo-blue); transition: background-color .2s ease; }
+    .shot-frame { display: block; margin: 0; padding: 6px; background: #fff; border: 1px solid var(--line-default); transition: transform .25s ease; }
+    .shot-frame img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: var(--bg-sunken); }
+    .shot-fallback { display: grid; place-items: center; aspect-ratio: 16 / 10; background: var(--accent-soft); color: var(--accent); }
+    .shot-name { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; color: var(--ink-primary); }
+    .shot-card:hover .shot-frame { transform: translateY(-3px); }
+    .shot-card:hover .shot-node, .shot-card:focus-visible .shot-node { background: var(--logo-blue); }
+    .shot-card:focus-visible { outline: none; }
+    .shot-card:focus-visible .shot-frame { outline: 2px solid var(--accent); outline-offset: 3px; }
+    @media (min-width: 768px) {
+      .showcase-track { --gap: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; overflow: visible; }
+      .shot-card { flex: none; }
+      .shot-card:nth-child(2n)::before { right: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .shot-frame, .shot-node { transition: none; }
+      .shot-card:hover .shot-frame { transform: none; }
+    }
+
+    .home-intro { margin: 48px 0 0; max-width: 42em; }
+    .home-intro .hero-lead { margin: 0 0 14px; }
+    .home-intro .skill-row { margin: 0 0 16px; }
+    .detail-shot { margin: 0 0 14px; }
+    .detail-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
   </style>
 </head>
 <body>
   <div class="app-splash" id="appSplash" aria-hidden="true">
-    <div class="app-splash-mark">TW</div>
+    <img class="app-splash-mark" src="img/logo-mark.webp" width="128" height="128" alt="" />
     <div class="app-splash-name">이태웅</div>
   </div>
   <script>
@@ -3275,6 +3329,7 @@
       },
       {
         "id": "draftxi",
+        "shot": "img/shots/draftxi.webp",
         "title": "DRAFT XI 26/27",
         "url": "https://tarrypotter.github.io/draftxi/",
         "category": "sim",
@@ -3342,6 +3397,7 @@
       },
       {
         "id": "sejong-apps",
+        "shot": "img/shots/sejong-apps.webp",
         "title": "세종월드교회 앱 모음",
         "url": "https://tarrypotter.github.io/sejong/",
         "category": "faith",
@@ -3509,6 +3565,7 @@
       },
       {
         "id": "wms-sim",
+        "shot": "img/shots/wms-sim.webp",
         "title": "WMS Simulator",
         "url": "https://wms-program.web.app/",
         "category": "sim",
@@ -3521,6 +3578,7 @@
       },
       {
         "id": "devportal-os",
+        "shot": "img/shots/devportal-os.webp",
         "title": "DevPortal OS",
         "url": "https://devportal-os.web.app/",
         "category": "tools",
@@ -3709,18 +3767,15 @@
           <svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>
         </button>
         <button type="button" class="brand-link" id="btnBrandHome" aria-label="홈으로 이동">
-          <span class="brand-mark" aria-hidden="true">TW</span>
-          <span class="brand-text">
-            <span class="brand-name">이태웅</span>
-            <span class="brand-sub" id="appBarSub">@tarrypotter</span>
-          </span>
+          <img class="brand-logo" src="img/logo-mark.webp" width="128" height="128" alt="" />
+          <span class="visually-hidden">이태웅</span>
         </button>
       </div>
 
       <nav class="desktop-nav" aria-label="주요 메뉴" id="desktopNav">
         <span class="desktop-nav-pill" id="desktopNavPill" aria-hidden="true"></span>
         <button type="button" class="desktop-nav-btn" data-nav="home" aria-current="page">홈</button>
-        <button type="button" class="desktop-nav-btn" data-nav="projects">프로젝트 <span class="nav-count" id="navProjectCount">29</span></button>
+        <button type="button" class="desktop-nav-btn" data-nav="projects">프로젝트</button>
         <button type="button" class="desktop-nav-btn" data-nav="story">소개</button>
         <button type="button" class="desktop-nav-btn" data-nav="saved">저장함 <span class="nav-count" id="navSavedCount" style="display:none">0</span></button>
         <button type="button" class="desktop-nav-btn" data-nav="settings">설정</button>
@@ -3731,9 +3786,6 @@
           <svg class="icon icon-sm" aria-hidden="true"><use href="#i-search"/></svg>
           <span class="cmd-label">검색</span>
           <span class="cmd-kbd">⌘K</span>
-        </button>
-        <button type="button" class="icon-btn bordered" data-jump-contact aria-label="연락처 보기" title="연락처">
-          <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
         </button>
         <button type="button" class="icon-btn bordered" id="btnThemeToggle" aria-label="다크 모드 전환" title="테마 전환">
           <svg class="icon" id="themeIcon" aria-hidden="true"><use href="#i-moon"/></svg>
@@ -3750,77 +3802,42 @@
 
     <!-- VIEW: HOME -->
     <section class="view-panel active" id="view-home" data-view="home" aria-labelledby="heroHeading">
-      <div class="hero-section">
-        <div class="row g-4 g-lg-5 align-items-center">
-          <div class="col-12 col-lg-8">
-            <h1 class="hero-title" id="heroHeading">
-              웹과 앱을 직접 만들고<br />
-              배포하는 개발자 이태웅입니다.
-            </h1>
-            <p class="hero-lead">
-              Java와 Spring Boot로 백엔드를, Flutter와 React로 웹과 모바일 화면을 만듭니다.
-              지금까지 웹, 웹앱, 앱으로 직접 만들어 배포한 프로젝트가
-              <span class="tabular" id="heroCountText">29</span>개입니다.
-            </p>
-            <ul class="skill-row" aria-label="자신 있는 기술">
-              <li>Java</li>
-              <li>Spring Boot</li>
-              <li>Spring Framework</li>
-              <li>Flutter</li>
-              <li>React</li>
-            </ul>
-            <div class="hero-actions">
-              <button type="button" class="btn-primary-solid" data-goto="projects">
-                <span>프로젝트 <span class="tabular" id="heroCtaCount">29</span>개 보기</span>
-              </button>
-              <button type="button" class="btn-secondary-flat" data-goto="story">
-                <span>소개 보기</span>
-              </button>
-            </div>
-            <ul class="hero-contact" aria-label="연락처">
-              <li><a href="mailto:ai330928@gmail.com"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-mail"/></svg><span>ai330928@gmail.com</span></a></li>
-              <li><button type="button" data-jump-contact><svg class="icon icon-sm" aria-hidden="true"><use href="#i-chat"/></svg><span>카카오톡 ai3309</span></button></li>
-              <li><a href="https://www.instagram.com/ai330928" target="_blank" rel="noopener noreferrer"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-instagram"/></svg><span>@ai330928</span></a></li>
-              <li><a href="https://github.com/tarrypotter" target="_blank" rel="noopener noreferrer"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span></a></li>
-            </ul>
-          </div>
-          <div class="col-lg-4 d-none d-lg-block">
-            <aside class="profile-card" aria-label="프로필 요약">
-              <div class="profile-card-top">
-                <span class="profile-card-mark" aria-hidden="true">TW</span>
-                <div>
-                  <p class="profile-card-name">이태웅</p>
-                  <p class="profile-card-role">신입 웹·앱 개발자</p>
-                </div>
-              </div>
-              <p class="profile-card-status"><span class="profile-card-dot" aria-hidden="true"></span>함께 일할 팀을 찾고 있어요</p>
-              <dl class="profile-card-facts">
-                <div><dt>거주</dt><dd>대전</dd></div>
-                <div><dt>학력</dt><dd>대전보건대학교 컴퓨터공학과 졸업</dd></div>
-                <div><dt>배포</dt><dd>프로젝트 <span class="tabular">29</span>개</dd></div>
-              </dl>
-              <div class="profile-card-actions">
-                <a class="btn-secondary-flat" href="mailto:ai330928@gmail.com">이메일 보내기</a>
-                <button type="button" class="btn-secondary-flat" data-jump-contact>연락처 보기</button>
-              </div>
-            </aside>
-          </div>
-        </div>
+      <div class="logo-stage">
+        <h1 class="logo-stage-title" id="heroHeading">
+          <img class="logo-stage-img" src="img/logo-full-380.webp" srcset="img/logo-full-380.webp 380w, img/logo-full.webp 762w" sizes="(min-width: 992px) 340px, 68vw" width="380" height="380" alt="LEE TAE WOONG" fetchpriority="high" />
+          <span class="visually-hidden">이태웅, 웹과 앱을 만드는 개발자</span>
+        </h1>
       </div>
 
-      <!-- Featured Projects -->
-      <section class="home-section" aria-labelledby="featuredHeading">
+      <!-- Featured Projects: framed screenshots on one connected line -->
+      <section class="home-section showcase" aria-labelledby="featuredHeading">
         <div class="section-head">
-          <div>
-            <h2 class="section-title" id="featuredHeading">대표 프로젝트</h2>
-            <p class="section-sub">29개 중 먼저 보여 드리고 싶은 4개입니다. 카드를 누르면 설명과 링크가 열립니다.</p>
-          </div>
+          <h2 class="section-title" id="featuredHeading">대표 프로젝트</h2>
           <button type="button" class="text-link-arrow" data-goto="projects">
-            <span>전체 보기</span>
+            <span>전체 <span class="tabular" id="featuredTotal">29</span>개</span>
             <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg>
           </button>
         </div>
-        <div class="projects-grid" id="featuredGrid"></div>
+        <div class="showcase-track" id="featuredGrid"></div>
+      </section>
+
+      <section class="home-intro" aria-label="소개">
+        <p class="hero-lead">
+          Java와 Spring Boot로 백엔드를, Flutter와 React로 웹과 모바일 화면을 만듭니다.
+          지금까지 웹, 웹앱, 앱으로 직접 만들어 배포한 프로젝트가
+          <span class="tabular" id="heroCountText">29</span>개입니다.
+        </p>
+        <ul class="skill-row" aria-label="자신 있는 기술">
+          <li>Java</li>
+          <li>Spring Boot</li>
+          <li>Spring Framework</li>
+          <li>Flutter</li>
+          <li>React</li>
+        </ul>
+        <button type="button" class="text-link-arrow" data-goto="story">
+          <span>소개 더 보기</span>
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </button>
       </section>
 
       <!-- Recent / Saved dynamic strip -->
@@ -3828,7 +3845,6 @@
         <div class="section-head">
           <div>
             <h2 class="section-title" id="recentHeading">최근 열어본 프로젝트</h2>
-            <p class="section-sub">이 기기에서 최근에 열어본 프로젝트입니다.</p>
           </div>
           <button type="button" class="text-link-arrow" data-goto="saved">
             <span>저장함 열기</span>
@@ -3840,8 +3856,7 @@
 
       <section class="contact-panel" id="contact" tabindex="-1" aria-labelledby="contactHeading">
         <div class="contact-main">
-          <h2 class="section-title" id="contactHeading">함께 일하고 싶다면</h2>
-          <p class="section-sub">채용이나 프로젝트 제안은 편한 방법으로 연락해 주세요.</p>
+          <h2 class="section-title" id="contactHeading">연락처</h2>
           <dl class="contact-list">
             <div class="contact-row">
               <dt>이메일</dt>
@@ -3882,19 +3897,14 @@
       <div class="page-head d-flex flex-wrap align-items-end justify-content-between gap-3">
         <div>
           <h1 class="page-title" id="projectsPageTitle">프로젝트</h1>
-          <p class="page-desc">직접 만들어 배포한 29개 프로젝트입니다. 카드를 누르면 설명과 링크가 열립니다.</p>
         </div>
-        <button type="button" class="btn-secondary-flat btn-sm-flat" id="btnOpenAddLink" aria-label="링크 추가" title="링크 추가">
-          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-plus"/></svg>
-          <span>링크 추가</span>
-        </button>
       </div>
 
       <!-- Filter Controls (Proper Label + Input pairing) -->
       <div class="filter-panel">
         <div class="row g-3 align-items-end">
           <div class="col-12 col-md-6">
-            <label for="projectSearchInput" class="field-label">프로젝트 검색</label>
+            <label for="projectSearchInput" class="field-label visually-hidden">프로젝트 검색</label>
             <div class="search-box">
               <svg class="icon icon-sm search-lead" aria-hidden="true"><use href="#i-search"/></svg>
               <input type="search" id="projectSearchInput" class="form-control-clean" placeholder="이름, 설명, 기술, URL 입력" autocomplete="off" />
@@ -3905,7 +3915,7 @@
             </div>
           </div>
           <div class="col-6 col-md-3">
-            <label for="hostFilterSelect" class="field-label">호스팅 필터</label>
+            <label for="hostFilterSelect" class="field-label visually-hidden">호스팅 필터</label>
             <select id="hostFilterSelect" class="form-select-clean">
               <option value="all">전체 호스팅</option>
               <option value="GitHub Pages">GitHub Pages</option>
@@ -3915,7 +3925,7 @@
             </select>
           </div>
           <div class="col-6 col-md-3">
-            <label for="sortSelect" class="field-label">정렬 기준</label>
+            <label for="sortSelect" class="field-label visually-hidden">정렬 기준</label>
             <select id="sortSelect" class="form-select-clean">
               <option value="default">기본 순서</option>
               <option value="title">이름 가나다순</option>
@@ -3965,12 +3975,6 @@
           <li>Spring Framework</li>
           <li>Flutter</li>
           <li>React</li>
-        </ul>
-        <ul class="hero-contact story-contact" aria-label="연락처">
-          <li><a href="mailto:ai330928@gmail.com"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-mail"/></svg><span>ai330928@gmail.com</span></a></li>
-          <li><a href="mailto:ai3309@naver.com"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-mail"/></svg><span>ai3309@naver.com</span></a></li>
-          <li><button type="button" data-scroll-to="storyProfile"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-chat"/></svg><span>카카오톡 ai3309</span></button></li>
-          <li><a href="https://www.instagram.com/ai330928" target="_blank" rel="noopener noreferrer"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-instagram"/></svg><span>@ai330928</span></a></li>
         </ul>
         <ul class="story-jump" aria-label="소개 바로가기">
           <li><button type="button" data-scroll-to="storyLetterSection">자기소개서</button></li>
@@ -4054,7 +4058,7 @@
         <div class="section-head">
           <div>
             <h2 class="section-title" id="storySchoolHeading">학교에서 만든 프로젝트</h2>
-            <p class="section-sub">2021년 학교 과제와 학술제에서 만든 웹사이트입니다. 학교 서버에 올렸던 사이트라 화면과 보고서로 대신 보여 드립니다.</p>
+            <p class="section-sub">학교 서버에 올렸던 사이트라 화면과 보고서로 보여 드립니다.</p>
           </div>
         </div>
         <div class="school-grid">
@@ -4096,7 +4100,6 @@
         <div class="section-head story-timeline-head">
           <div>
             <h2 class="section-title" id="storyTimelineHeading">연도별로 걸어온 길</h2>
-            <p class="section-sub">태어난 해부터 지금까지 정리했습니다.</p>
           </div>
         </div>
         <div class="story-timeline-col">
@@ -4112,7 +4115,6 @@
         <div class="section-head">
           <div>
             <h2 class="section-title" id="storySkillsHeading">다루는 기술과 도구</h2>
-            <p class="section-sub">배운 언어, 써 본 도구, 배포해 본 서비스를 모았습니다.</p>
           </div>
         </div>
         <div class="row g-3">
@@ -4185,7 +4187,6 @@
                     <li>React</li>
                     <li>Bootstrap</li>
                   </ul>
-                  <p class="stack-note-line">Bootstrap은 언어는 아니지만 화면 완성도를 높이려고 꾸준히 써 왔습니다.</p>
                   <p class="stack-sub">그 밖에 다뤄 본 기술</p>
                   <ul class="chip-list" aria-label="그 밖에 다뤄 본 기술">
                     <li>Three.js</li>
@@ -4233,7 +4234,6 @@
                     <li>goorm IDE</li>
                     <li>Replit (PC · 모바일)</li>
                   </ul>
-                  <p class="stack-note-line">맥북이 없던 때는 휴대폰과 아이패드에서 이 도구들로 코딩했습니다.</p>
                 </div>
           </div>
         </div>
@@ -4243,7 +4243,6 @@
         <div class="section-head">
           <div>
             <h2 class="section-title" id="storyContactHeading">함께 일하고 싶다면</h2>
-            <p class="section-sub">채용이나 프로젝트 제안은 편한 방법으로 연락해 주세요. 읽어 주셔서 감사합니다.</p>
           </div>
         </div>
         <div class="story-profile-col">
@@ -4315,12 +4314,7 @@
       <div class="page-head d-flex flex-wrap align-items-end justify-content-between gap-3">
         <div>
           <h1 class="page-title" id="savedPageTitle">저장함</h1>
-          <p class="page-desc">즐겨찾기, 최근 방문 기록, 개인 메모, 직접 추가한 링크는 이 기기 IndexedDB에 저장됩니다.</p>
         </div>
-        <button type="button" class="btn-secondary-flat btn-sm-flat" id="btnSavedExport">
-          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"/></svg>
-          <span>JSON 백업</span>
-        </button>
       </div>
 
       <div class="sub-tabs" role="tablist" aria-label="저장함 분류">
@@ -4344,20 +4338,17 @@
     <!-- VIEW: SETTINGS & DATA -->
     <section class="view-panel" id="view-settings" data-view="settings" aria-labelledby="settingsPageTitle">
       <div class="page-head">
-        <h1 class="page-title" id="settingsPageTitle">설정과 데이터</h1>
-        <p class="page-desc">화면 설정은 LocalStorage에, 북마크·메모·커스텀 링크·방문 기록은 IndexedDB에 저장됩니다.</p>
+        <h1 class="page-title" id="settingsPageTitle">설정</h1>
       </div>
 
       <div class="row g-4">
         <div class="col-12 col-lg-7">
           <div class="settings-card">
             <h2 class="settings-card-title">화면 설정</h2>
-            <p class="settings-card-desc">변경 사항은 즉시 LocalStorage에 저장됩니다.</p>
 
             <div class="setting-row">
               <div>
                 <span class="setting-label">색상 테마</span>
-                <span class="setting-hint">라이트, 다크 또는 기기 설정을 따릅니다.</span>
               </div>
               <div class="seg-control" role="group" aria-label="테마 선택">
                 <button type="button" class="seg-btn" data-theme-choice="light">라이트</button>
@@ -4369,7 +4360,6 @@
             <div class="setting-row">
               <div>
                 <span class="setting-label">프로젝트 기본 보기</span>
-                <span class="setting-hint">프로젝트 탭 진입 시 카드 또는 목록으로 표시합니다.</span>
               </div>
               <div class="seg-control" role="group" aria-label="기본 보기 선택">
                 <button type="button" class="seg-btn" data-default-view="grid">카드</button>
@@ -4380,7 +4370,6 @@
             <div class="setting-row">
               <div>
                 <span class="setting-label">컴팩트 카드</span>
-                <span class="setting-hint">카드 여백을 줄여 한 화면에 더 많이 표시합니다.</span>
               </div>
               <label class="ui-switch" aria-label="컴팩트 카드 전환">
                 <input type="checkbox" id="toggleCompact" />
@@ -4391,7 +4380,6 @@
             <div class="setting-row">
               <div>
                 <span class="setting-label">모션 줄이기</span>
-                <span class="setting-hint">화면 전환 및 스크롤 애니메이션을 최소화합니다.</span>
               </div>
               <label class="ui-switch" aria-label="모션 줄이기 전환">
                 <input type="checkbox" id="toggleReduceMotion" />
@@ -4402,7 +4390,6 @@
 
           <div class="settings-card">
             <h2 class="settings-card-title">JSON 백업 · 복원</h2>
-            <p class="settings-card-desc">이 기기의 모든 데이터(설정, 즐겨찾기, 메모, 방문 기록, 추가 링크, 퀘스트)를 파일로 옮길 수 있습니다.</p>
 
             <div class="d-flex flex-wrap gap-2 mb-3">
               <button type="button" class="btn-primary-solid btn-sm-flat" id="btnExportJson">
@@ -4421,7 +4408,7 @@
                 <span class="setting-label">마지막 백업 시각</span>
                 <span class="setting-hint mono" id="lastBackupLabel">기록 없음</span>
               </div>
-              <span class="meta-chip" id="storageStatusBadge">IndexedDB 활성</span>
+              <span class="meta-chip" id="storageStatusBadge" hidden>IndexedDB 활성</span>
             </div>
 
             <div class="setting-row">
@@ -4435,9 +4422,8 @@
         </div>
 
         <div class="col-12 col-lg-5">
-          <div class="settings-card">
+          <div class="settings-card" hidden>
             <h2 class="settings-card-title">로컬 저장소 현황</h2>
-            <p class="settings-card-desc">실제 IndexedDB 레코드 수입니다.</p>
             <table class="spec-table">
               <tbody>
                 <tr><th>즐겨찾기</th><td class="mono" id="statDbBookmarks">0건</td></tr>
@@ -4450,7 +4436,6 @@
 
           <div class="settings-card">
             <h2 class="settings-card-title">개발 · 배포 스펙</h2>
-            <p class="settings-card-desc">단일 파일 로컬 우선 구조로 구성했습니다.</p>
             <table class="spec-table">
               <tbody>
                 <tr><th>파일 구조</th><td class="mono">index.html 단일 파일</td></tr>
@@ -4470,10 +4455,9 @@
 
     <!-- Footer (#418) -->
     <footer class="site-footer">
-      <div>© 2026 이태웅. 웹, 웹앱, 앱을 만듭니다.</div>
+      <div>© 2026 이태웅</div>
       <div class="footer-links">
         <a href="https://github.com/tarrypotter" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <button type="button" data-goto="settings">백업 · 설정</button>
       </div>
     </footer>
   </main>
@@ -4560,6 +4544,7 @@
     </div>
 
     <div class="sheet-body">
+      <figure class="shot-frame detail-shot" id="detailShot" hidden><img id="detailShotImg" src="data:," width="960" height="600" alt="" /></figure>
       <div class="d-flex flex-wrap gap-2 mb-3" id="detailTags"></div>
       <p id="detailSummary" style="font-size:14.5px;line-height:1.65;color:var(--ink-secondary);margin:0 0 8px;word-break:keep-all"></p>
       <p class="card-why detail-why" id="detailWhy" hidden></p>
@@ -5224,9 +5209,10 @@
         const customCount = state.customLinks.length;
         const savedTotal = bmCount;
 
-        document.getElementById("navProjectCount").textContent = total;
-        document.getElementById("heroCountText").textContent = INITIAL_DATA.projects.length;
-        document.getElementById("heroCtaCount").textContent = total;
+        ["navProjectCount", "heroCountText", "heroCtaCount", "featuredTotal"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = id === "heroCountText" ? INITIAL_DATA.projects.length : total;
+        });
 
         const navSaved = document.getElementById("navSavedCount");
         if (savedTotal > 0) {
@@ -5291,6 +5277,19 @@
               <span class="meta-host">${escapeHtml(project.host)}</span>
             </div>
           </article>
+        `;
+      }
+
+      function renderShotCard(project) {
+        const pic = project.shot
+          ? `<img src="${escapeHtml(project.shot)}" width="960" height="600" alt="" loading="lazy" decoding="async" />`
+          : `<span class="shot-fallback">${iconSvg(project.icon || "i-layers")}</span>`;
+        return `
+          <button type="button" class="shot-card" data-open-detail="${escapeHtml(project.id)}" aria-label="${escapeHtml(project.title)} 상세 보기">
+            <span class="shot-node" aria-hidden="true"></span>
+            <span class="shot-frame">${pic}</span>
+            <span class="shot-name">${escapeHtml(project.title)}</span>
+          </button>
         `;
       }
 
@@ -5432,7 +5431,7 @@
             return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
           })
           .slice(0, 5);
-        document.getElementById("featuredGrid").innerHTML = featured.map((p) => renderProjectCard(p)).join("");
+        document.getElementById("featuredGrid").innerHTML = featured.map((p) => renderShotCard(p)).join("");
 
         const recentSection = document.getElementById("homeRecentSection");
         const recentVisits = Array.from(state.visits.values())
@@ -5651,6 +5650,12 @@
         document.getElementById("detailIconSvg").innerHTML = `<use href="#${escapeHtml(project.icon || "i-layers")}"/>`;
         document.getElementById("detailSummary").textContent = project.summary || "등록된 설명이 없습니다.";
         document.getElementById("detailUrlText").textContent = project.url;
+        const shotBox = document.getElementById("detailShot");
+        if (project.shot) {
+          document.getElementById("detailShotImg").src = project.shot;
+          document.getElementById("detailShotImg").alt = `${project.title} 화면`;
+        }
+        shotBox.hidden = !project.shot;
         const whyEl = document.getElementById("detailWhy");
         whyEl.textContent = project.why || "";
         whyEl.hidden = !project.why;
@@ -6313,7 +6318,7 @@
         });
 
         // Add Link Modal
-        document.getElementById("btnOpenAddLink").addEventListener("click", openAddLinkModal);
+        document.getElementById("btnOpenAddLink")?.addEventListener("click", openAddLinkModal);
         document.getElementById("addLinkCloseBtn").addEventListener("click", closeAllOverlays);
         document.getElementById("addLinkCancelBtn").addEventListener("click", closeAllOverlays);
         document.getElementById("addLinkForm").addEventListener("submit", async (e) => {
@@ -6396,7 +6401,7 @@
 
         // Backup / Restore / Reset
         document.getElementById("btnExportJson").addEventListener("click", exportJsonBackup);
-        document.getElementById("btnSavedExport").addEventListener("click", exportJsonBackup);
+        document.getElementById("btnSavedExport")?.addEventListener("click", exportJsonBackup);
         const fileInput = document.getElementById("importJsonFile");
         document.getElementById("btnImportJsonTrigger").addEventListener("click", () => fileInput.click());
         fileInput.addEventListener("change", async () => {
