@@ -3221,6 +3221,36 @@
     .intro-head .intro-headline { margin-bottom: 18px; }
     .detail-shot { margin: 0 0 14px; }
     .detail-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+    /* ---- Back to top ---- */
+    .to-top {
+      position: fixed;
+      right: max(16px, var(--safe-right));
+      bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 14px);
+      z-index: 1035;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid var(--line-default);
+      background-color: var(--bg-nav-glass);
+      backdrop-filter: saturate(180%) blur(16px);
+      -webkit-backdrop-filter: saturate(180%) blur(16px);
+      color: var(--ink-primary);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .to-top.show { opacity: 1; visibility: visible; }
+    .to-top:hover { color: var(--accent); border-color: var(--accent); }
+    .to-top:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .to-top .icon { width: 22px; height: 22px; }
+    @media (min-width: 992px) {
+      .to-top { right: 28px; bottom: 28px; width: 50px; height: 50px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
   </style>
 </head>
 <body>
@@ -3267,6 +3297,7 @@
     <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></symbol>
     <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M10 14L20 4M19 14v5a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4 19V7a1.5 1.5 0 0 1 1.5-1.5H10"/></symbol>
     <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1.5 1.5 0 0 1-1.5-1.5V4.5A1.5 1.5 0 0 1 4 3h9a1.5 1.5 0 0 1 1.5 1.5V5"/></symbol>
@@ -4273,6 +4304,10 @@
     </button>
   </nav>
 
+  <button type="button" class="to-top" id="btnToTop" aria-label="맨 위로 올라가기" title="맨 위로">
+    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+  </button>
+
   <!-- ============================================================
        SHARED OVERLAY BACKDROP
        ============================================================ -->
@@ -5174,7 +5209,14 @@
           backBtn.disabled = !canBack && y < 40;
         }
 
+        const toTop = document.getElementById("btnToTop");
+        if (toTop) toTop.classList.toggle("show", y > window.innerHeight * 0.8);
+
         if (state.view === "story") updateTimelineProgress();
+      }
+
+      function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: state.settings.reduceMotion || window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       }
 
       function updateTimelineProgress() {
@@ -5255,9 +5297,18 @@
             return;
           }
 
+          if (e.target.closest("#btnToTop")) {
+            scrollToTop();
+            return;
+          }
+
           const navBtn = e.target.closest("[data-nav], [data-goto]");
           if (navBtn) {
             const target = navBtn.dataset.nav || navBtn.dataset.goto;
+            if (navBtn.dataset.nav && target === state.view && !isAnyOverlayOpen()) {
+              scrollToTop();
+              return;
+            }
             navigate(target);
             return;
           }
