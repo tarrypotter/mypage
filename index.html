@@ -6078,7 +6078,7 @@
 
           // Open project detail drawer
           const card = e.target.closest("[data-open-detail]");
-          if (card && card.matches("button.launcher-tile")) {
+          if (card && card.matches("button.launcher-tile, button.shot-card")) {
             openDetail(card.dataset.openDetail);
             return;
           }
