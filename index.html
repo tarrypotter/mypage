@@ -3252,6 +3252,42 @@
     }
     @media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
     @media (max-width: 991.98px) { .site-footer { padding-right: 72px; } }
+
+    /* 홈 화면 앱에서 연 프로젝트: 위 '포트폴리오' 줄로 돌아옴 */
+    .app-frame {
+      position: fixed; inset: 0; z-index: 1100;
+      display: flex; flex-direction: column;
+      background-color: var(--bg-surface);
+      padding-bottom: var(--safe-bottom);
+      transform: translateX(100%); pointer-events: none;
+      transition: transform .32s cubic-bezier(.32, .72, 0, 1);
+    }
+    .app-frame.on { transform: none; pointer-events: auto; }
+    .app-frame-bar {
+      flex: 0 0 auto; display: flex; align-items: center; gap: var(--sp-2);
+      padding: calc(var(--safe-top) + 3px) max(8px, var(--safe-right)) 3px max(4px, var(--safe-left));
+      border-bottom: 1px solid var(--line-default);
+      color: var(--ink-primary);
+    }
+    .app-frame-back {
+      flex: 0 0 auto; display: inline-flex; align-items: center; gap: 2px;
+      min-height: 44px; padding: 0 10px 0 4px;
+      border: 0; border-radius: var(--r-sm); background: none;
+      font: inherit; font-size: var(--fs-body); font-weight: 600; color: var(--accent); cursor: pointer;
+    }
+    .app-frame-back:active { background-color: var(--bg-sunken); }
+    .app-frame-title { flex: 1 1 auto; min-width: 0; text-align: right; font-size: var(--fs-small); font-weight: 600; color: var(--ink-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .app-frame iframe { flex: 1 1 auto; width: 100%; min-height: 0; border: 0; background: #FFFFFF; }
+    .app-frame-note {
+      position: absolute; left: 12px; right: 12px; bottom: calc(var(--safe-bottom) + 16px);
+      max-width: 480px; margin: 0 auto; padding: var(--sp-4);
+      border: 1px solid var(--line-default); border-radius: 16px;
+      background-color: var(--bg-surface); color: var(--ink-primary);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, .28);
+    }
+    .app-frame-note p { margin: 0 0 12px; font-size: 14px; line-height: 1.6; word-break: keep-all; }
+    .app-frame-note div { display: flex; justify-content: flex-end; gap: 8px; }
+    @media (prefers-reduced-motion: reduce) { .app-frame { transition: none; } }
   </style>
 </head>
 <body>
@@ -4463,7 +4499,6 @@
 
       const state = {
         view: "home",
-        historyStack: ["home"],
         category: "all",
         host: "all",
         sort: "default",
@@ -4676,7 +4711,7 @@
 
         const backBtn = document.getElementById("btnBack");
         if (backBtn) {
-          const canBack = state.historyStack.length > 1 || state.view !== "home";
+          const canBack = canGoBack();
           backBtn.disabled = !canBack && window.scrollY < 40;
           backBtn.title = canBack ? "이전 화면으로 이동" : "맨 위로 이동";
         }
@@ -4693,25 +4728,107 @@
         });
       }
 
-      function navigate(view, { pushHistory = true, updateHash = true } = {}) {
-        const valid = ["home", "projects", "story"];
-        if (!valid.includes(view)) view = "home";
+      /* 뒤로 가기: 탭을 옮기거나 창(상세·보고서·검색·프로젝트)을 열 때마다 브라우저 기록에 한 칸씩 남깁니다.
+         그래서 휴대폰의 뒤로 가기는 열린 창을 먼저 닫고, 그다음 앞 탭으로 돌아갑니다.
+         기록 한 칸 = { mp, i: 몇 번째 칸, view: 탭, layer: 열린 창, id, y: 보던 높이 } */
+      const VIEWS = ["home", "projects", "story"];
+      const IS_APP = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true || /[?&]as-app\b/.test(location.search);
+      const IS_TOUCH = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+      let pos = 0;
+      let backTimer = null;
+
+      function curEntry() {
+        return history.state && history.state.mp ? history.state : null;
+      }
+
+      function rememberScroll() {
+        const s = curEntry();
+        if (s && !s.layer) history.replaceState({ ...s, y: window.scrollY }, "");
+      }
+
+      function pushEntry(layer, id, extra) {
+        const s = curEntry() || { i: 0 };
+        // 창에서 다른 화면으로 바로 넘어가면 그 칸을 바꿔 씁니다. 상세 창 위에 연 프로젝트만 한 칸 더 쌓습니다.
+        const swap = !!s.layer && layer !== "frame";
+        if (!swap) rememberScroll();
+        const next = { mp: 1, i: swap ? s.i : s.i + 1, view: state.view, layer: layer || null, id: id || null, y: layer ? window.scrollY : 0, ...extra };
+        history[swap ? "replaceState" : "pushState"](next, "", layer ? undefined : `#${state.view}`);
+        pos = next.i;
+      }
+
+      function stepBack() {
+        if (backTimer) return; // 두 번 눌러도 한 번만
+        backTimer = setTimeout(() => { backTimer = null; }, 400);
+        history.back();
+      }
+
+      function canGoBack() {
+        return pos > 0 || state.view !== "home";
+      }
+
+      function showView(view, y) {
+        state.view = view;
+        updateNavUI();
+        window.scrollTo({ top: y || 0, behavior: "instant" });
+        if (view === "story") requestAnimationFrame(updateTimelineProgress);
+        requestAnimationFrame(observeReveals);
+      }
+
+      function applyEntry(s) {
+        pos = s.i;
+        const view = VIEWS.includes(s.view) ? s.view : "home";
+        if (view !== state.view) showView(view, s.y);
+        else updateNavUI();
+        if (s.layer === "frame") {
+          const project = getProjectById(s.id);
+          if (IS_APP && project) showFrame(project, s.t);
+          return;
+        }
+        hideFrame();
+        if (s.layer === "detail" && getProjectById(s.id)) {
+          if (state.activeDetailId !== s.id) showDetail(s.id);
+        } else if (s.layer === "report" && REPORTS[s.id]) {
+          if (!isReportOpen()) { hideOverlays(); showReport(s.id); }
+        } else if (s.layer === "cmd") {
+          if (!cmdModal.classList.contains("open")) showCmdPalette();
+        } else {
+          hideOverlays();
+        }
+      }
+
+      window.addEventListener("popstate", () => {
+        clearTimeout(backTimer);
+        backTimer = null;
+        const s = curEntry();
+        if (!s) { // 주소 끝의 #이름을 직접 바꿨을 때
+          const h = location.hash.replace("#", "").trim();
+          hideFrame();
+          hideOverlays();
+          pos += 1;
+          if (VIEWS.includes(h) && h !== state.view) showView(h, 0);
+          history.replaceState({ mp: 1, i: pos, view: state.view, layer: null, id: null, y: window.scrollY }, "");
+          updateNavUI();
+          return;
+        }
+        if (s.layer === "frame" && closedFrames.has(s.t)) { // 이미 닫은 프로젝트가 남긴 칸은 건너뜀
+          if (unwindFrame) unwindFrame();
+          else if (s.i <= pos) history.back();
+          else pos = s.i;
+          return;
+        }
+        applyEntry(s);
+      });
+      window.addEventListener("pagehide", rememberScroll);
+
+      function navigate(view) {
+        if (!VIEWS.includes(view)) view = "home";
         if (view === state.view) {
           window.scrollTo({ top: 0, behavior: state.settings.reduceMotion ? "auto" : "smooth" });
           return;
         }
         state.view = view;
-        if (pushHistory) {
-          state.historyStack.push(view);
-          if (state.historyStack.length > 30) state.historyStack.shift();
-        }
-        if (updateHash) {
-          history.replaceState(null, "", `#${view}`);
-        }
-        updateNavUI();
-        window.scrollTo({ top: 0, behavior: "auto" });
-        if (view === "story") requestAnimationFrame(updateTimelineProgress);
-        requestAnimationFrame(observeReveals);
+        pushEntry(null);
+        showView(view, 0);
       }
 
       document.querySelectorAll("img[data-qr-from]").forEach((img) => {
@@ -4731,8 +4848,13 @@
       }
 
       function openReport(key) {
+        if (!REPORTS[key]) return;
+        showReport(key);
+        pushEntry("report", key);
+      }
+
+      function showReport(key) {
         const r = REPORTS[key];
-        if (!r) return;
         document.getElementById("reportViewerTitle").textContent = r.title;
         document.getElementById("reportViewerSub").textContent = r.sub + " · " + r.pages + "쪽";
         document.getElementById("reportPdfLink").href = r.pdf;
@@ -4766,9 +4888,6 @@
         reportViewer.classList.add("open");
         reportViewer.setAttribute("aria-hidden", "false");
         document.documentElement.classList.add("report-open");
-        if (!(history.state && history.state.report)) {
-          history.pushState({ report: key }, "", "#story");
-        }
         document.getElementById("reportBackBtn").focus({ preventScroll: true });
       }
 
@@ -4779,19 +4898,10 @@
         document.documentElement.classList.remove("report-open");
       }
 
-      function closeReport() {
-        if (!isReportOpen()) return;
-        hideReportUI();
-        if (history.state && history.state.report) history.back();
-      }
-
-      window.addEventListener("popstate", () => {
-        if (isReportOpen() && !(history.state && history.state.report)) hideReportUI();
-      });
-
       function jumpToContact() {
-        if (isAnyOverlayOpen()) closeAllOverlays();
+        hideOverlays();
         if (state.view !== "home") navigate("home");
+        settleLayer();
         requestAnimationFrame(() => {
           const el = document.getElementById("contact");
           if (!el) return;
@@ -4801,21 +4911,136 @@
       }
 
       function handleBack() {
-        // Close open overlays first
-        if (isAnyOverlayOpen()) {
+        if (isAnyOverlayOpen()) { // 열린 창부터 닫기
           closeAllOverlays();
-          return;
-        }
-        if (state.historyStack.length > 1) {
-          state.historyStack.pop();
-          const prev = state.historyStack[state.historyStack.length - 1];
-          navigate(prev, { pushHistory: false, updateHash: true });
+        } else if (pos > 0) {
+          stepBack();
         } else if (state.view !== "home") {
-          state.historyStack = ["home"];
-          navigate("home", { pushHistory: false, updateHash: true });
+          history.replaceState({ mp: 1, i: 0, view: "home", layer: null, id: null, y: 0 }, "", "#home");
+          showView("home", 0);
         } else {
           window.scrollTo({ top: 0, behavior: state.settings.reduceMotion ? "auto" : "smooth" });
         }
+      }
+
+      /* ── 프로젝트 열기 ──
+         홈 화면 앱: 이 화면 안에서 열고 위 '포트폴리오' 줄이나 뒤로 가기로 돌아옴
+         휴대폰 브라우저: 같은 창에서 열어 뒤로 가기로 돌아옴
+         PC: 지금처럼 새 탭 */
+      const NO_FRAME = [];
+      // 다른 주소에 있고 기록을 기기에 두는 앱: 아이폰은 이 화면 안에서 연 것의 기록을 따로 보관함
+      const FRAME_NOTES = {
+        "qt-life-multi": "여기서 연 멀티노트는 휴대폰이 따로 보관해요. 로그인하면 원래 노트가 그대로 보여요. 로그인 없이 쓰던 노트는 원래 창에서 열어 주세요.",
+        "sejong-room": "여기서 연 실 예약은 휴대폰이 로그인을 따로 보관해요. 처음 한 번은 다시 로그인해 주세요. 예약 내용은 그대로예요."
+      };
+      const closedFrames = new Set();
+      let frame = null;       // { el, t, backKey, len }
+      let unwindFrame = null;
+
+      // 교회 앱에 '앱 모음' 손잡이가 겹쳐 보이지 않게, 앱 모음에서 왔다는 표시를 지움
+      function clearFromSejong(url) {
+        if (new URL(url).origin !== location.origin) return;
+        try { sessionStorage.removeItem("sejong-from"); sessionStorage.removeItem("sejong-from-len"); } catch (e) {}
+      }
+
+      function openProjectSite(e, project) {
+        if (!project || !isSafeUrl(project.url)) return;
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+        if (IS_APP) {
+          if (NO_FRAME.includes(project.id)) return;
+          e.preventDefault();
+          const t = Date.now();
+          const nav = window.navigation;
+          const backKey = nav && nav.traverseTo && nav.currentEntry ? nav.currentEntry.key : null;
+          clearFromSejong(project.url);
+          pushEntry("frame", project.id, { t });
+          showFrame(project, t, backKey);
+        } else if (IS_TOUCH) {
+          e.preventDefault();
+          clearFromSejong(project.url);
+          rememberScroll();
+          location.assign(project.url);
+        }
+      }
+
+      function showFrame(project, t, backKey = null) {
+        if (frame && frame.t === t) return;
+        hideFrame(true);
+        const el = document.createElement("div");
+        el.className = "app-frame";
+        el.setAttribute("role", "dialog");
+        el.setAttribute("aria-modal", "true");
+        el.setAttribute("aria-label", project.title);
+        el.innerHTML = `
+          <div class="app-frame-bar">
+            <button type="button" class="app-frame-back" aria-label="포트폴리오로 돌아가기">${iconSvg("i-back")}<span>포트폴리오</span></button>
+            <span class="app-frame-title">${escapeHtml(project.title)}</span>
+            <a class="icon-btn" href="${escapeHtml(project.url)}" target="_blank" rel="noopener noreferrer" aria-label="원래 창에서 열기">${iconSvg("i-external", "icon icon-sm")}</a>
+          </div>
+          <iframe title="${escapeHtml(project.title)}" src="${escapeHtml(project.url)}" allow="fullscreen; autoplay; encrypted-media; picture-in-picture; web-share; clipboard-read; clipboard-write; accelerometer; gyroscope; xr-spatial-tracking" allowfullscreen></iframe>`;
+        el.querySelector(".app-frame-back").addEventListener("click", closeFrame);
+
+        const noteKey = `mypage.frameNote.${project.id}`;
+        let noted = true;
+        try { noted = !FRAME_NOTES[project.id] || localStorage.getItem(noteKey) === "1"; } catch (e) {}
+        if (!noted) {
+          const note = document.createElement("div");
+          note.className = "app-frame-note";
+          note.setAttribute("role", "note");
+          note.innerHTML = `<p>${escapeHtml(FRAME_NOTES[project.id])}</p><div><a class="btn-secondary-flat" href="${escapeHtml(project.url)}" target="_blank" rel="noopener noreferrer">원래 창으로 열기</a><button type="button" class="btn-primary-solid">알겠어요</button></div>`;
+          note.querySelector("button").addEventListener("click", () => {
+            try { localStorage.setItem(noteKey, "1"); } catch (e) {}
+            note.remove();
+          });
+          el.appendChild(note);
+        }
+
+        document.body.appendChild(el);
+        document.body.style.overflow = "hidden";
+        frame = { el, t, backKey, len: history.length };
+        el.getBoundingClientRect();
+        el.classList.add("on");
+        el.querySelector(".app-frame-back").focus({ preventScroll: true });
+      }
+
+      // 화면만 치움. 쓰던 글이 저장될 틈을 준 뒤 없앰
+      function hideFrame(now) {
+        if (!frame) return;
+        const el = frame.el;
+        frame = null;
+        try {
+          const doc = el.querySelector("iframe").contentDocument;
+          if (doc && doc.activeElement && doc.activeElement.blur) doc.activeElement.blur();
+        } catch (e) {}
+        el.classList.remove("on");
+        if (!detailSheet.classList.contains("open")) document.body.style.overflow = "";
+        if (now) el.remove();
+        else setTimeout(() => el.remove(), 1200);
+      }
+
+      // '포트폴리오' 줄로 닫기: 프로젝트 안에서 여러 화면을 다녔어도 한 번에 열기 전으로
+      function closeFrame() {
+        if (!frame) return;
+        const { t, backKey, len } = frame;
+        hideFrame();
+        const here = () => { const s = curEntry(); return !!s && s.layer === "frame" && s.t === t; };
+        if (!here()) return;
+        if (backKey) {
+          const r = window.navigation.traverseTo(backKey);
+          r.committed.catch(() => {});
+          r.finished.catch(() => {});
+          return;
+        }
+        if (history.length === len) { stepBack(); return; }
+        closedFrames.add(t);
+        let left = 60, timer = null;
+        unwindFrame = () => {
+          clearTimeout(timer);
+          if (!here() || left-- <= 0) { unwindFrame = null; return; }
+          timer = setTimeout(unwindFrame, 350);
+          history.back();
+        };
+        setTimeout(unwindFrame, 1250);
       }
 
       /* ============================================================
@@ -4841,7 +5066,7 @@
               <div class="card-top">
                 <span class="project-icon">${iconSvg(project.icon || "i-layers")}</span>
                 <div class="card-actions-inline">
-                  <a href="${escapeHtml(project.url)}" target="_blank" rel="noopener noreferrer" class="open-inline-link" aria-label="${escapeHtml(project.title)} 새 탭에서 열기" title="새 탭에서 열기">
+                  <a href="${escapeHtml(project.url)}" target="_blank" rel="noopener noreferrer" class="open-inline-link" data-open-site="${escapeHtml(project.id)}" aria-label="${escapeHtml(project.title)} 사이트 열기" title="사이트 열기">
                     ${iconSvg("i-external", "icon icon-sm")}
                   </a>
                 </div>
@@ -4897,7 +5122,7 @@
             <div class="row-desc-desktop">${escapeHtml(project.summary || "")}</div>
             <div class="row-host-desktop">${escapeHtml(project.host)}</div>
             <div class="row-actions">
-              <a href="${escapeHtml(project.url)}" target="_blank" rel="noopener noreferrer" class="open-inline-link" aria-label="${escapeHtml(project.title)} 새 탭에서 열기">
+              <a href="${escapeHtml(project.url)}" target="_blank" rel="noopener noreferrer" class="open-inline-link" data-open-site="${escapeHtml(project.id)}" aria-label="${escapeHtml(project.title)} 사이트 열기">
                 ${iconSvg("i-external", "icon icon-sm")}
               </a>
             </div>
@@ -5053,14 +5278,29 @@
 
       function isAnyOverlayOpen() {
         return (
+          !!frame ||
           isReportOpen() ||
           detailSheet.classList.contains("open") ||
           cmdModal.classList.contains("open")
         );
       }
 
+      // 닫기 버튼·바깥 누르기·Esc: 창을 닫고, 창을 열 때 남긴 기록 한 칸도 되돌림
       function closeAllOverlays() {
-        closeReport();
+        if (frame) { closeFrame(); return; }
+        if (!isAnyOverlayOpen()) return;
+        hideOverlays();
+        settleLayer();
+      }
+
+      // 창은 닫혔는데 기록이 아직 그 창에 머물러 있으면 한 칸 되돌림
+      function settleLayer() {
+        const s = curEntry();
+        if (s && s.layer && s.layer !== "frame" && !isAnyOverlayOpen()) stepBack();
+      }
+
+      function hideOverlays() {
+        hideReportUI();
         detailSheet.classList.remove("open");
         detailSheet.setAttribute("aria-hidden", "true");
         cmdModal.classList.remove("open");
@@ -5072,9 +5312,14 @@
       }
 
       function openDetail(id) {
+        if (!getProjectById(id)) return;
+        showDetail(id);
+        pushEntry("detail", id);
+      }
+
+      function showDetail(id) {
         const project = getProjectById(id);
-        if (!project) return;
-        closeAllOverlays();
+        hideOverlays();
         state.activeDetailId = id;
 
         document.getElementById("detailTitle").textContent = project.title;
@@ -5098,6 +5343,7 @@
 
         const openLink = document.getElementById("detailOpenExternal");
         openLink.href = isSafeUrl(project.url) ? project.url : "#";
+        openLink.dataset.openSite = project.id;
 
         const tagsHtml = [
           ...(project.stack || []).map((t) => `<span class="meta-chip">${escapeHtml(t)}</span>`),
@@ -5181,7 +5427,12 @@
       }
 
       function openCmdPalette() {
-        closeAllOverlays();
+        showCmdPalette();
+        pushEntry("cmd");
+      }
+
+      function showCmdPalette() {
+        hideOverlays();
         document.getElementById("cmdInput").value = "";
         buildCmdList("");
         backdrop.classList.add("open");
@@ -5206,7 +5457,7 @@
 
         const backBtn = document.getElementById("btnBack");
         if (backBtn) {
-          const canBack = state.historyStack.length > 1 || state.view !== "home";
+          const canBack = canGoBack();
           backBtn.disabled = !canBack && y < 40;
         }
 
@@ -5270,6 +5521,12 @@
 
         // Navigation buttons
         document.addEventListener("click", (e) => {
+          const siteLink = e.target.closest("a[data-open-site]");
+          if (siteLink) {
+            openProjectSite(e, getProjectById(siteLink.dataset.openSite));
+            return;
+          }
+
           const reportBtn = e.target.closest("[data-open-report]");
           if (reportBtn) {
             e.preventDefault();
@@ -5277,7 +5534,7 @@
             return;
           }
           if (e.target.closest("#reportBackBtn, #reportBottomBack")) {
-            closeReport();
+            closeAllOverlays();
             return;
           }
 
@@ -5524,8 +5781,9 @@
             e.preventDefault();
             const chosen = state.cmdItems[state.cmdIndex];
             if (chosen) {
-              closeAllOverlays();
+              hideOverlays();
               chosen.run();
+              settleLayer();
             }
           }
         });
@@ -5534,18 +5792,12 @@
           if (!item) return;
           const chosen = state.cmdItems[Number(item.dataset.cmdIdx)];
           if (chosen) {
-            closeAllOverlays();
+            hideOverlays();
             chosen.run();
+            settleLayer();
           }
         });
 
-        // Hash routing support
-        window.addEventListener("hashchange", () => {
-          const h = location.hash.replace("#", "").trim();
-          if (["home", "projects", "story"].includes(h)) {
-            navigate(h, { pushHistory: false, updateHash: false });
-          }
-        });
       }
 
       function syncCmdSelection() {
@@ -5580,14 +5832,22 @@
         state.settings.reduceMotion = false;
         applyPreferences();
 
+        // 새로 고침이나 다른 사이트에서 뒤로 돌아온 경우에는 보던 탭·창·높이를 되살림
+        if ("scrollRestoration" in history) history.scrollRestoration = "manual";
         const initialHash = location.hash.replace("#", "").trim();
-        if (["home", "projects", "story"].includes(initialHash)) {
-          state.view = initialHash;
-          state.historyStack = [initialHash];
+        const saved = curEntry();
+        if (saved) state.view = VIEWS.includes(saved.view) ? saved.view : "home";
+        else {
+          if (VIEWS.includes(initialHash)) state.view = initialHash;
+          history.replaceState({ mp: 1, i: 0, view: state.view, layer: null, id: null, y: 0 }, "");
         }
 
         renderAll();
         bindEvents();
+        if (saved) {
+          window.scrollTo({ top: saved.y || 0, behavior: "instant" });
+          applyEntry(saved);
+        }
         updateScrollEffects();
         observeReveals();
       }
