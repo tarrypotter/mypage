@@ -3051,6 +3051,10 @@
     .profile-card-actions .btn-secondary-flat { justify-content: center; height: 44px; background: var(--bg-sunken); text-decoration: none; }
     .profile-card-actions .btn-secondary-flat:hover { background: var(--bg-hover); }
 
+    .detail-why { margin: 4px 0 12px; }
+    .detail-why[hidden], .detail-extra-links[hidden] { display: none !important; }
+    .detail-extra-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+    .detail-extra-links .card-extra-link { margin-top: 0; }
     /* STATES LAYER — v5 (스플래시, 검색 제안, 로딩 뼈대, 오류, 오프라인) */
     .app-splash { position: fixed; inset: 0; z-index: 3000; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: var(--bg-canvas); transition: opacity 280ms ease; }
     .app-splash.show { display: flex; }
@@ -4527,6 +4531,8 @@
     <div class="sheet-body">
       <div class="d-flex flex-wrap gap-2 mb-3" id="detailTags"></div>
       <p id="detailSummary" style="font-size:14.5px;line-height:1.65;color:var(--ink-secondary);margin:0 0 8px;word-break:keep-all"></p>
+      <p class="card-why detail-why" id="detailWhy" hidden></p>
+      <div class="detail-extra-links" id="detailLinks" hidden></div>
 
       <div class="url-copy-box">
         <span class="url-copy-text" id="detailUrlText">https://</span>
@@ -4542,10 +4548,10 @@
       </div>
 
       <div class="mt-4">
-        <label for="detailMemoInput" class="field-label">내 메모 (IndexedDB 자동/수동 저장)</label>
+        <label for="detailMemoInput" class="field-label">내 메모</label>
         <textarea id="detailMemoInput" class="textarea-clean" placeholder="이 프로젝트에 대한 아이디어나 확인 사항을 남겨두세요."></textarea>
         <div class="d-flex align-items-center justify-content-between mt-2">
-          <span id="detailMemoStatus" style="font-size:12px;color:var(--ink-muted)">이 기기에만 안전하게 저장됩니다.</span>
+          <span id="detailMemoStatus" style="font-size:12px;color:var(--ink-muted)">이 기기에만 저장돼요.</span>
           <button type="button" class="btn-secondary-flat btn-sm-flat" id="detailSaveMemoBtn">메모 저장</button>
         </div>
       </div>
@@ -5606,6 +5612,13 @@
         document.getElementById("detailIconSvg").innerHTML = `<use href="#${escapeHtml(project.icon || "i-layers")}"/>`;
         document.getElementById("detailSummary").textContent = project.summary || "등록된 설명이 없습니다.";
         document.getElementById("detailUrlText").textContent = project.url;
+        const whyEl = document.getElementById("detailWhy");
+        whyEl.textContent = project.why || "";
+        whyEl.hidden = !project.why;
+        const linksEl = document.getElementById("detailLinks");
+        const extra = (project.links || []).filter((l) => isSafeUrl(l.url));
+        linksEl.innerHTML = extra.map((l) => `<a class="card-extra-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${iconSvg("i-external", "icon icon-sm")}<span>${escapeHtml(l.label)}</span></a>`).join("");
+        linksEl.hidden = extra.length === 0;
 
         const openLink = document.getElementById("detailOpenExternal");
         openLink.href = isSafeUrl(project.url) ? project.url : "#";
@@ -5625,7 +5638,7 @@
         document.getElementById("detailMemoInput").value = note ? note.text : "";
         document.getElementById("detailMemoStatus").textContent = note
           ? `마지막 저장 · ${formatDateTime(note.updatedAt)}`
-          : "이 기기에만 안전하게 저장됩니다.";
+          : "이 기기에만 저장돼요.";
 
         document.getElementById("detailCopyIcon").innerHTML = `<use href="#i-copy"/>`;
         document.getElementById("detailCopyLabel").textContent = "복사";
