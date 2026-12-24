@@ -3214,11 +3214,13 @@
       .shot-card:hover .shot-frame { transform: none; }
     }
 
-    .home-intro { margin: 48px 0 0; max-width: 42em; }
+    .showcase + .contact-panel { margin-top: 56px; }
     .intro-headline { margin: 0 0 18px; font-size: clamp(1.9rem, 5.6vw, 3.1rem); font-weight: 800; line-height: 1.18; letter-spacing: -0.035em; color: var(--ink-primary); word-break: keep-all; overflow-wrap: normal; text-wrap: balance; }
     .intro-body-text { margin: 0 0 10px; max-width: 34em; font-size: clamp(15.5px, 1.6vw, 17.5px); line-height: 1.7; color: var(--ink-secondary); word-break: keep-all; }
     .intro-what { margin: 0 0 16px; max-width: 34em; font-size: 14.5px; line-height: 1.6; color: var(--ink-muted); word-break: keep-all; }
     .home-intro .skill-row { margin: 0 0 16px; }
+    .intro-head .intro-greeting { margin: 0 0 14px; font-size: 14.5px; font-weight: 600; color: var(--ink-muted); }
+    .intro-head .intro-headline { margin-bottom: 18px; }
     .detail-shot { margin: 0 0 14px; }
     .detail-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
   </style>
@@ -3412,7 +3414,7 @@
       },
       {
         "id": "sejong-apps",
-        "shot": "img/shots/sejong-apps.webp",
+        "shot": "img/shots/sejong-apps-v2.webp",
         "title": "세종월드교회 앱 모음",
         "url": "https://tarrypotter.github.io/sejong/",
         "category": "faith",
@@ -3840,22 +3842,6 @@
         <div class="showcase-track" id="featuredGrid"></div>
       </section>
 
-      <section class="home-intro" aria-label="소개">
-        <h2 class="intro-headline">맥북이 없던 날에도,<br />코드는 멈추지 않았습니다.</h2>
-        <p class="intro-body-text">휴대폰과 아이패드로 이어 온 연습이 <span class="tabular" id="heroCountText">29</span>개의 프로젝트가 되었습니다. 탁월함은 장비가 아니라 꾸준함에서 나온다고 믿습니다.</p>
-        <p class="intro-what">Java와 Spring Boot로 백엔드를, Flutter와 React로 웹과 모바일 화면을 만듭니다.</p>
-        <ul class="skill-row" aria-label="자신 있는 기술">
-          <li>Java</li>
-          <li>Spring Boot</li>
-          <li>Spring Framework</li>
-          <li>Flutter</li>
-          <li>React</li>
-        </ul>
-        <button type="button" class="text-link-arrow" data-goto="story">
-          <span>소개 더 보기</span>
-          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-        </button>
-      </section>
 
       <!-- Recent / Saved dynamic strip -->
       <section class="contact-panel" id="contact" tabindex="-1" aria-labelledby="contactHeading">
@@ -3965,11 +3951,10 @@
     <!-- VIEW: STORY -->
     <section class="view-panel" id="view-story" data-view="story" aria-labelledby="storyPageTitle">
       <div class="page-head intro-head">
-        <h1 class="page-title" id="storyPageTitle">소개</h1>
-        <p class="intro-greeting">웹, 웹앱, 앱을 직접 만들고 배포하는 신입 개발자 이태웅입니다.</p>
-        <div class="intro-body">
-          <p>대전에서 지내며 Java와 Spring Boot로 백엔드를, Flutter와 React로 웹과 모바일 화면을 만듭니다. 지금까지 직접 만들어 배포한 프로젝트가 29개이고, 모두 지금 열어 볼 수 있습니다. 신입 개발자로 함께 일할 팀을 찾고 있습니다.</p>
-        </div>
+        <h1 class="visually-hidden" id="storyPageTitle">소개</h1>
+        <p class="intro-greeting">신입 개발자 이태웅</p>
+        <h2 class="intro-headline">맥북이 없던 날에도,<br />코드는 멈추지 않았습니다.</h2>
+        <p class="intro-body-text">휴대폰과 아이패드로 이어 온 연습이 <span class="tabular" id="storyCountText">29</span>개의 프로젝트가 되었습니다. 탁월함은 장비가 아니라 꾸준함에서 나온다고 믿습니다.</p>
         <ul class="skill-row intro-skills" aria-label="자신 있는 기술">
           <li>Java</li>
           <li>Spring Boot</li>
@@ -4851,7 +4836,7 @@
          ============================================================ */
       function updateCountsUI() {
         const total = getAllProjects().length;
-        ["heroCountText", "featuredTotal"].forEach((id) => {
+        ["heroCountText", "featuredTotal", "storyCountText"].forEach((id) => {
           const el = document.getElementById(id);
           if (el) el.textContent = total;
         });
