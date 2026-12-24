@@ -4927,12 +4927,12 @@
          홈 화면 앱: 이 화면 안에서 열고 위 '포트폴리오' 줄이나 뒤로 가기로 돌아옴
          휴대폰 브라우저: 같은 창에서 열어 뒤로 가기로 돌아옴
          PC: 지금처럼 새 탭 */
-      const NO_FRAME = [];
-      // 다른 주소에 있고 기록을 기기에 두는 앱: 아이폰은 이 화면 안에서 연 것의 기록을 따로 보관함
+      // 다른 주소에 있는 앱: 아이폰은 이 화면 안에서 연 것의 기록·로그인을 따로 보관하므로 처음 한 번 알려 줌
       const FRAME_NOTES = {
         "qt-life-multi": "여기서 연 멀티노트는 휴대폰이 따로 보관해요. 로그인하면 원래 노트가 그대로 보여요. 로그인 없이 쓰던 노트는 원래 창에서 열어 주세요.",
         "sejong-room": "여기서 연 실 예약은 휴대폰이 로그인을 따로 보관해요. 처음 한 번은 다시 로그인해 주세요. 예약 내용은 그대로예요."
       };
+      const FRAME_NOTE_COMMON = "여기서 열면 기록이나 로그인이 따로 보관될 수 있어요. 쓰던 기록이 안 보이면 원래 창에서 열어 주세요.";
       const closedFrames = new Set();
       let frame = null;       // { el, t, backKey, len }
       let unwindFrame = null;
@@ -4947,7 +4947,6 @@
         if (!project || !isSafeUrl(project.url)) return;
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
         if (IS_APP) {
-          if (NO_FRAME.includes(project.id)) return;
           e.preventDefault();
           const t = Date.now();
           const nav = window.navigation;
@@ -4980,14 +4979,15 @@
           <iframe title="${escapeHtml(project.title)}" src="${escapeHtml(project.url)}" allow="fullscreen; autoplay; encrypted-media; picture-in-picture; web-share; clipboard-read; clipboard-write; accelerometer; gyroscope; xr-spatial-tracking" allowfullscreen></iframe>`;
         el.querySelector(".app-frame-back").addEventListener("click", closeFrame);
 
-        const noteKey = `mypage.frameNote.${project.id}`;
+        const noteText = FRAME_NOTES[project.id] || (new URL(project.url).origin !== location.origin ? FRAME_NOTE_COMMON : "");
+        const noteKey = `mypage.frameNote.${FRAME_NOTES[project.id] ? project.id : "common"}`;
         let noted = true;
-        try { noted = !FRAME_NOTES[project.id] || localStorage.getItem(noteKey) === "1"; } catch (e) {}
+        try { noted = !noteText || localStorage.getItem(noteKey) === "1"; } catch (e) {}
         if (!noted) {
           const note = document.createElement("div");
           note.className = "app-frame-note";
           note.setAttribute("role", "note");
-          note.innerHTML = `<p>${escapeHtml(FRAME_NOTES[project.id])}</p><div><a class="btn-secondary-flat" href="${escapeHtml(project.url)}" target="_blank" rel="noopener noreferrer">원래 창으로 열기</a><button type="button" class="btn-primary-solid">알겠어요</button></div>`;
+          note.innerHTML = `<p>${escapeHtml(noteText)}</p><div><a class="btn-secondary-flat" href="${escapeHtml(project.url)}" target="_blank" rel="noopener noreferrer">원래 창으로 열기</a><button type="button" class="btn-primary-solid">알겠어요</button></div>`;
           note.querySelector("button").addEventListener("click", () => {
             try { localStorage.setItem(noteKey, "1"); } catch (e) {}
             note.remove();
