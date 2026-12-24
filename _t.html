@@ -5862,7 +5862,7 @@
       });
     }
   </script>
-<pre id="tlog" style="position:fixed;left:0;top:0;z-index:99999;background:#fff;color:#000;font-size:10px;max-height:100vh;overflow:auto;opacity:.92"></pre>
+<pre id="tlog" style="position:fixed;left:0;top:0;z-index:99999;background:#fff;color:#000;font-size:9px;right:0;margin:0;white-space:pre-wrap;word-break:break-all;max-height:100vh;overflow:auto;opacity:.92"></pre>
 <script>
 (async()=>{const L=[];const $=q=>document.querySelector(q);const w=ms=>new Promise(r=>setTimeout(r,ms));
 const st=()=>{const s=history.state||{};return `i${s.i} ${s.view}/${s.layer||'-'} view=${$('.view-panel.active').dataset.view} detail=${$('#detailSheet').classList.contains('open')?$('#detailTitle').textContent:'-'} rep=${$('#reportViewer').classList.contains('open')} cmd=${$('#cmdModal').classList.contains('open')} frame=${$('.app-frame.on')?$('.app-frame.on .app-frame-title').textContent:'-'} y=${Math.round(scrollY)} ovf=${document.body.style.overflow||'-'} back=${$('#btnBack').disabled?'off':'on'} ${location.hash}`};
@@ -5870,7 +5870,7 @@ const log=(n)=>{L.push(n+' => '+st());$('#tlog').textContent=L.join('\n')};
 const step=async(n,f,ms=700)=>{f();await w(ms);log(n)};
 const back=()=>history.back();
 await w(1200);log('start nav='+!!window.navigation+' len='+history.length);
-scrollTo(0,300);await w(100);
+scrollTo({top:300,behavior:'instant'});await w(100);
 await step('tab projects',()=>$('.tab-btn[data-nav=projects]').click());
 scrollTo({top:900,behavior:'instant'});await w(200);
 await step('tab story',()=>$('.tab-btn[data-nav=story]').click());
@@ -5882,7 +5882,7 @@ await step('BACK to projects y900',back);
 await step('open detail',()=>$('[data-view=projects] [data-open-detail]').click());
 await step('X closes (double)',()=>{$('#detailCloseBtn').click();$('#detailCloseBtn').click()});
 await step('open cmd',()=>$('#btnOpenCmd').click());
-await step('cmd->detail',()=>{const i=$('#cmdInput');i.value='albalog';i.dispatchEvent(new Event('input'));$('#cmdList [data-cmd-idx]').click()});
+await step('cmd->detail',()=>{const i=$('#cmdInput');i.value='WMS';i.dispatchEvent(new Event('input'));$('#cmdList [data-cmd-idx]').click()});
 await step('open site',()=>$('#detailOpenExternal').click(),2500);
 await step('BACK closes frame',back);
 await step('FORWARD',()=>history.forward(),2500);
