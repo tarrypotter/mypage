@@ -3164,7 +3164,20 @@
 
     .logo-stage { background: var(--logo-blue); display: flex; justify-content: center; align-items: center; padding: 8px 0; margin: 0 0 40px; }
     .logo-stage-title { margin: 0; line-height: 0; }
-    .logo-stage-img { display: block; width: min(68vw, 340px); height: auto; aspect-ratio: 1 / 1; }
+    .logo-stage-art { position: relative; width: min(68vw, 340px); }
+    .logo-stage-img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; }
+    /* 지구본의 점 4개 = 대표 프로젝트 4개. 그림은 그대로 두고 투명 버튼만 위에 올림 */
+    .globe-node { position: absolute; left: var(--x); top: var(--y); width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    .globe-node::before { content: ""; position: absolute; inset: 13px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .92); animation: globe-pulse 2.4s ease-out infinite; animation-delay: var(--d, 0s); }
+    @keyframes globe-pulse { 0% { transform: scale(.7); opacity: .95; } 70%, 100% { transform: scale(1.7); opacity: 0; } }
+    .globe-node:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+    .globe-tip { position: absolute; left: 50%; bottom: calc(100% - 2px); transform: translateX(-50%); white-space: nowrap; background: #fff; color: #111; font-size: 12.5px; font-weight: 700; line-height: 1; padding: 6px 8px; opacity: 0; pointer-events: none; transition: opacity .15s ease; }
+    .globe-node:focus-visible .globe-tip { opacity: 1; }
+    @media (hover: hover) { .globe-node:hover .globe-tip { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .globe-node::before { animation: none; transform: scale(1.2); opacity: .75; }
+      .globe-tip { transition: none; }
+    }
     @media (max-width: 767.98px) {
       .logo-stage { margin: -20px -16px 32px; }
     }
@@ -3173,7 +3186,7 @@
     }
     @media (orientation: landscape) and (max-height: 520px) {
       .logo-stage { margin-top: -14px; }
-      .logo-stage-img { width: min(42vh, 240px); }
+      .logo-stage-art { width: min(42vh, 240px); }
     }
 
     .showcase .section-head { align-items: center; margin-bottom: 18px; }
@@ -3777,8 +3790,6 @@
         <button type="button" class="desktop-nav-btn" data-nav="home" aria-current="page">홈</button>
         <button type="button" class="desktop-nav-btn" data-nav="projects">프로젝트</button>
         <button type="button" class="desktop-nav-btn" data-nav="story">소개</button>
-        <button type="button" class="desktop-nav-btn" data-nav="saved">저장함 <span class="nav-count" id="navSavedCount" style="display:none">0</span></button>
-        <button type="button" class="desktop-nav-btn" data-nav="settings">설정</button>
       </nav>
 
       <div class="app-bar-right">
@@ -3803,10 +3814,16 @@
     <!-- VIEW: HOME -->
     <section class="view-panel active" id="view-home" data-view="home" aria-labelledby="heroHeading">
       <div class="logo-stage">
-        <h1 class="logo-stage-title" id="heroHeading">
-          <img class="logo-stage-img" src="img/logo-full-380.webp" srcset="img/logo-full-380.webp 380w, img/logo-full.webp 762w" sizes="(min-width: 992px) 340px, 68vw" width="380" height="380" alt="LEE TAE WOONG" fetchpriority="high" />
-          <span class="visually-hidden">이태웅, 웹과 앱을 만드는 개발자</span>
-        </h1>
+        <div class="logo-stage-art">
+          <h1 class="logo-stage-title" id="heroHeading">
+            <img class="logo-stage-img" src="img/logo-full-380.webp" srcset="img/logo-full-380.webp 380w, img/logo-full.webp 762w" sizes="(min-width: 992px) 340px, 68vw" width="380" height="380" alt="LEE TAE WOONG" fetchpriority="high" />
+            <span class="visually-hidden">이태웅, 웹과 앱을 만드는 개발자</span>
+          </h1>
+          <button type="button" class="globe-node" data-open-detail="wms-sim" style="--x:38.5%;--y:37.4%;--d:0s" aria-label="WMS Simulator 상세 보기"><span class="globe-tip" aria-hidden="true">WMS Simulator</span></button>
+          <button type="button" class="globe-node" data-open-detail="devportal-os" style="--x:61.7%;--y:31.6%;--d:.6s" aria-label="DevPortal OS 상세 보기"><span class="globe-tip" aria-hidden="true">DevPortal OS</span></button>
+          <button type="button" class="globe-node" data-open-detail="draftxi" style="--x:69.7%;--y:51.2%;--d:1.2s" aria-label="DRAFT XI 26/27 상세 보기"><span class="globe-tip" aria-hidden="true">DRAFT XI 26/27</span></button>
+          <button type="button" class="globe-node" data-open-detail="sejong-apps" style="--x:59.4%;--y:68.2%;--d:1.8s" aria-label="세종월드교회 앱 모음 상세 보기"><span class="globe-tip" aria-hidden="true">세종월드교회 앱 모음</span></button>
+        </div>
       </div>
 
       <!-- Featured Projects: framed screenshots on one connected line -->
@@ -3841,19 +3858,6 @@
       </section>
 
       <!-- Recent / Saved dynamic strip -->
-      <section class="home-section" id="homeRecentSection" style="display:none" aria-labelledby="recentHeading">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title" id="recentHeading">최근 열어본 프로젝트</h2>
-          </div>
-          <button type="button" class="text-link-arrow" data-goto="saved">
-            <span>저장함 열기</span>
-            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-          </button>
-        </div>
-        <div class="projects-grid" id="homeRecentGrid"></div>
-      </section>
-
       <section class="contact-panel" id="contact" tabindex="-1" aria-labelledby="contactHeading">
         <div class="contact-main">
           <h2 class="section-title" id="contactHeading">연락처</h2>
@@ -3921,7 +3925,6 @@
               <option value="GitHub Pages">GitHub Pages</option>
               <option value="Firebase">Firebase</option>
               <option value="Cloudflare · Run">Cloudflare · Run</option>
-              <option value="직접 추가">직접 추가</option>
             </select>
           </div>
           <div class="col-6 col-md-3">
@@ -3929,8 +3932,6 @@
             <select id="sortSelect" class="form-select-clean">
               <option value="default">기본 순서</option>
               <option value="title">이름 가나다순</option>
-              <option value="recent">최근 방문순</option>
-              <option value="bookmarked">즐겨찾기 우선</option>
             </select>
           </div>
         </div>
@@ -4309,150 +4310,6 @@
       </section>
     </section>
 
-    <!-- VIEW: SAVED -->
-    <section class="view-panel" id="view-saved" data-view="saved" aria-labelledby="savedPageTitle">
-      <div class="page-head d-flex flex-wrap align-items-end justify-content-between gap-3">
-        <div>
-          <h1 class="page-title" id="savedPageTitle">저장함</h1>
-        </div>
-      </div>
-
-      <div class="sub-tabs" role="tablist" aria-label="저장함 분류">
-        <button type="button" class="sub-tab-btn active" data-saved-tab="bookmarks" role="tab" aria-selected="true">
-          즐겨찾기 <span class="mono" id="savedTabBookmarksCount">0</span>
-        </button>
-        <button type="button" class="sub-tab-btn" data-saved-tab="recent" role="tab" aria-selected="false">
-          최근 방문 <span class="mono" id="savedTabRecentCount">0</span>
-        </button>
-        <button type="button" class="sub-tab-btn" data-saved-tab="notes" role="tab" aria-selected="false">
-          작성한 메모 <span class="mono" id="savedTabNotesCount">0</span>
-        </button>
-        <button type="button" class="sub-tab-btn" data-saved-tab="custom" role="tab" aria-selected="false">
-          직접 추가 <span class="mono" id="savedTabCustomCount">0</span>
-        </button>
-      </div>
-
-      <div id="savedContainer"></div>
-    </section>
-
-    <!-- VIEW: SETTINGS & DATA -->
-    <section class="view-panel" id="view-settings" data-view="settings" aria-labelledby="settingsPageTitle">
-      <div class="page-head">
-        <h1 class="page-title" id="settingsPageTitle">설정</h1>
-      </div>
-
-      <div class="row g-4">
-        <div class="col-12 col-lg-7">
-          <div class="settings-card">
-            <h2 class="settings-card-title">화면 설정</h2>
-
-            <div class="setting-row">
-              <div>
-                <span class="setting-label">색상 테마</span>
-              </div>
-              <div class="seg-control" role="group" aria-label="테마 선택">
-                <button type="button" class="seg-btn" data-theme-choice="light">라이트</button>
-                <button type="button" class="seg-btn" data-theme-choice="dark">다크</button>
-                <button type="button" class="seg-btn" data-theme-choice="system">시스템</button>
-              </div>
-            </div>
-
-            <div class="setting-row">
-              <div>
-                <span class="setting-label">프로젝트 기본 보기</span>
-              </div>
-              <div class="seg-control" role="group" aria-label="기본 보기 선택">
-                <button type="button" class="seg-btn" data-default-view="grid">카드</button>
-                <button type="button" class="seg-btn" data-default-view="list">목록</button>
-              </div>
-            </div>
-
-            <div class="setting-row">
-              <div>
-                <span class="setting-label">컴팩트 카드</span>
-              </div>
-              <label class="ui-switch" aria-label="컴팩트 카드 전환">
-                <input type="checkbox" id="toggleCompact" />
-                <span class="ui-switch-track"></span>
-              </label>
-            </div>
-
-            <div class="setting-row">
-              <div>
-                <span class="setting-label">모션 줄이기</span>
-              </div>
-              <label class="ui-switch" aria-label="모션 줄이기 전환">
-                <input type="checkbox" id="toggleReduceMotion" />
-                <span class="ui-switch-track"></span>
-              </label>
-            </div>
-          </div>
-
-          <div class="settings-card">
-            <h2 class="settings-card-title">JSON 백업 · 복원</h2>
-
-            <div class="d-flex flex-wrap gap-2 mb-3">
-              <button type="button" class="btn-primary-solid btn-sm-flat" id="btnExportJson">
-                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"/></svg>
-                <span>JSON 백업 내려받기</span>
-              </button>
-              <button type="button" class="btn-secondary-flat btn-sm-flat" id="btnImportJsonTrigger">
-                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-upload"/></svg>
-                <span>JSON 백업 불러오기</span>
-              </button>
-              <input type="file" id="importJsonFile" accept="application/json,.json" hidden />
-            </div>
-
-            <div class="setting-row">
-              <div>
-                <span class="setting-label">마지막 백업 시각</span>
-                <span class="setting-hint mono" id="lastBackupLabel">기록 없음</span>
-              </div>
-              <span class="meta-chip" id="storageStatusBadge" hidden>IndexedDB 활성</span>
-            </div>
-
-            <div class="setting-row">
-              <div>
-                <span class="setting-label">저장된 데이터 초기화</span>
-                <span class="setting-hint">즐겨찾기, 메모, 방문 기록, 직접 추가한 링크, 퀘스트 기록을 모두 삭제합니다.</span>
-              </div>
-              <button type="button" class="btn-danger-flat" id="btnOpenResetConfirm">초기화</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-12 col-lg-5">
-          <div class="settings-card" hidden>
-            <h2 class="settings-card-title">로컬 저장소 현황</h2>
-            <table class="spec-table">
-              <tbody>
-                <tr><th>즐겨찾기</th><td class="mono" id="statDbBookmarks">0건</td></tr>
-                <tr><th>작성한 메모</th><td class="mono" id="statDbNotes">0건</td></tr>
-                <tr><th>방문 기록</th><td class="mono" id="statDbVisits">0건</td></tr>
-                <tr><th>직접 추가 링크</th><td class="mono" id="statDbCustom">0건</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="settings-card">
-            <h2 class="settings-card-title">개발 · 배포 스펙</h2>
-            <table class="spec-table">
-              <tbody>
-                <tr><th>파일 구조</th><td class="mono">index.html 단일 파일</td></tr>
-                <tr><th>프론트엔드</th><td>HTML5 + CSS3 + JavaScript</td></tr>
-                <tr><th>UI 프레임워크</th><td>Bootstrap 5.3</td></tr>
-                <tr><th>로컬 DB</th><td>IndexedDB</td></tr>
-                <tr><th>간단한 설정</th><td>LocalStorage</td></tr>
-                <tr><th>데이터 관리</th><td>JSON 백업 · 복원</td></tr>
-                <tr><th>배포</th><td>GitHub Pages</td></tr>
-                <tr><th>별도 서버</th><td>없음</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Footer (#418) -->
     <footer class="site-footer">
       <div>© 2026 이태웅</div>
@@ -4477,15 +4334,6 @@
     <button type="button" class="tab-btn" data-nav="story">
       <svg class="icon" aria-hidden="true"><use href="#i-timeline"/></svg>
       <span>소개</span>
-    </button>
-    <button type="button" class="tab-btn" data-nav="saved">
-      <svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg>
-      <span>저장함</span>
-      <span class="tab-badge" id="tabSavedBadge"></span>
-    </button>
-    <button type="button" class="tab-btn" data-nav="settings">
-      <svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg>
-      <span>설정</span>
     </button>
   </nav>
 
@@ -4534,9 +4382,6 @@
         </div>
       </div>
       <div class="d-flex align-items-center gap-1">
-        <button type="button" class="icon-btn bookmark-btn" id="detailBookmarkBtn" aria-label="즐겨찾기 전환" title="즐겨찾기">
-          <svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg>
-        </button>
         <button type="button" class="icon-btn" id="detailCloseBtn" aria-label="상세 창 닫기">
           <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
         </button>
@@ -4558,26 +4403,6 @@
         </button>
       </div>
 
-      <div class="d-flex align-items-center justify-content-between mt-3 pt-3" style="border-top:1px solid var(--line-subtle);font-size:12.5px;color:var(--ink-muted)">
-        <span>방문 횟수 <strong class="mono" id="detailVisitCount" style="color:var(--ink-primary)">0</strong>회</span>
-        <span class="mono" id="detailLastVisited">방문 기록 없음</span>
-      </div>
-
-      <div class="mt-4">
-        <label for="detailMemoInput" class="field-label">내 메모</label>
-        <textarea id="detailMemoInput" class="textarea-clean" placeholder="이 프로젝트에 대한 아이디어나 확인 사항을 남겨두세요."></textarea>
-        <div class="d-flex align-items-center justify-content-between mt-2">
-          <span id="detailMemoStatus" style="font-size:12px;color:var(--ink-muted)">이 기기에만 저장돼요.</span>
-          <button type="button" class="btn-secondary-flat btn-sm-flat" id="detailSaveMemoBtn">메모 저장</button>
-        </div>
-      </div>
-
-      <div class="mt-4 pt-3" id="detailCustomActions" style="display:none;border-top:1px solid var(--line-subtle)">
-        <button type="button" class="btn-danger-flat w-100" id="detailDeleteCustomBtn">
-          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-trash"/></svg>
-          <span>직접 추가한 링크 삭제</span>
-        </button>
-      </div>
     </div>
 
     <div class="sheet-foot">
@@ -4604,72 +4429,6 @@
     <div class="cmd-foot">
       <span>↑↓ 이동 · Enter 실행</span>
       <span class="mono">ESC 닫기</span>
-    </div>
-  </div>
-
-  <!-- ============================================================
-       ADD CUSTOM LINK MODAL
-       ============================================================ -->
-  <div class="dialog-modal" id="addLinkModal" role="dialog" aria-modal="true" aria-labelledby="addLinkTitle" aria-hidden="true">
-    <div class="sheet-head">
-      <h2 class="card-title" id="addLinkTitle" style="font-size:16px">새 프로젝트 링크 추가</h2>
-      <button type="button" class="icon-btn" id="addLinkCloseBtn" aria-label="닫기">
-        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
-      </button>
-    </div>
-    <form id="addLinkForm" class="sheet-body" novalidate>
-      <div class="mb-3">
-        <label for="newLinkTitle" class="field-label">프로젝트 이름 *</label>
-        <input type="text" id="newLinkTitle" class="form-control-clean" placeholder="예: 포트폴리오 v2" required maxlength="60" />
-        <div class="helper-err" id="errLinkTitle">프로젝트 이름을 입력해 주세요.</div>
-      </div>
-      <div class="mb-3">
-        <label for="newLinkUrl" class="field-label">URL *</label>
-        <input type="url" id="newLinkUrl" class="form-control-clean mono" placeholder="https://example.com" required />
-        <div class="helper-err" id="errLinkUrl">올바른 http:// 또는 https:// 주소를 입력해 주세요.</div>
-      </div>
-      <div class="row g-3 mb-3">
-        <div class="col-6">
-          <label for="newLinkCategory" class="field-label">카테고리</label>
-          <select id="newLinkCategory" class="form-select-clean">
-            <option value="tools">일상 도구</option>
-            <option value="sim">시뮬레이션 · 게임</option>
-            <option value="faith">교회 · 말씀</option>
-            <option value="lab">3D · 보안 · 아카이브</option>
-          </select>
-        </div>
-        <div class="col-6">
-          <label for="newLinkStack" class="field-label">태그 (쉼표 구분)</label>
-          <input type="text" id="newLinkStack" class="form-control-clean" placeholder="React, PWA" maxlength="80" />
-        </div>
-      </div>
-      <div class="mb-1">
-        <label for="newLinkSummary" class="field-label">설명</label>
-        <textarea id="newLinkSummary" class="textarea-clean" placeholder="간단한 소개를 남겨주세요."></textarea>
-      </div>
-    </form>
-    <div class="sheet-foot">
-      <button type="button" class="btn-secondary-flat" id="addLinkCancelBtn">취소</button>
-      <button type="submit" form="addLinkForm" class="btn-primary-solid" style="flex:1">저장하기</button>
-    </div>
-  </div>
-
-  <!-- ============================================================
-       CONFIRMATION MODAL (Destructive actions #436)
-       ============================================================ -->
-  <div class="dialog-modal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" aria-hidden="true" style="max-width:400px">
-    <div class="sheet-head">
-      <h2 class="card-title" id="confirmTitle" style="font-size:16px">확인</h2>
-      <button type="button" class="icon-btn" id="confirmCloseBtn" aria-label="닫기">
-        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
-      </button>
-    </div>
-    <div class="sheet-body">
-      <p id="confirmMessage" style="font-size:14px;color:var(--ink-secondary);line-height:1.6;margin:0"></p>
-    </div>
-    <div class="sheet-foot">
-      <button type="button" class="btn-secondary-flat" id="confirmCancelBtn">취소</button>
-      <button type="button" class="btn-danger-flat" id="confirmOkBtn" style="flex:1">확인</button>
     </div>
   </div>
 
@@ -4778,112 +4537,11 @@
          ============================================================ */
       let dbInstance = null;
 
-      function openDB() {
-        return new Promise((resolve, reject) => {
-          if (!("indexedDB" in window)) {
-            reject(new Error("IndexedDB unavailable"));
-            return;
-          }
-          const req = indexedDB.open(DB_NAME, DB_VERSION);
-          req.onupgradeneeded = (e) => {
-            const db = e.target.result;
-            if (!db.objectStoreNames.contains("bookmarks")) {
-              db.createObjectStore("bookmarks", { keyPath: "id" });
-            }
-            if (!db.objectStoreNames.contains("notes")) {
-              db.createObjectStore("notes", { keyPath: "id" });
-            }
-            if (!db.objectStoreNames.contains("visits")) {
-              db.createObjectStore("visits", { keyPath: "id" });
-            }
-            if (!db.objectStoreNames.contains("customLinks")) {
-              db.createObjectStore("customLinks", { keyPath: "id" });
-            }
-          };
-          req.onsuccess = () => resolve(req.result);
-          req.onerror = () => reject(req.error);
-        });
-      }
-
-      function idbGetAll(storeName) {
-        return new Promise((resolve, reject) => {
-          if (!dbInstance) return resolve([]);
-          const tx = dbInstance.transaction(storeName, "readonly");
-          const req = tx.objectStore(storeName).getAll();
-          req.onsuccess = () => resolve(req.result || []);
-          req.onerror = () => reject(req.error);
-        });
-      }
-
-      function idbPut(storeName, value) {
-        return new Promise((resolve, reject) => {
-          if (!dbInstance) return resolve();
-          const tx = dbInstance.transaction(storeName, "readwrite");
-          tx.objectStore(storeName).put(value);
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => reject(tx.error);
-        });
-      }
-
-      function idbDelete(storeName, key) {
-        return new Promise((resolve, reject) => {
-          if (!dbInstance) return resolve();
-          const tx = dbInstance.transaction(storeName, "readwrite");
-          tx.objectStore(storeName).delete(key);
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => reject(tx.error);
-        });
-      }
-
-      function idbClear(storeName) {
-        return new Promise((resolve, reject) => {
-          if (!dbInstance) return resolve();
-          const tx = dbInstance.transaction(storeName, "readwrite");
-          tx.objectStore(storeName).clear();
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => reject(tx.error);
-        });
-      }
-
-      async function hydrateFromDB() {
-        try {
-          dbInstance = await openDB();
-          const [bms, nts, vst, cls] = await Promise.all([
-            idbGetAll("bookmarks"),
-            idbGetAll("notes"),
-            idbGetAll("visits"),
-            idbGetAll("customLinks")
-          ]);
-          state.bookmarks = new Set(bms.map((x) => x.id));
-          state.notes = new Map(nts.map((x) => [x.id, x]));
-          state.visits = new Map(vst.map((x) => [x.id, x]));
-          state.customLinks = cls.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-          // 포트폴리오에서 뺀 프로젝트는 이 기기에 남은 즐겨찾기·방문·메모 기록에서도 지움
-          const REMOVED_IDS = ["sky-transit"];
-          for (const rid of REMOVED_IDS) {
-            if (state.customLinks.some((c) => c.id === rid)) continue;
-            if (state.bookmarks.delete(rid)) idbDelete("bookmarks", rid).catch(() => {});
-            if (state.visits.delete(rid)) idbDelete("visits", rid).catch(() => {});
-            if (state.notes.delete(rid)) idbDelete("notes", rid).catch(() => {});
-          }
-          state.dbReady = true;
-          updateStorageBadge("IndexedDB 활성");
-        } catch {
-          state.dbReady = false;
-          updateStorageBadge("메모리 모드");
-        }
-      }
-
-      function updateStorageBadge(text) {
-        const el = document.getElementById("storageStatusBadge");
-        if (el) el.textContent = text;
-      }
-
       /* ============================================================
          4. HELPERS
          ============================================================ */
       function getAllProjects() {
-        return [...state.customLinks, ...INITIAL_DATA.projects];
+        return [...INITIAL_DATA.projects];
       }
 
       function getProjectById(id) {
@@ -5002,12 +4660,6 @@
       function applyPreferences() {
         document.body.classList.toggle("compact-cards", !!state.settings.compactCards);
         document.body.classList.toggle("reduced-motion", !!state.settings.reduceMotion);
-        document.getElementById("toggleCompact").checked = !!state.settings.compactCards;
-        document.getElementById("toggleReduceMotion").checked = !!state.settings.reduceMotion;
-        document.querySelectorAll("[data-default-view]").forEach((btn) => {
-          btn.classList.toggle("active", btn.dataset.defaultView === state.settings.defaultView);
-        });
-        document.getElementById("lastBackupLabel").textContent = formatDateTime(state.settings.lastBackupAt);
         applyTheme(state.settings.theme);
       }
 
@@ -5022,8 +4674,6 @@
         home: "@tarrypotter",
         projects: "프로젝트",
         story: "소개",
-        saved: "내 기기 저장함",
-        settings: "설정 · 데이터"
       };
 
       function updateSlidingPill(containerEl, pillEl, activeEl) {
@@ -5072,7 +4722,7 @@
       }
 
       function navigate(view, { pushHistory = true, updateHash = true } = {}) {
-        const valid = ["home", "projects", "story", "saved", "settings"];
+        const valid = ["home", "projects", "story"];
         if (!valid.includes(view)) view = "home";
         if (view === state.view) {
           window.scrollTo({ top: 0, behavior: state.settings.reduceMotion ? "auto" : "smooth" });
@@ -5089,8 +4739,6 @@
         updateNavUI();
         window.scrollTo({ top: 0, behavior: "auto" });
         if (view === "story") requestAnimationFrame(updateTimelineProgress);
-        if (view === "saved") renderSavedView();
-        if (view === "settings") updateCountsUI();
         requestAnimationFrame(observeReveals);
       }
 
@@ -5203,45 +4851,16 @@
          ============================================================ */
       function updateCountsUI() {
         const total = getAllProjects().length;
-        const bmCount = state.bookmarks.size;
-        const noteCount = Array.from(state.notes.values()).filter((n) => n.text && n.text.trim()).length;
-        const visitCount = state.visits.size;
-        const customCount = state.customLinks.length;
-        const savedTotal = bmCount;
-
-        ["navProjectCount", "heroCountText", "heroCtaCount", "featuredTotal"].forEach((id) => {
+        ["heroCountText", "featuredTotal"].forEach((id) => {
           const el = document.getElementById(id);
-          if (el) el.textContent = id === "heroCountText" ? INITIAL_DATA.projects.length : total;
+          if (el) el.textContent = total;
         });
-
-        const navSaved = document.getElementById("navSavedCount");
-        if (savedTotal > 0) {
-          navSaved.style.display = "inline-block";
-          navSaved.textContent = savedTotal;
-        } else {
-          navSaved.style.display = "none";
-        }
-
-        const tabBadge = document.getElementById("tabSavedBadge");
-        tabBadge.textContent = savedTotal > 0 ? String(savedTotal) : "";
-
-        document.getElementById("savedTabBookmarksCount").textContent = bmCount;
-        document.getElementById("savedTabRecentCount").textContent = visitCount;
-        document.getElementById("savedTabNotesCount").textContent = noteCount;
-        document.getElementById("savedTabCustomCount").textContent = customCount;
-
-        document.getElementById("statDbBookmarks").textContent = `${bmCount}건`;
-        document.getElementById("statDbNotes").textContent = `${noteCount}건`;
-        document.getElementById("statDbVisits").textContent = `${visitCount}건`;
-        document.getElementById("statDbCustom").textContent = `${customCount}건`;
       }
 
       /* ============================================================
          8. PROJECT CARD / ROW RENDERING
          ============================================================ */
       function renderProjectCard(project, extraNote = "") {
-        const isSaved = state.bookmarks.has(project.id);
-        const visit = state.visits.get(project.id);
         const catLabel = getCategoryLabel(project.category);
 
         return `
@@ -5250,10 +4869,7 @@
               <div class="card-top">
                 <span class="project-icon">${iconSvg(project.icon || "i-layers")}</span>
                 <div class="card-actions-inline">
-                  <button type="button" class="icon-btn bookmark-btn ${isSaved ? "saved" : ""}" data-toggle-bookmark="${escapeHtml(project.id)}" aria-label="${isSaved ? "즐겨찾기 해제" : "즐겨찾기 추가"}" aria-pressed="${isSaved}" title="${isSaved ? "즐겨찾기 해제" : "즐겨찾기 추가"}" style="width:32px;height:32px">
-                    ${iconSvg("i-bookmark", "icon icon-sm")}
-                  </button>
-                  <a href="${escapeHtml(project.url)}" target="_blank" rel="noopener noreferrer" class="open-inline-link" data-track-visit="${escapeHtml(project.id)}" aria-label="${escapeHtml(project.title)} 새 탭에서 열기" title="새 탭에서 열기">
+                  <a href="${escapeHtml(project.url)}" target="_blank" rel="noopener noreferrer" class="open-inline-link" aria-label="${escapeHtml(project.title)} 새 탭에서 열기" title="새 탭에서 열기">
                     ${iconSvg("i-external", "icon icon-sm")}
                   </a>
                 </div>
@@ -5294,7 +4910,6 @@
       }
 
       function renderProjectRow(project) {
-        const isSaved = state.bookmarks.has(project.id);
         const catLabel = getCategoryLabel(project.category);
 
         return `
@@ -5310,10 +4925,7 @@
             <div class="row-desc-desktop">${escapeHtml(project.summary || "")}</div>
             <div class="row-host-desktop">${escapeHtml(project.host)}</div>
             <div class="row-actions">
-              <button type="button" class="icon-btn bookmark-btn ${isSaved ? "saved" : ""}" data-toggle-bookmark="${escapeHtml(project.id)}" aria-label="${isSaved ? "즐겨찾기 해제" : "즐겨찾기 추가"}" aria-pressed="${isSaved}" style="width:32px;height:32px">
-                ${iconSvg("i-bookmark", "icon icon-sm")}
-              </button>
-              <a href="${escapeHtml(project.url)}" target="_blank" rel="noopener noreferrer" class="open-inline-link" data-track-visit="${escapeHtml(project.id)}" aria-label="${escapeHtml(project.title)} 새 탭에서 열기">
+              <a href="${escapeHtml(project.url)}" target="_blank" rel="noopener noreferrer" class="open-inline-link" aria-label="${escapeHtml(project.title)} 새 탭에서 열기">
                 ${iconSvg("i-external", "icon icon-sm")}
               </a>
             </div>
@@ -5357,14 +4969,6 @@
 
         if (state.sort === "title") {
           list.sort((a, b) => a.title.localeCompare(b.title, "ko"));
-        } else if (state.sort === "recent") {
-          list.sort((a, b) => {
-            const ta = (state.visits.get(a.id) || {}).lastVisitedAt || 0;
-            const tb = (state.visits.get(b.id) || {}).lastVisitedAt || 0;
-            return tb - ta;
-          });
-        } else if (state.sort === "bookmarked") {
-          list.sort((a, b) => Number(state.bookmarks.has(b.id)) - Number(state.bookmarks.has(a.id)));
         }
         return list;
       }
@@ -5433,19 +5037,6 @@
           .slice(0, 5);
         document.getElementById("featuredGrid").innerHTML = featured.map((p) => renderShotCard(p)).join("");
 
-        const recentSection = document.getElementById("homeRecentSection");
-        const recentVisits = Array.from(state.visits.values())
-          .sort((a, b) => (b.lastVisitedAt || 0) - (a.lastVisitedAt || 0))
-          .map((v) => getProjectById(v.id))
-          .filter(Boolean)
-          .slice(0, 3);
-
-        if (recentVisits.length > 0) {
-          recentSection.style.display = "block";
-          document.getElementById("homeRecentGrid").innerHTML = recentVisits.map((p) => renderProjectCard(p)).join("");
-        } else {
-          recentSection.style.display = "none";
-        }
       }
 
       function renderStoryView() {
@@ -5470,147 +5061,29 @@
         `;
       }
 
-      function renderSavedView() {
-        const container = document.getElementById("savedContainer");
-        document.querySelectorAll("[data-saved-tab]").forEach((btn) => {
-          const active = btn.dataset.savedTab === state.savedTab;
-          btn.classList.toggle("active", active);
-          btn.setAttribute("aria-selected", String(active));
-        });
-
-        let items = [];
-        let emptyTitle = "";
-        let emptyDesc = "";
-        let showClearRecent = false;
-
-        if (state.savedTab === "bookmarks") {
-          items = getAllProjects().filter((p) => state.bookmarks.has(p.id));
-          emptyTitle = "즐겨찾기한 프로젝트가 없습니다";
-          emptyDesc = "프로젝트 카드의 북마크 아이콘을 눌러 자주 보는 링크를 저장하세요.";
-        } else if (state.savedTab === "recent") {
-          items = Array.from(state.visits.values())
-            .sort((a, b) => (b.lastVisitedAt || 0) - (a.lastVisitedAt || 0))
-            .map((v) => getProjectById(v.id))
-            .filter(Boolean);
-          emptyTitle = "최근 방문 기록이 없습니다";
-          emptyDesc = "프로젝트의 '사이트 열기' 버튼을 누르면 방문 횟수와 시각이 기록됩니다.";
-          showClearRecent = items.length > 0;
-        } else if (state.savedTab === "notes") {
-          items = Array.from(state.notes.values())
-            .filter((n) => n.text && n.text.trim())
-            .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))
-            .map((n) => ({ project: getProjectById(n.id), note: n.text }))
-            .filter((x) => x.project);
-          emptyTitle = "작성한 메모가 없습니다";
-          emptyDesc = "프로젝트를 열어 나만의 메모를 작성하면 IndexedDB에 보관됩니다.";
-        } else if (state.savedTab === "custom") {
-          items = [...state.customLinks];
-          emptyTitle = "직접 추가한 링크가 없습니다";
-          emptyDesc = "프로젝트 탭의 '링크 추가' 버튼으로 개인 북마크를 함께 관리할 수 있습니다.";
-        }
-
-        if (items.length === 0) {
-          container.innerHTML = `
-            <div class="empty-state">
-              <div class="empty-icon">${iconSvg("i-bookmark", "icon icon-lg")}</div>
-              <h3 class="empty-title">${emptyTitle}</h3>
-              <p class="empty-desc">${emptyDesc}</p>
-              <button type="button" class="btn-secondary-flat btn-sm-flat" data-goto="projects">프로젝트 보기</button>
-            </div>
-          `;
-          return;
-        }
-
-        if (state.savedTab === "notes") {
-          container.innerHTML = `<div class="projects-grid">${items.map((x) => renderProjectCard(x.project, x.note)).join("")}</div>`;
-          return;
-        }
-
-        container.innerHTML = `
-          ${showClearRecent ? `<div class="d-flex justify-content-end mb-3"><button type="button" class="btn-secondary-flat btn-sm-flat" id="btnClearRecentHistory">방문 기록 비우기</button></div>` : ""}
-          <div class="projects-grid">${items.map((p) => renderProjectCard(p)).join("")}</div>
-        `;
-      }
-
       function renderAll() {
         updateCountsUI();
         renderCategoryTabs();
         renderHomeView();
         renderProjectsView();
-        renderSavedView();
         updateNavUI();
       }
 
       /* ============================================================
          9. MUTATIONS (Bookmark, Visit, Memo, Custom Link)
          ============================================================ */
-      async function toggleBookmark(id) {
-        const project = getProjectById(id);
-        if (!project) return;
-        const willSave = !state.bookmarks.has(id);
-        if (willSave) {
-          state.bookmarks.add(id);
-          await idbPut("bookmarks", { id, addedAt: Date.now() }).catch(() => {});
-          showToast(`"${project.title}" 즐겨찾기에 추가됨`, "i-bookmark");
-        } else {
-          state.bookmarks.delete(id);
-          await idbDelete("bookmarks", id).catch(() => {});
-          showToast(`"${project.title}" 즐겨찾기 해제됨`, "i-x");
-        }
-        renderAll();
-        if (state.activeDetailId === id) syncDetailBookmark(id);
-      }
-
-      async function recordVisit(id) {
-        const prev = state.visits.get(id) || { id, count: 0, lastVisitedAt: 0 };
-        const next = { id, count: prev.count + 1, lastVisitedAt: Date.now() };
-        state.visits.set(id, next);
-        await idbPut("visits", next).catch(() => {});
-        updateCountsUI();
-        renderHomeView();
-        if (state.view === "projects") renderProjectsView();
-        if (state.view === "saved") renderSavedView();
-        if (state.activeDetailId === id) {
-          document.getElementById("detailVisitCount").textContent = next.count;
-          document.getElementById("detailLastVisited").textContent = formatDateTime(next.lastVisitedAt);
-        }
-      }
-
-      async function saveMemo(id, text) {
-        const cleaned = text.trim();
-        if (!cleaned) {
-          state.notes.delete(id);
-          await idbDelete("notes", id).catch(() => {});
-          document.getElementById("detailMemoStatus").textContent = "메모가 비워졌습니다.";
-          showToast("메모를 삭제했습니다", "i-trash");
-        } else {
-          const entry = { id, text: cleaned, updatedAt: Date.now() };
-          state.notes.set(id, entry);
-          await idbPut("notes", entry).catch(() => {});
-          document.getElementById("detailMemoStatus").textContent = `저장됨 · ${formatDateTime(entry.updatedAt)}`;
-          showToast("메모를 저장했습니다", "i-check");
-        }
-        updateCountsUI();
-        if (state.view === "saved") renderSavedView();
-      }
-
       /* ============================================================
          10. OVERLAYS (Detail Sheet, Command Palette, Add Modal, Confirm)
          ============================================================ */
       const backdrop = document.getElementById("overlayBackdrop");
       const detailSheet = document.getElementById("detailSheet");
       const cmdModal = document.getElementById("cmdModal");
-      const addLinkModal = document.getElementById("addLinkModal");
-      const confirmModal = document.getElementById("confirmModal");
-      let confirmCallback = null;
 
       function isAnyOverlayOpen() {
         return (
           isReportOpen() ||
           detailSheet.classList.contains("open") ||
-          cmdModal.classList.contains("open") ||
-          addLinkModal.classList.contains("open") ||
-          confirmModal.classList.contains("open")
+          cmdModal.classList.contains("open")
         );
       }
 
@@ -5620,23 +5093,10 @@
         detailSheet.setAttribute("aria-hidden", "true");
         cmdModal.classList.remove("open");
         cmdModal.setAttribute("aria-hidden", "true");
-        addLinkModal.classList.remove("open");
-        addLinkModal.setAttribute("aria-hidden", "true");
-        confirmModal.classList.remove("open");
-        confirmModal.setAttribute("aria-hidden", "true");
         backdrop.classList.remove("open");
         backdrop.setAttribute("aria-hidden", "true");
         state.activeDetailId = null;
-        confirmCallback = null;
         document.body.style.overflow = "";
-      }
-
-      function syncDetailBookmark(id) {
-        const saved = state.bookmarks.has(id);
-        const btn = document.getElementById("detailBookmarkBtn");
-        btn.classList.toggle("saved", saved);
-        btn.setAttribute("aria-pressed", String(saved));
-        btn.setAttribute("aria-label", saved ? "즐겨찾기 해제" : "즐겨찾기 추가");
       }
 
       function openDetail(id) {
@@ -5674,53 +5134,15 @@
         ].join("");
         document.getElementById("detailTags").innerHTML = tagsHtml;
 
-        const visit = state.visits.get(id);
-        document.getElementById("detailVisitCount").textContent = visit ? visit.count : 0;
-        document.getElementById("detailLastVisited").textContent = visit ? formatDateTime(visit.lastVisitedAt) : "방문 기록 없음";
-
-        const note = state.notes.get(id);
-        document.getElementById("detailMemoInput").value = note ? note.text : "";
-        document.getElementById("detailMemoStatus").textContent = note
-          ? `마지막 저장 · ${formatDateTime(note.updatedAt)}`
-          : "이 기기에만 저장돼요.";
-
         document.getElementById("detailCopyIcon").innerHTML = `<use href="#i-copy"/>`;
         document.getElementById("detailCopyLabel").textContent = "복사";
 
-        document.getElementById("detailCustomActions").style.display = project.custom ? "block" : "none";
-        syncDetailBookmark(id);
 
         backdrop.classList.add("open");
         backdrop.setAttribute("aria-hidden", "false");
         detailSheet.classList.add("open");
         detailSheet.setAttribute("aria-hidden", "false");
         document.body.style.overflow = "hidden";
-      }
-
-      function openConfirm(title, message, okLabel, onOk) {
-        closeAllOverlays();
-        document.getElementById("confirmTitle").textContent = title;
-        document.getElementById("confirmMessage").textContent = message;
-        document.getElementById("confirmOkBtn").textContent = okLabel;
-        confirmCallback = onOk;
-        backdrop.classList.add("open");
-        backdrop.setAttribute("aria-hidden", "false");
-        confirmModal.classList.add("open");
-        confirmModal.setAttribute("aria-hidden", "false");
-        document.body.style.overflow = "hidden";
-      }
-
-      function openAddLinkModal() {
-        closeAllOverlays();
-        document.getElementById("addLinkForm").reset();
-        document.getElementById("errLinkTitle").classList.remove("show");
-        document.getElementById("errLinkUrl").classList.remove("show");
-        backdrop.classList.add("open");
-        backdrop.setAttribute("aria-hidden", "false");
-        addLinkModal.classList.add("open");
-        addLinkModal.setAttribute("aria-hidden", "false");
-        document.body.style.overflow = "hidden";
-        setTimeout(() => document.getElementById("newLinkTitle").focus(), 120);
       }
 
       /* Command Palette */
@@ -5731,9 +5153,6 @@
           { group: "이동", label: "전체 프로젝트 보기", meta: "PROJECTS", icon: "i-grid", run: () => navigate("projects") },
           { group: "이동", label: "소개 보기", meta: "소개", icon: "i-timeline", run: () => navigate("story") },
           { group: "이동", label: "연락처 보기", meta: "이메일, 카카오톡, 인스타그램", icon: "i-mail", run: () => jumpToContact() },
-          { group: "이동", label: "저장함 열기", meta: "SAVED", icon: "i-bookmark", run: () => navigate("saved") },
-          { group: "이동", label: "설정 · 데이터 열기", meta: "SETTINGS", icon: "i-settings", run: () => navigate("settings") },
-          { group: "명령", label: "새 프로젝트 링크 추가", meta: "+ ADD", icon: "i-plus", run: () => openAddLinkModal() },
           {
             group: "명령",
             label: "라이트 / 다크 테마 전환",
@@ -5746,8 +5165,7 @@
               applyTheme(state.settings.theme);
               showToast(`테마가 ${state.settings.theme === "dark" ? "다크" : "라이트"} 모드로 변경됨`);
             }
-          },
-          { group: "명령", label: "JSON 백업 내려받기", meta: "EXPORT", icon: "i-download", run: () => exportJsonBackup() }
+          }
         ];
 
         const projectItems = getAllProjects().map((p) => ({
@@ -5762,7 +5180,7 @@
         const all = [...projectItems, ...actions];
         state.cmdItems = q
           ? all.filter((item) => `${item.label} ${item.meta} ${item.sub || ""}`.toLowerCase().includes(q)).slice(0, 18)
-          : [...actions.slice(0, 5), ...projectItems.slice(0, 8), ...actions.slice(5)];
+          : [...actions.slice(0, 4), ...projectItems.slice(0, 8), ...actions.slice(4)];
         state.cmdIndex = 0;
 
         const listEl = document.getElementById("cmdList");
@@ -5804,125 +5222,6 @@
 
       /* ============================================================
          11. JSON BACKUP / RESTORE / RESET
-         ============================================================ */
-      function exportJsonBackup() {
-        const now = Date.now();
-        state.settings.lastBackupAt = now;
-        saveSettings();
-        document.getElementById("lastBackupLabel").textContent = formatDateTime(now);
-
-        const payload = {
-          app: "tarrypotter-mypage",
-          version: 1,
-          exportedAt: new Date(now).toISOString(),
-          settings: state.settings,
-          bookmarks: Array.from(state.bookmarks),
-          notes: Array.from(state.notes.values()),
-          visits: Array.from(state.visits.values()),
-          customLinks: state.customLinks,
-          quest: window.MyQuest ? window.MyQuest.get() : null
-        };
-
-        const d = new Date(now);
-        const pad = (n) => String(n).padStart(2, "0");
-        const filename = `taewoong-mypage-backup-${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}.json`;
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-        showToast("JSON 백업 파일을 내려받았습니다", "i-download");
-      }
-
-      async function importJsonBackup(file) {
-        try {
-          const text = await file.text();
-          const data = JSON.parse(text);
-          if (!data || typeof data !== "object" || data.app !== "tarrypotter-mypage") {
-            showToast("유효한 백업 JSON 파일이 아닙니다", "i-x");
-            return;
-          }
-
-          if (data.settings && typeof data.settings === "object") {
-            state.settings = { ...DEFAULT_SETTINGS, ...data.settings };
-            state.viewMode = state.settings.defaultView;
-            saveSettings();
-            applyPreferences();
-          }
-
-          if (Array.isArray(data.bookmarks)) {
-            await idbClear("bookmarks").catch(() => {});
-            state.bookmarks = new Set(data.bookmarks.filter((x) => typeof x === "string"));
-            for (const id of state.bookmarks) {
-              await idbPut("bookmarks", { id, addedAt: Date.now() }).catch(() => {});
-            }
-          }
-
-          if (Array.isArray(data.notes)) {
-            await idbClear("notes").catch(() => {});
-            state.notes = new Map();
-            for (const n of data.notes) {
-              if (n && typeof n.id === "string" && typeof n.text === "string") {
-                state.notes.set(n.id, n);
-                await idbPut("notes", n).catch(() => {});
-              }
-            }
-          }
-
-          if (Array.isArray(data.visits)) {
-            await idbClear("visits").catch(() => {});
-            state.visits = new Map();
-            for (const v of data.visits) {
-              if (v && typeof v.id === "string" && Number.isFinite(v.count)) {
-                state.visits.set(v.id, v);
-                await idbPut("visits", v).catch(() => {});
-              }
-            }
-          }
-
-          if (Array.isArray(data.customLinks)) {
-            await idbClear("customLinks").catch(() => {});
-            state.customLinks = data.customLinks.filter((c) => c && c.id && c.title && isSafeUrl(c.url));
-            for (const c of state.customLinks) {
-              await idbPut("customLinks", c).catch(() => {});
-            }
-          }
-
-          if (data.quest && window.MyQuest) window.MyQuest.set(data.quest);
-
-          renderAll();
-          showToast("백업 데이터를 복원했습니다", "i-check");
-        } catch {
-          showToast("JSON 파일을 읽지 못했습니다", "i-x");
-        }
-      }
-
-      async function resetAllData() {
-        await Promise.all([
-          idbClear("bookmarks"),
-          idbClear("notes"),
-          idbClear("visits"),
-          idbClear("customLinks")
-        ]).catch(() => {});
-        state.bookmarks.clear();
-        state.notes.clear();
-        state.visits.clear();
-        state.customLinks = [];
-        state.settings = { ...DEFAULT_SETTINGS };
-        state.viewMode = state.settings.defaultView;
-        saveSettings();
-        applyPreferences();
-        if (window.MyQuest) window.MyQuest.reset();
-        renderAll();
-        showToast("로컬 데이터를 초기화했습니다", "i-check");
-      }
-
-      /* ============================================================
-         12. SCROLL PROGRESS, TIMELINE LIT & REVEAL OBSERVER
          ============================================================ */
       function updateScrollEffects() {
         const y = window.scrollY;
@@ -6027,21 +5326,6 @@
             return;
           }
 
-          // Track external link clicks
-          const ext = e.target.closest("[data-track-visit]");
-          if (ext) {
-            recordVisit(ext.dataset.trackVisit);
-            return;
-          }
-
-          // Bookmark toggle
-          const bmBtn = e.target.closest("[data-toggle-bookmark]");
-          if (bmBtn) {
-            e.stopPropagation();
-            toggleBookmark(bmBtn.dataset.toggleBookmark);
-            return;
-          }
-
           // Category tabs
           const catBtn = e.target.closest("[data-cat]");
           if (catBtn) {
@@ -6051,34 +5335,15 @@
             return;
           }
 
-          // Saved sub-tabs
-          const savedTab = e.target.closest("[data-saved-tab]");
-          if (savedTab) {
-            state.savedTab = savedTab.dataset.savedTab;
-            renderSavedView();
-            return;
-          }
-
           // Reset filters inside empty state
           if (e.target.closest('[data-action="reset-filters"]')) {
             resetFilters();
             return;
           }
 
-          // Clear recent history
-          if (e.target.closest("#btnClearRecentHistory")) {
-            openConfirm("방문 기록 비우기", "기록된 프로젝트 방문 내역을 모두 지우시겠습니까?", "비우기", async () => {
-              state.visits.clear();
-              await idbClear("visits").catch(() => {});
-              renderAll();
-              showToast("방문 기록을 비웠습니다", "i-check");
-            });
-            return;
-          }
-
           // Open project detail drawer
           const card = e.target.closest("[data-open-detail]");
-          if (card && card.matches("button.launcher-tile, button.shot-card")) {
+          if (card && card.matches("button.launcher-tile, button.shot-card, button.globe-node")) {
             openDetail(card.dataset.openDetail);
             return;
           }
@@ -6086,7 +5351,7 @@
             openDetail(card.dataset.openDetail);
             return;
           }
-          if (card && card.matches("div, article") && !e.target.closest("a, [data-toggle-bookmark]")) {
+          if (card && card.matches("div, article") && !e.target.closest("a")) {
             openDetail(card.dataset.openDetail);
           }
         });
@@ -6233,12 +5498,6 @@
         backdrop.addEventListener("click", closeAllOverlays);
         document.getElementById("detailCloseBtn").addEventListener("click", closeAllOverlays);
         document.getElementById("detailDismissBtn").addEventListener("click", closeAllOverlays);
-        document.getElementById("detailBookmarkBtn").addEventListener("click", () => {
-          if (state.activeDetailId) toggleBookmark(state.activeDetailId);
-        });
-        document.getElementById("detailOpenExternal").addEventListener("click", () => {
-          if (state.activeDetailId) recordVisit(state.activeDetailId);
-        });
         document.getElementById("detailCopyUrlBtn").addEventListener("click", async () => {
           const url = document.getElementById("detailUrlText").textContent;
           try {
@@ -6259,31 +5518,6 @@
             document.getElementById("detailCopyLabel").textContent = "복사";
           }, 1600);
         });
-        document.getElementById("detailSaveMemoBtn").addEventListener("click", () => {
-          if (state.activeDetailId) {
-            saveMemo(state.activeDetailId, document.getElementById("detailMemoInput").value);
-          }
-        });
-        document.getElementById("detailDeleteCustomBtn").addEventListener("click", () => {
-          const id = state.activeDetailId;
-          const p = getProjectById(id);
-          if (!p || !p.custom) return;
-          openConfirm("링크 삭제", `"${p.title}" 링크를 삭제하시겠습니까?`, "삭제", async () => {
-            state.customLinks = state.customLinks.filter((x) => x.id !== id);
-            state.bookmarks.delete(id);
-            state.notes.delete(id);
-            state.visits.delete(id);
-            await Promise.all([
-              idbDelete("customLinks", id),
-              idbDelete("bookmarks", id),
-              idbDelete("notes", id),
-              idbDelete("visits", id)
-            ]).catch(() => {});
-            renderAll();
-            showToast("직접 추가한 링크를 삭제했습니다", "i-trash");
-          });
-        });
-
         // Command Palette events
         const cmdInput = document.getElementById("cmdInput");
         document.getElementById("cmdCloseBtn").addEventListener("click", closeAllOverlays);
@@ -6317,113 +5551,10 @@
           }
         });
 
-        // Add Link Modal
-        document.getElementById("btnOpenAddLink")?.addEventListener("click", openAddLinkModal);
-        document.getElementById("addLinkCloseBtn").addEventListener("click", closeAllOverlays);
-        document.getElementById("addLinkCancelBtn").addEventListener("click", closeAllOverlays);
-        document.getElementById("addLinkForm").addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const title = document.getElementById("newLinkTitle").value.trim();
-          const url = document.getElementById("newLinkUrl").value.trim();
-          const category = document.getElementById("newLinkCategory").value;
-          const stackRaw = document.getElementById("newLinkStack").value.trim();
-          const summary = document.getElementById("newLinkSummary").value.trim();
-
-          let valid = true;
-          document.getElementById("errLinkTitle").classList.toggle("show", !title);
-          if (!title) valid = false;
-          const urlOk = isSafeUrl(url);
-          document.getElementById("errLinkUrl").classList.toggle("show", !urlOk);
-          if (!urlOk) valid = false;
-          if (!valid) return;
-
-          const newLink = {
-            id: `custom-${Date.now()}`,
-            title,
-            url,
-            category,
-            host: "직접 추가",
-            stack: stackRaw ? stackRaw.split(",").map((s) => s.trim()).filter(Boolean).slice(0, 4) : ["Custom"],
-            icon: "i-link",
-            featured: false,
-            custom: true,
-            createdAt: Date.now(),
-            summary: summary || "직접 추가한 프로젝트 링크입니다."
-          };
-
-          state.customLinks.unshift(newLink);
-          await idbPut("customLinks", newLink).catch(() => {});
-          closeAllOverlays();
-          renderAll();
-          showToast(`"${title}" 링크가 추가되었습니다`, "i-check");
-        });
-
-        // Confirm Modal
-        document.getElementById("confirmCloseBtn").addEventListener("click", closeAllOverlays);
-        document.getElementById("confirmCancelBtn").addEventListener("click", closeAllOverlays);
-        document.getElementById("confirmOkBtn").addEventListener("click", async () => {
-          const cb = confirmCallback;
-          closeAllOverlays();
-          if (cb) await cb();
-        });
-
-        // Settings controls
-        document.querySelectorAll("[data-theme-choice]").forEach((btn) => {
-          btn.addEventListener("click", (e) => {
-            state.settings.theme = btn.dataset.themeChoice;
-            saveSettings();
-            applyTheme(state.settings.theme, e);
-          });
-        });
-
-        document.querySelectorAll("[data-default-view]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            state.settings.defaultView = btn.dataset.defaultView;
-            state.viewMode = state.settings.defaultView;
-            saveSettings();
-            applyPreferences();
-            renderProjectsView();
-            showToast(`기본 보기를 ${state.viewMode === "grid" ? "카드" : "목록"}로 변경했습니다`);
-          });
-        });
-
-        document.getElementById("toggleCompact").addEventListener("change", (e) => {
-          state.settings.compactCards = e.target.checked;
-          saveSettings();
-          applyPreferences();
-        });
-
-        document.getElementById("toggleReduceMotion").addEventListener("change", (e) => {
-          state.settings.reduceMotion = e.target.checked;
-          saveSettings();
-          applyPreferences();
-        });
-
-        // Backup / Restore / Reset
-        document.getElementById("btnExportJson").addEventListener("click", exportJsonBackup);
-        document.getElementById("btnSavedExport")?.addEventListener("click", exportJsonBackup);
-        const fileInput = document.getElementById("importJsonFile");
-        document.getElementById("btnImportJsonTrigger").addEventListener("click", () => fileInput.click());
-        fileInput.addEventListener("change", async () => {
-          if (fileInput.files && fileInput.files[0]) {
-            await importJsonBackup(fileInput.files[0]);
-            fileInput.value = "";
-          }
-        });
-
-        document.getElementById("btnOpenResetConfirm").addEventListener("click", () => {
-          openConfirm(
-            "모든 저장 데이터 초기화",
-            "즐겨찾기, 메모, 방문 기록, 직접 추가한 링크와 화면 설정이 모두 삭제됩니다. 필요하면 먼저 JSON 백업을 내려받으세요.",
-            "초기화 실행",
-            resetAllData
-          );
-        });
-
         // Hash routing support
         window.addEventListener("hashchange", () => {
           const h = location.hash.replace("#", "").trim();
-          if (["home", "projects", "story", "saved", "settings"].includes(h)) {
+          if (["home", "projects", "story"].includes(h)) {
             navigate(h, { pushHistory: false, updateHash: false });
           }
         });
@@ -6456,10 +5587,13 @@
       async function init() {
         applyPreferences();
         renderStoryView();
-        await hydrateFromDB();
+        // 저장함·설정을 없애면서 화면에 남지 않게 한 예전 설정은 쓰지 않음 (기기 기록은 지우지 않음)
+        state.settings.compactCards = false;
+        state.settings.reduceMotion = false;
+        applyPreferences();
 
         const initialHash = location.hash.replace("#", "").trim();
-        if (["home", "projects", "story", "saved", "settings"].includes(initialHash)) {
+        if (["home", "projects", "story"].includes(initialHash)) {
           state.view = initialHash;
           state.historyStack = [initialHash];
         }
@@ -6480,6 +5614,5 @@
       });
     }
   </script>
-  <script src="quest.js"></script>
 </body>
 </html>

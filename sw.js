@@ -2,11 +2,10 @@
    - 페이지(HTML)는 항상 네트워크를 먼저 확인하고, 오프라인일 때만 저장본을 씁니다.
    - 그 밖의 파일은 저장본을 먼저 보여 주고 뒤에서 새로 받아 둡니다.
    - 배포할 때마다 VERSION을 바꾸면 이전 저장본은 지워집니다. */
-const VERSION = "mypage-v2026-12-24-5";
+const VERSION = "mypage-v2026-12-24-6";
 const PRECACHE = [
   "./",
   "./index.html",
-  "./quest.js",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
