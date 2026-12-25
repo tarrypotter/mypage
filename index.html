@@ -3335,6 +3335,28 @@
     .app-frame-note p { margin: 0 0 12px; font-size: 14px; line-height: 1.6; word-break: keep-all; }
     .app-frame-note div { display: flex; justify-content: flex-end; gap: 8px; }
     @media (prefers-reduced-motion: reduce) { .app-frame { transition: none; } }
+
+    /* 메뉴와 화면의 움직임: 앱 모음과 같은 눌림과 미끄러짐 */
+    .tab-pill {
+      position: absolute; top: 5px; bottom: calc(var(--safe-bottom) + 5px); left: 0; z-index: 0; pointer-events: none;
+      transition: transform .42s cubic-bezier(.32, .72, 0, 1), width .42s cubic-bezier(.32, .72, 0, 1);
+    }
+    .tab-pill::before { content: ""; position: absolute; inset: 0 6px; border-radius: 16px; background-color: var(--accent-soft); }
+    .tab-btn { z-index: 1; transition: color .2s, transform .2s cubic-bezier(.32, .72, 0, 1); }
+    .tab-btn:active { transform: scale(.9); }
+    .tab-btn .icon, .tab-btn:active .icon { transform: none; transition: transform .3s cubic-bezier(.32, .72, 0, 1); }
+    .tab-btn[aria-current="page"] .icon { transform: translateY(-1px) scale(1.06); }
+    .desktop-nav-pill { transition: transform .38s cubic-bezier(.32, .72, 0, 1), width .38s cubic-bezier(.32, .72, 0, 1); }
+    .desktop-nav-btn { transition: color .2s, transform .2s cubic-bezier(.32, .72, 0, 1); }
+    .desktop-nav-btn:active, .cat-tab:active { transform: scale(.95); }
+    .cat-tab { transition: background-color .2s, color .2s, transform .2s cubic-bezier(.32, .72, 0, 1); }
+    .shot-frame { transition: transform .25s cubic-bezier(.32, .72, 0, 1); }
+    .shot-card:active .shot-frame { transform: scale(.985); }
+    [data-go="fwd"] .view-panel.active { animation: viewFwd .32s cubic-bezier(.32, .72, 0, 1); }
+    [data-go="back"] .view-panel.active { animation: viewBack .32s cubic-bezier(.32, .72, 0, 1); }
+    @keyframes viewFwd { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+    @keyframes viewBack { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+    .detail-sheet { transition: transform .42s cubic-bezier(.32, .72, 0, 1), opacity .25s, visibility 0s linear .42s; }
   </style>
 </head>
 <body>
@@ -4412,6 +4434,7 @@
        FIXED BOTTOM TAB BAR (Mobile / Tablet — Locked on scroll)
        ============================================================ -->
   <nav class="tab-bar" id="bottomTabBar" aria-label="하단 내비게이션">
+    <span class="tab-pill" id="tabPill" aria-hidden="true"></span>
     <button type="button" class="tab-btn" data-nav="home" aria-current="page">
       <svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>
       <span>홈</span>
@@ -4792,13 +4815,20 @@
 
       function updateSlidingPill(containerEl, pillEl, activeEl) {
         if (!containerEl || !pillEl || !activeEl) return;
-        const cRect = containerEl.getBoundingClientRect();
-        const aRect = activeEl.getBoundingClientRect();
-        if (aRect.width === 0) return;
+        // 눌려서 줄어든 순간에도 원래 크기로 재도록 offset 값을 씀
+        const width = activeEl.offsetWidth;
+        if (width === 0) return;
+        const first = !pillEl.style.width;
+        if (first) pillEl.style.transition = "none"; // 처음에는 제자리에 바로 놓고, 그다음부터 미끄러짐
+        pillEl.style.width = `${width}px`;
         // 표시 막대가 놓인 자리(왼쪽 여백·테두리)를 빼야 글자와 정확히 겹침
-        const left = aRect.left - cRect.left - containerEl.clientLeft - pillEl.offsetLeft;
-        pillEl.style.width = `${aRect.width}px`;
-        pillEl.style.transform = `translateX(${left}px)`;
+        pillEl.style.transform = `translateX(${activeEl.offsetLeft - pillEl.offsetLeft}px)`;
+        if (first) { pillEl.getBoundingClientRect(); pillEl.style.transition = ""; }
+      }
+
+      function placeTabPill() {
+        const bar = document.getElementById("bottomTabBar");
+        updateSlidingPill(bar, document.getElementById("tabPill"), bar.querySelector('[aria-current="page"]'));
       }
 
       function updateNavUI() {
@@ -4828,6 +4858,7 @@
         const activeDesktop = desktopNav.querySelector(`[data-nav="${state.view}"]`);
         requestAnimationFrame(() => {
           updateSlidingPill(desktopNav, document.getElementById("desktopNavPill"), activeDesktop);
+          placeTabPill();
           if (state.view === "projects") {
             const catWrap = document.getElementById("categoryTabs");
             const activeCat = catWrap.querySelector(`[data-cat="${state.category}"]`);
@@ -4875,6 +4906,8 @@
       }
 
       function showView(view, y) {
+        const from = (document.querySelector(".view-panel.active") || { dataset: {} }).dataset.view;
+        if (from && from !== view) document.body.dataset.go = VIEWS.indexOf(view) > VIEWS.indexOf(from) ? "fwd" : "back";
         state.view = view;
         updateNavUI();
         window.scrollTo({ top: y || 0, behavior: "instant" });
@@ -5709,6 +5742,7 @@
       function bindEvents() {
         window.addEventListener("scroll", updateScrollEffects, { passive: true });
         window.addEventListener("resize", () => {
+          placeTabPill();
           const desktopNav = document.getElementById("desktopNav");
           updateSlidingPill(desktopNav, document.getElementById("desktopNavPill"), desktopNav.querySelector(`[data-nav="${state.view}"]`));
           const catWrap = document.getElementById("categoryTabs");
