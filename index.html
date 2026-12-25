@@ -49,7 +49,7 @@
       /* 글자 (Ink) */
       --ink-primary: #191F28;
       --ink-secondary: #4E5968;
-      --ink-muted: #6B7684;
+      --ink-muted: #5F6B7A;
       --ink-inverse: #FFFFFF;
 
       --line-subtle: #F2F4F6;
@@ -58,6 +58,8 @@
 
       /* 단색 포인트 */
       --accent: #3182F6;
+      --accent-text: #1B64DA; /* 작은 글자용: 어느 면 위에서도 대비 4.5 이상 */
+      --accent-fill: #1F6FE5; /* 흰 글자가 올라가는 파란 면 */
       --accent-hover: #1B64DA;
       --accent-soft: #E8F3FF;
       --accent-border: rgba(49, 130, 246, 0.28);
@@ -128,7 +130,7 @@
 
       --ink-primary: #ECEEF1;
       --ink-secondary: #B0B8C1;
-      --ink-muted: #7E8691;
+      --ink-muted: #949CA7;
       --ink-inverse: #101113;
 
       --line-subtle: #26282D;
@@ -136,6 +138,8 @@
       --line-strong: #3D4047;
 
       --accent: #4C94FF;
+      --accent-text: #74ACFF;
+      --accent-fill: #1F6FE5;
       --accent-hover: #74ACFF;
       --accent-soft: rgba(76, 148, 255, 0.16);
       --accent-border: rgba(76, 148, 255, 0.34);
@@ -321,7 +325,7 @@
     }
 
     .icon-btn.active {
-      color: var(--accent);
+      color: var(--accent-text);
       background-color: var(--accent-soft);
     }
 
@@ -447,7 +451,7 @@
       padding: 1px 5px;
       border-radius: var(--r-pill);
       background-color: var(--accent-soft);
-      color: var(--accent);
+      color: var(--accent-text);
       line-height: 1.3;
     }
 
@@ -576,7 +580,7 @@
     }
 
     .tab-btn[aria-current="page"] {
-      color: var(--accent);
+      color: var(--accent-text);
       font-weight: 600;
     }
 
@@ -600,7 +604,7 @@
       height: 15px;
       padding: 0 4px;
       border-radius: var(--r-pill);
-      background-color: var(--accent);
+      background-color: var(--accent-fill);
       color: #FFFFFF;
       font-size: 9.5px;
       font-weight: 600;
@@ -662,7 +666,7 @@
       padding: 0 20px;
       border: 1px solid var(--accent);
       border-radius: var(--r-sm);
-      background-color: var(--accent);
+      background-color: var(--accent-fill);
       color: #FFFFFF;
       font-size: 14.5px;
       font-weight: 600;
@@ -748,7 +752,7 @@
       gap: 5px;
       font-size: 14px;
       font-weight: 600;
-      color: var(--accent);
+      color: var(--accent-text);
       background: transparent;
       border: none;
       padding: 4px 0;
@@ -953,7 +957,7 @@
 
     .project-card:hover .project-icon {
       background-color: var(--accent-soft);
-      color: var(--accent);
+      color: var(--accent-text);
     }
 
     .card-actions-inline {
@@ -965,7 +969,7 @@
     }
 
     .bookmark-btn.saved {
-      color: var(--accent);
+      color: var(--accent-text);
     }
 
     .bookmark-btn.saved svg {
@@ -1000,7 +1004,7 @@
       padding: 2px 6px;
       border-radius: var(--r-xs);
       background-color: var(--accent-soft);
-      color: var(--accent);
+      color: var(--accent-text);
     }
 
     .card-desc {
@@ -1066,7 +1070,7 @@
 
     .open-inline-link:hover {
       background-color: var(--accent-soft);
-      color: var(--accent);
+      color: var(--accent-text);
     }
 
     /* List View Mode (#308 Grid vs List) */
@@ -1221,6 +1225,8 @@
       background-color: var(--bg-surface);
     }
 
+    #projectSearchInput::-webkit-search-cancel-button { display: none; }
+
     .search-clear {
       position: absolute;
       right: 6px;
@@ -1330,7 +1336,7 @@
     }
 
     .cat-tab[aria-selected="true"] .cat-tab-num {
-      color: var(--accent);
+      color: var(--accent-text);
     }
 
     .toolbar-row {
@@ -1489,7 +1495,7 @@
     .timeline-step {
       font-size: 11.5px;
       font-weight: 600;
-      color: var(--accent);
+      color: var(--accent-text);
       margin-bottom: 6px;
       display: block;
     }
@@ -1586,7 +1592,7 @@
     .journey-mini-num {
       font-size: 12px;
       font-weight: 600;
-      color: var(--accent);
+      color: var(--accent-text);
       margin-bottom: 8px;
       display: block;
     }
@@ -1768,6 +1774,11 @@
       overflow: hidden;
       transition: transform var(--dur-slow) var(--ease-out), opacity var(--dur-base) var(--ease-out);
     }
+
+    /* 닫혀 있을 때는 그림자도, 키보드 초점도 남지 않게 완전히 숨김 */
+    .detail-sheet:not(.open), .dialog-modal:not(.open) { visibility: hidden; }
+    .detail-sheet { transition: transform var(--dur-slow) var(--ease-out), opacity var(--dur-base) var(--ease-out), visibility 0s linear var(--dur-slow); }
+    .detail-sheet.open { transition-delay: 0s; }
 
     /* Mobile bottom sheet */
     @media (max-width: 767.98px) {
@@ -2075,7 +2086,7 @@
 
     .footer-links a:hover,
     .footer-links button:hover {
-      color: var(--accent);
+      color: var(--accent-text);
     }
 
     /* View Transition circular theme wipe (#219) */
@@ -2203,7 +2214,7 @@
       width: 32px;
       height: 32px;
       border-radius: var(--r-xs);
-      background-color: var(--accent);
+      background-color: var(--accent-fill);
       color: #FFFFFF;
       font-size: 13px;
       font-weight: 700;
@@ -2300,7 +2311,7 @@
       font-weight: 600;
       gap: 8px;
     }
-    .btn-primary-solid { background-color: var(--accent); color: #FFFFFF; }
+    .btn-primary-solid { background-color: var(--accent-fill); color: #FFFFFF; }
     .btn-primary-solid:hover { background-color: var(--accent-hover); color: #FFFFFF; }
     .btn-secondary-flat { background-color: var(--bg-sunken); color: var(--ink-primary); }
     .btn-secondary-flat:hover { background-color: var(--bg-press); border-color: transparent; }
@@ -2500,7 +2511,7 @@
       padding: 2px 7px;
       border-radius: 6px;
       background-color: var(--accent-soft);
-      color: var(--accent);
+      color: var(--accent-text);
     }
     .card-meta {
       padding-top: 0;
@@ -2654,7 +2665,7 @@
 
     .profile-card .spec-row { padding: 12px 0; font-size: var(--fs-body); }
     .profile-card .spec-key { font-size: 14px; }
-    .profile-card .spec-val a { color: var(--accent); }
+    .profile-card .spec-val a { color: var(--accent-text); }
 
     .home-journey-grid { gap: var(--sp-3); }
     .journey-mini {
@@ -2837,7 +2848,39 @@
     .contact-row dt { font-size: 14px; font-weight: 500; color: var(--ink-muted); }
     .contact-row dd { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--fs-body); font-weight: 600; }
     .contact-row a { color: var(--ink-primary); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; word-break: break-all; }
-    .contact-row a:hover { color: var(--accent); }
+    .contact-row a:hover { color: var(--accent-text); }
+    .contact-copy-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: 1 1 100%; min-height: 40px; }
+    .contact-row-copy { padding: 6px 0; }
+    .contact-row-copy dt { line-height: 40px; }
+    .copy-btn {
+      flex: none; display: inline-flex; align-items: center; gap: 5px; height: 36px; padding: 0 12px;
+      border: none; border-radius: var(--r-sm); background-color: var(--bg-sunken); color: var(--ink-primary);
+      font: inherit; font-size: var(--fs-small); font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .copy-btn:hover { background-color: var(--bg-press); }
+    .detail-code-btn { flex: 0 0 auto; }
+    .detail-code-btn[hidden] { display: none; }
+    @media (max-width: 480px) {
+      .contact-row { grid-template-columns: 84px minmax(0, 1fr); }
+      .sheet-foot { gap: 8px; }
+      .sheet-foot.has-code #detailDismissBtn { display: none; }
+    }
+    @media (max-width: 360px) {
+      .copy-btn { width: 36px; padding: 0; justify-content: center; }
+      .copy-btn span { display: none; }
+    }
+    .school-hit {
+      display: flex; align-items: center; gap: 12px; width: 100%; margin: 0; padding: 16px 18px;
+      border: none; border-radius: var(--r-md); background-color: var(--bg-surface); color: var(--ink-primary);
+      font: inherit; text-align: left; cursor: pointer;
+    }
+    .projects-grid + .school-hit, .projects-list + .school-hit, .school-hit + .school-hit { margin-top: 14px; }
+    .school-hit:hover { background-color: var(--bg-hover); }
+    .school-hit-text { flex: 1; min-width: 0; }
+    .school-hit-kicker { display: block; font-size: var(--fs-small); font-weight: 600; color: var(--ink-muted); }
+    .school-hit-title { display: block; font-weight: 700; word-break: keep-all; }
+    .school-hit-tech { display: block; margin-top: 2px; font-size: var(--fs-small); color: var(--ink-secondary); word-break: keep-all; }
+    .school-hit .icon { flex: none; color: var(--accent-text); }
     .contact-qr { margin: 0; text-align: center; }
     .contact-qr img { display: block; width: 128px; height: 128px; border-radius: var(--r-sm); background: #FFFFFF; }
     .contact-panel { scroll-margin-top: 84px; }
@@ -2864,9 +2907,9 @@
       text-decoration: none;
       cursor: pointer;
     }
-    .hero-contact a:hover, .hero-contact button:hover { color: var(--accent); }
+    .hero-contact a:hover, .hero-contact button:hover { color: var(--accent-text); }
     .hero-contact .icon { color: var(--ink-muted); }
-    .hero-contact a:hover .icon, .hero-contact button:hover .icon { color: var(--accent); }
+    .hero-contact a:hover .icon, .hero-contact button:hover .icon { color: var(--accent-text); }
     .spec-qr { display: block; width: 112px; height: 112px; margin: var(--sp-2) 0 0 auto; border-radius: var(--r-sm); background: #FFFFFF; }
     .story-contact { margin-top: var(--sp-4); }
     .story-block { margin-bottom: var(--sp-12); }
@@ -2881,7 +2924,7 @@
       border-radius: var(--r-md);
       background-color: var(--bg-surface);
     }
-    .letter-label { display: block; font-size: var(--fs-small); font-weight: 600; color: var(--accent); margin-bottom: 6px; }
+    .letter-label { display: block; font-size: var(--fs-small); font-weight: 600; color: var(--accent-text); margin-bottom: 6px; }
     .letter-title { font-size: clamp(18px, 2.2vw, 20px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.45; margin: 0 0 var(--sp-3); }
     .letter-item > p { max-width: 44em; font-size: var(--fs-body); line-height: 1.85; color: var(--ink-secondary); margin: 0 0 var(--sp-3); }
     .letter-item .process-steps { margin-top: var(--sp-5); }
@@ -2960,7 +3003,7 @@
       place-items: center;
       font-size: var(--fs-small);
       font-weight: 700;
-      color: var(--accent);
+      color: var(--accent-text);
       background-color: var(--accent-soft, rgba(49,130,246,.12));
     }
     .process-when { display: block; font-size: var(--fs-small); font-weight: 600; color: var(--ink-muted); margin-bottom: 4px; }
@@ -2976,7 +3019,7 @@
       font: inherit;
       font-size: var(--fs-caption);
       font-weight: 600;
-      color: var(--accent);
+      color: var(--accent-text);
       cursor: pointer;
     }
     .contact-qrs { display: flex; gap: var(--sp-4); flex-wrap: wrap; }
@@ -3025,7 +3068,7 @@
       height: 36px; padding: 0 14px; border: 1px solid var(--line-subtle); border-radius: 999px;
       background: var(--bg-surface); color: var(--ink-secondary); font: inherit; font-size: var(--fs-small); font-weight: 600; cursor: pointer;
     }
-    .story-jump button:hover { color: var(--accent); border-color: var(--accent); }
+    .story-jump button:hover { color: var(--accent-text); border-color: var(--accent); }
     .story-block[id], .story-block { scroll-margin-top: 84px; }
     /* 카드 안 정보 위계 */
     .card-desc { color: var(--ink-secondary); }
@@ -3077,7 +3120,7 @@
     /* PROFILE CARD — v6 (PC 히어로 오른쪽 빈 공간에 채용 담당자용 요약) */
     .profile-card { padding: 24px; border-radius: var(--r-lg); background: var(--bg-surface); box-shadow: 0 1px 2px rgba(25, 31, 40, 0.04), 0 12px 32px rgba(25, 31, 40, 0.06); }
     .profile-card-top { display: flex; align-items: center; gap: 14px; }
-    .profile-card-mark { flex: none; width: 52px; height: 52px; border-radius: 16px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+    .profile-card-mark { flex: none; width: 52px; height: 52px; border-radius: 16px; background: var(--accent-fill); color: #fff; display: grid; place-items: center; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
     .profile-card-name { margin: 0; font-size: 18px; font-weight: 700; color: var(--ink-primary); }
     .profile-card-role { margin: 2px 0 0; font-size: var(--fs-small); color: var(--ink-secondary); }
     .profile-card-status { display: inline-flex; align-items: center; gap: 8px; margin: 18px 0 0; padding: 7px 12px; border-radius: var(--r-pill); background: var(--accent-soft); color: var(--ink-primary); font-size: var(--fs-small); font-weight: 600; }
@@ -3098,7 +3141,7 @@
     .app-splash { position: fixed; inset: 0; z-index: 3000; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: var(--bg-canvas); transition: opacity 280ms ease; }
     .app-splash.show { display: flex; }
     .app-splash.hide { opacity: 0; pointer-events: none; }
-    .app-splash-mark { width: 76px; height: 76px; border-radius: 20px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
+    .app-splash-mark { width: 76px; height: 76px; border-radius: 20px; background: var(--accent-fill); color: #fff; display: grid; place-items: center; font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
     .app-splash-name { font-size: 17px; font-weight: 700; color: var(--ink-primary); }
     @media (prefers-reduced-motion: reduce) { .app-splash { transition: none; } }
 
@@ -3111,7 +3154,7 @@
     .search-suggest-row:last-child { margin-bottom: 0; }
     .search-suggest-chip { height: 32px; padding: 0 12px; border: none; border-radius: var(--r-pill); background: var(--bg-sunken); color: var(--ink-primary); font-size: 14px; font-weight: 500; }
     .search-suggest-num { margin-left: 2px; font-size: var(--fs-caption); color: var(--ink-muted); }
-    .search-suggest-chip:hover { background: var(--accent-soft); color: var(--accent); }
+    .search-suggest-chip:hover { background: var(--accent-soft); color: var(--accent-text); }
     .search-suggest-clear { border: none; background: none; padding: 0; margin-left: 6px; font-size: var(--fs-caption); color: var(--ink-muted); text-decoration: underline; }
 
     .report-pages img { background: var(--bg-sunken); }
@@ -3124,7 +3167,7 @@
     .offline-bar.show { display: flex; }
     .offline-bar-text { flex: 1; min-width: 0; font-size: var(--fs-small); line-height: 1.45; }
     .offline-bar-text strong { display: block; font-size: var(--fs-body); }
-    .offline-bar button { flex: none; height: 36px; padding: 0 14px; border: none; border-radius: var(--r-pill); background: var(--accent); color: #fff; font-size: 14px; font-weight: 600; }
+    .offline-bar button { flex: none; height: 36px; padding: 0 14px; border: none; border-radius: var(--r-pill); background: var(--accent-fill); color: #fff; font-size: 14px; font-weight: 600; }
     @media (min-width: 992px) { .offline-bar { bottom: 20px; } }
 
     /* POLISH LAYER — v4 (모바일 밀도: 필터를 한눈에, 카드 간격, 가로로 넘기는 칩) */
@@ -3148,7 +3191,7 @@
       .story-jump button { white-space: nowrap; }
     }
     .card-extra-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-subtle); background: var(--bg-surface); color: var(--ink-primary); font-size: var(--fs-small); font-weight: 600; text-decoration: none; }
-    .card-extra-link:hover { color: var(--accent); border-color: var(--accent); }
+    .card-extra-link:hover { color: var(--accent-text); border-color: var(--accent); }
 
     /* LOGO LAYER — v8
        로고에서 가져온 세 가지: 파란 바탕, 흰 액자, 선으로 이어진 점.
@@ -3196,7 +3239,7 @@
     .shot-node { position: absolute; top: 0; left: 0; z-index: 1; width: 12px; height: 12px; border-radius: 50%; background: var(--bg-canvas); border: 2px solid var(--logo-blue); transition: background-color .2s ease; }
     .shot-frame { display: block; margin: 0; padding: 6px; background: #fff; border: 1px solid var(--line-default); transition: transform .25s ease; }
     .shot-frame img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: var(--bg-sunken); }
-    .shot-fallback { display: grid; place-items: center; aspect-ratio: 16 / 10; background: var(--accent-soft); color: var(--accent); }
+    .shot-fallback { display: grid; place-items: center; aspect-ratio: 16 / 10; background: var(--accent-soft); color: var(--accent-text); }
     .shot-name { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; color: var(--ink-primary); }
     .shot-card:hover .shot-frame { transform: translateY(-3px); }
     .shot-card:hover .shot-node, .shot-card:focus-visible .shot-node { background: var(--logo-blue); }
@@ -3244,7 +3287,7 @@
       -webkit-tap-highlight-color: transparent;
     }
     .to-top.show { opacity: 1; visibility: visible; }
-    .to-top:hover { color: var(--accent); border-color: var(--accent); }
+    .to-top:hover { color: var(--accent-text); border-color: var(--accent); }
     .to-top:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .to-top .icon { width: 22px; height: 22px; }
     @media (min-width: 992px) {
@@ -3273,7 +3316,7 @@
       flex: 0 0 auto; display: inline-flex; align-items: center; gap: 2px;
       min-height: 44px; padding: 0 10px 0 4px;
       border: 0; border-radius: var(--r-sm); background: none;
-      font: inherit; font-size: var(--fs-body); font-weight: 600; color: var(--accent); cursor: pointer;
+      font: inherit; font-size: var(--fs-body); font-weight: 600; color: var(--accent-text); cursor: pointer;
     }
     .app-frame-back:active { background-color: var(--bg-sunken); }
     .app-frame-title { flex: 1 1 auto; min-width: 0; text-align: right; font-size: var(--fs-small); font-weight: 600; color: var(--ink-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -3397,7 +3440,9 @@
         "stack": ["Flutter", "IndexedDB", "PWA"],
         "icon": "i-note",
         "featured": false,
-        "summary": "로그인 없이 쓰는 가계부입니다. 지출·수입과 노트를 기기에만 저장하고 JSON 파일로 백업합니다."
+        "summary": "로그인 없이 쓰는 가계부입니다. 지출·수입과 노트를 기기에만 저장하고 JSON 파일로 백업합니다.",
+        "keywords": "notes finance",
+        "repo": "https://github.com/tarrypotter/moneynote"
       },
       {
         "id": "albalog",
@@ -3405,10 +3450,12 @@
         "url": "https://tarrypotter.github.io/albalog/",
         "category": "tools",
         "host": "GitHub Pages",
-        "stack": ["Web App", "Local Storage"],
+        "stack": ["JavaScript", "Bootstrap", "PWA"],
         "icon": "i-clock",
         "featured": false,
-        "summary": "아르바이트 근무 시간과 시급, 예상 급여를 간편하게 기록하는 도구입니다."
+        "summary": "아르바이트 근무 시간과 시급, 예상 급여를 간편하게 기록하는 도구입니다.",
+        "keywords": "급여 알바",
+        "repo": "https://github.com/tarrypotter/albalog"
       },
       {
         "id": "draftxi",
@@ -3417,11 +3464,13 @@
         "url": "https://tarrypotter.github.io/draftxi/",
         "category": "sim",
         "host": "GitHub Pages",
-        "stack": ["Simulation", "Sports"],
+        "stack": ["JavaScript", "Canvas"],
         "icon": "i-trophy",
         "featured": true,
         "why": "만들고 나니 생각보다 더 애착이 생긴 프로젝트입니다.",
-        "summary": "26/27 시즌 축구 스쿼드를 드래프트하고 조합해보는 시뮬레이터입니다."
+        "summary": "26/27 시즌 축구 스쿼드를 드래프트하고 조합해보는 시뮬레이터입니다.",
+        "keywords": "simulation sports 축구",
+        "repo": "https://github.com/tarrypotter/draftxi"
       },
       {
         "id": "moneylog",
@@ -3429,21 +3478,25 @@
         "url": "https://tarrypotter.github.io/moneylog/",
         "category": "tools",
         "host": "GitHub Pages",
-        "stack": ["Finance", "Web App"],
+        "stack": ["JavaScript", "Local Storage", "PWA"],
         "icon": "i-wallet",
         "featured": false,
-        "summary": "일상 수입과 지출을 직관적으로 기록하고 흐름을 확인하는 가계부입니다."
+        "summary": "일상 수입과 지출을 직관적으로 기록하고 흐름을 확인하는 가계부입니다.",
+        "keywords": "finance",
+        "repo": "https://github.com/tarrypotter/moneylog"
       },
       {
         "id": "novel",
         "title": "ABYSSAL GRIMOIRE",
         "url": "https://tarrypotter.github.io/novel/",
-        "category": "sim",
+        "category": "lab",
         "host": "GitHub Pages",
-        "stack": ["Interactive", "Story"],
+        "stack": ["JavaScript", "Bootstrap", "IndexedDB"],
         "icon": "i-book",
         "featured": false,
-        "summary": "어두운 판타지 세계관의 인터랙티브 노벨 · 콘텐츠 실험작입니다."
+        "summary": "기묘한 단편 소설을 읽으며 별점과 형광펜을 남기고, 직접 쓴 글도 담아 두는 소설 읽기 웹앱입니다.",
+        "keywords": "소설 단편 story",
+        "repo": "https://github.com/tarrypotter/novel"
       },
       {
         "id": "recite",
@@ -3451,10 +3504,12 @@
         "url": "https://tarrypotter.github.io/recite/",
         "category": "faith",
         "host": "GitHub Pages",
-        "stack": ["Web App", "Study"],
+        "stack": ["JavaScript", "Local Storage", "PWA"],
         "icon": "i-book",
         "featured": false,
-        "summary": "성경 구절을 반복해서 익히고 암송을 점검할 수 있는 웹앱입니다."
+        "summary": "성경 구절을 반복해서 익히고 암송을 점검할 수 있는 웹앱입니다.",
+        "keywords": "study",
+        "repo": "https://github.com/tarrypotter/recite"
       },
       {
         "id": "sejong-cafe",
@@ -3462,10 +3517,12 @@
         "url": "https://tarrypotter.github.io/cafe/",
         "category": "faith",
         "host": "GitHub Pages",
-        "stack": ["Community", "Web App"],
+        "stack": ["JavaScript", "Firebase", "PWA"],
         "icon": "i-coffee",
         "featured": false,
-        "summary": "교회 카페 메뉴와 주문·운영 흐름을 돕는 전용 웹 페이지입니다."
+        "summary": "교회 카페 메뉴와 주문·운영 흐름을 돕는 전용 웹 페이지입니다.",
+        "keywords": "community",
+        "repo": "https://github.com/tarrypotter/cafe"
       },
       {
         "id": "medical-archive",
@@ -3473,10 +3530,12 @@
         "url": "https://tarrypotter.github.io/medical-archive/",
         "category": "lab",
         "host": "GitHub Pages",
-        "stack": ["Archive", "Web App"],
+        "stack": ["JavaScript", "Local Storage"],
         "icon": "i-heart-pulse",
         "featured": false,
-        "summary": "의료 관련 기록과 정보를 체계적으로 정리해 둔 아카이브입니다."
+        "summary": "의료 관련 기록과 정보를 체계적으로 정리해 둔 아카이브입니다.",
+        "keywords": "archive",
+        "repo": "https://github.com/tarrypotter/medical-archive"
       },
       {
         "id": "sejong-apps",
@@ -3485,12 +3544,14 @@
         "url": "https://tarrypotter.github.io/sejong/",
         "category": "faith",
         "host": "GitHub Pages",
-        "stack": ["Portal", "Community"],
+        "stack": ["JavaScript", "PWA"],
         "icon": "i-grid",
         "featured": true,
         "why": "큐티노트 같은 아이디어를 담았고 실제로 잘 쓰이고 있어서, 다니는 교회에 자신 있게 내놓는 프로젝트입니다.",
-        "links": [{ "label": "교회 유튜브", "url": "https://youtube.com/@poongyo_church" }],
-        "summary": "세종월드교회에서 사용하는 다양한 웹앱을 모은 런처 페이지입니다."
+        "links": [{"label": "교회 유튜브", "url": "https://youtube.com/@poongyo_church"}],
+        "summary": "세종월드교회에서 사용하는 다양한 웹앱을 모은 런처 페이지입니다.",
+        "keywords": "portal community",
+        "repo": "https://github.com/tarrypotter/sejong"
       },
       {
         "id": "sec-lab",
@@ -3498,10 +3559,12 @@
         "url": "https://tarrypotter.github.io/sec-lab/",
         "category": "lab",
         "host": "GitHub Pages",
-        "stack": ["Security", "Interactive"],
+        "stack": ["JavaScript", "Local Storage", "PWA"],
         "icon": "i-shield",
         "featured": false,
-        "summary": "보안 개념과 실습 시나리오를 직접 체험해 보는 보안 랩입니다."
+        "summary": "보안 개념과 실습 시나리오를 직접 체험해 보는 보안 랩입니다.",
+        "keywords": "security interactive",
+        "repo": "https://github.com/tarrypotter/sec-lab"
       },
       {
         "id": "burger-sim",
@@ -3509,10 +3572,12 @@
         "url": "https://tarrypotter.github.io/burger-sim/",
         "category": "sim",
         "host": "GitHub Pages",
-        "stack": ["Simulation", "Game"],
+        "stack": ["JavaScript", "Bootstrap", "PWA"],
         "icon": "i-gamepad",
         "featured": false,
-        "summary": "사장·손님·알바 관점으로 운영하는 햄버거 가게 시뮬레이터입니다."
+        "summary": "사장·손님·알바 관점으로 운영하는 햄버거 가게 시뮬레이터입니다.",
+        "keywords": "simulation game",
+        "repo": "https://github.com/tarrypotter/burger-sim"
       },
       {
         "id": "localnotes",
@@ -3520,10 +3585,12 @@
         "url": "https://tarrypotter.github.io/localnotes/",
         "category": "tools",
         "host": "GitHub Pages",
-        "stack": ["Local-First", "Notes"],
+        "stack": ["JavaScript", "IndexedDB", "PWA"],
         "icon": "i-note",
         "featured": false,
-        "summary": "서버 없이 브라우저 안에 빠르게 메모를 쌓아두는 로컬 노트 앱입니다."
+        "summary": "서버 없이 브라우저 안에 빠르게 메모를 쌓아두는 로컬 노트 앱입니다.",
+        "keywords": "메모 local-first",
+        "repo": "https://github.com/tarrypotter/localnotes"
       },
       {
         "id": "voice-timer",
@@ -3531,10 +3598,11 @@
         "url": "https://tarrypotter.github.io/voice-timer/",
         "category": "tools",
         "host": "GitHub Pages",
-        "stack": ["AI", "PWA", "Web Audio"],
+        "stack": ["JavaScript", "AI", "PWA", "Web Audio"],
         "icon": "i-clock",
         "featured": false,
-        "summary": "자연어 해석만 AI에 맡기고 카운트다운·알람·기록은 기기에서 처리하는 타이머 PWA입니다."
+        "summary": "자연어 해석만 AI에 맡기고 카운트다운·알람·기록은 기기에서 처리하는 타이머 PWA입니다.",
+        "repo": "https://github.com/tarrypotter/voice-timer"
       },
       {
         "id": "qt-ver2",
@@ -3542,10 +3610,12 @@
         "url": "https://tarrypotter.github.io/QT/",
         "category": "faith",
         "host": "GitHub Pages",
-        "stack": ["QT", "Notes"],
+        "stack": ["JavaScript", "Firebase", "PWA", "IndexedDB"],
         "icon": "i-note",
         "featured": false,
-        "summary": "매일의 묵상 기록과 성경 말씀을 차분하게 정리하는 큐티 노트입니다."
+        "summary": "매일의 묵상 기록과 성경 말씀을 차분하게 정리하는 큐티 노트입니다.",
+        "keywords": "qt notes",
+        "repo": "https://github.com/tarrypotter/QT"
       },
       {
         "id": "bma",
@@ -3553,10 +3623,12 @@
         "url": "https://tarrypotter.github.io/BMA/",
         "category": "faith",
         "host": "GitHub Pages",
-        "stack": ["Faith", "Web App"],
+        "stack": ["JavaScript", "Local Storage", "PWA"],
         "icon": "i-book",
         "featured": false,
-        "summary": "하루를 시작하며 말씀을 가까이할 수 있도록 만든 말씀 웹앱입니다."
+        "summary": "하루를 시작하며 말씀을 가까이할 수 있도록 만든 말씀 웹앱입니다.",
+        "keywords": "faith",
+        "repo": "https://github.com/tarrypotter/BMA"
       },
       {
         "id": "nexus",
@@ -3564,10 +3636,12 @@
         "url": "https://tarrypotter.github.io/NEXUS/",
         "category": "tools",
         "host": "GitHub Pages",
-        "stack": ["Web App", "UI"],
+        "stack": ["JavaScript", "Local Storage", "PWA"],
         "icon": "i-compass",
         "featured": false,
-        "summary": "여러 기능과 정보를 하나의 흐름으로 연결하는 웹 인터페이스입니다."
+        "summary": "프로젝트와 업무, 참여자와 진행률을 한 화면에서 관리하는 업무 관리 웹앱입니다. 기록은 브라우저에만 저장합니다.",
+        "keywords": "업무 협업 할일 project management",
+        "repo": "https://github.com/tarrypotter/NEXUS"
       },
       {
         "id": "serviq",
@@ -3575,10 +3649,12 @@
         "url": "https://tarrypotter.github.io/SERVIQ/",
         "category": "tools",
         "host": "GitHub Pages",
-        "stack": ["Service", "Web App"],
+        "stack": ["JavaScript", "IndexedDB", "PWA"],
         "icon": "i-layers",
         "featured": false,
-        "summary": "서비스 운영과 사용자 흐름을 깔끔하게 구성해 본 웹 애플리케이션입니다."
+        "summary": "주문·결제 기록·재고·환불·정산을 한곳에서 이어 처리하는 매장용 POS입니다. 서버 없이 브라우저에서 작동합니다.",
+        "keywords": "매장 포스 pos 재고 주문 결제",
+        "repo": "https://github.com/tarrypotter/SERVIQ"
       },
       {
         "id": "gag-hub",
@@ -3586,21 +3662,25 @@
         "url": "https://tarrypotter.github.io/Gag-Hub/",
         "category": "sim",
         "host": "GitHub Pages",
-        "stack": ["Interactive", "Fun"],
+        "stack": ["JavaScript", "PWA"],
         "icon": "i-sparkle",
         "featured": false,
-        "summary": "가볍게 웃고 즐길 수 있는 유머·실험 인터랙션 모음입니다."
+        "summary": "가볍게 웃고 즐길 수 있는 유머·실험 인터랙션 모음입니다.",
+        "keywords": "interactive fun",
+        "repo": "https://github.com/tarrypotter/Gag-Hub"
       },
       {
         "id": "orbit",
         "title": "ORBIT ONE",
         "url": "https://tarrypotter.github.io/orbit/",
-        "category": "sim",
+        "category": "tools",
         "host": "GitHub Pages",
-        "stack": ["Game", "Canvas"],
+        "stack": ["JavaScript", "Bootstrap", "PWA"],
         "icon": "i-compass",
         "featured": false,
-        "summary": "궤도 감각을 살린 아케이드 스타일 웹 인터랙션 프로젝트입니다."
+        "summary": "습관·목표·집중, 캘린더·메모·타이머, 월 가계부, 더치페이, 수면 주기까지 다섯 앱을 하나로 합친 개인 앱입니다.",
+        "keywords": "습관 캘린더 가계부 더치페이 수면 타이머 메모",
+        "repo": "https://github.com/tarrypotter/orbit"
       },
       {
         "id": "type-arena",
@@ -3608,10 +3688,12 @@
         "url": "https://tarrypotter.github.io/type-arena/",
         "category": "sim",
         "host": "GitHub Pages",
-        "stack": ["Typing", "Game"],
+        "stack": ["JavaScript", "Canvas", "PWA"],
         "icon": "i-keyboard",
         "featured": false,
-        "summary": "타자 속도와 정확도를 겨루며 연습할 수 있는 타이핑 아레나입니다."
+        "summary": "타자 속도와 정확도를 겨루며 연습할 수 있는 타이핑 아레나입니다.",
+        "keywords": "typing game",
+        "repo": "https://github.com/tarrypotter/type-arena"
       },
       {
         "id": "djsc3f",
@@ -3619,10 +3701,12 @@
         "url": "https://tarrypotter.github.io/DJSC3F/",
         "category": "lab",
         "host": "GitHub Pages",
-        "stack": ["Three.js", "3D"],
+        "stack": ["Three.js", "JavaScript", "PWA"],
         "icon": "i-cube",
         "featured": false,
-        "summary": "대전 자성교회 3층 식당 공간을 Three.js로 구현한 3D 웹뷰어입니다."
+        "summary": "대전 자성교회 3층 식당 공간을 Three.js로 구현한 3D 웹뷰어입니다.",
+        "keywords": "3d",
+        "repo": "https://github.com/tarrypotter/DJSC3F"
       },
       {
         "id": "meridian-suite",
@@ -3630,10 +3714,12 @@
         "url": "https://tarrypotter.github.io/Meridian-Suite/",
         "category": "tools",
         "host": "GitHub Pages",
-        "stack": ["PWA", "7 Modules", "LocalStorage"],
+        "stack": ["JavaScript", "Local Storage", "PWA"],
         "icon": "i-layers",
         "featured": false,
-        "summary": "노트·포커스·캘린더·가계부·타이핑·급여계산기·감정노트 7종 도구를 담은 설치형 PWA입니다."
+        "summary": "노트·포커스·캘린더·가계부·타이핑·급여계산기·감정노트 7종 도구를 담은 설치형 PWA입니다.",
+        "keywords": "가계부 캘린더 타이머",
+        "repo": "https://github.com/tarrypotter/Meridian-Suite"
       },
       {
         "id": "wms-sim",
@@ -3642,11 +3728,12 @@
         "url": "https://wms-program.web.app/",
         "category": "sim",
         "host": "Firebase",
-        "stack": ["Firebase", "React", "Simulation"],
+        "stack": ["React", "Firebase"],
         "icon": "i-box",
         "featured": true,
         "why": "한 달 동안 붙잡고 완성해서 가장 애착이 가는 프로젝트입니다.",
-        "summary": "창고 관리 시스템(WMS)의 입출고·재고 흐름을 체험해 보는 시뮬레이터입니다."
+        "summary": "창고 관리 시스템(WMS)의 입출고·재고 흐름을 체험해 보는 시뮬레이터입니다.",
+        "keywords": "simulation 물류"
       },
       {
         "id": "devportal-os",
@@ -3655,11 +3742,12 @@
         "url": "https://devportal-os.web.app/",
         "category": "tools",
         "host": "Firebase",
-        "stack": ["Firebase", "Workspace UI"],
+        "stack": ["Firebase"],
         "icon": "i-terminal",
         "featured": true,
         "why": "ZIP 파일을 올리면 바로 앱으로 바꿔 쓸 수 있다는 점이 가장 큰 장점이라, 이 아이디어에 자부심이 있습니다.",
-        "summary": "운영체제 데스크톱 감성으로 구성한 개발자 포털 웹앱입니다."
+        "summary": "운영체제 데스크톱 감성으로 구성한 개발자 포털 웹앱입니다.",
+        "keywords": "workspace ui"
       },
       {
         "id": "football-sim",
@@ -3667,10 +3755,11 @@
         "url": "https://soccerapp-f988b.web.app/",
         "category": "sim",
         "host": "Firebase",
-        "stack": ["Firebase", "Simulation"],
+        "stack": ["Flutter", "Firebase"],
         "icon": "i-trophy",
         "featured": false,
-        "summary": "전술과 경기 흐름을 시뮬레이션하는 축구 웹 애플리케이션입니다."
+        "summary": "전술과 경기 흐름을 시뮬레이션하는 축구 웹 애플리케이션입니다.",
+        "keywords": "simulation"
       },
       {
         "id": "courtside-sports",
@@ -3678,10 +3767,11 @@
         "url": "https://courtside-sports-20261027.web.app/",
         "category": "sim",
         "host": "Firebase",
-        "stack": ["Firebase", "Sports"],
+        "stack": ["Firebase", "Supabase"],
         "icon": "i-trophy",
         "featured": false,
-        "summary": "농구·코트 스포츠 중심의 데이터와 인터페이스를 담은 웹앱입니다."
+        "summary": "해외축구·NBA·e스포츠의 경기 일정을 보고 승부를 예측하는 스포츠 웹앱입니다.",
+        "keywords": "축구 농구 nba esports 일정 예측"
       },
       {
         "id": "sejong-room",
@@ -3689,10 +3779,11 @@
         "url": "https://sejong-room.joripspace.run/",
         "category": "faith",
         "host": "Cloudflare · Run",
-        "stack": ["Booking", "Community"],
+        "stack": ["JavaScript"],
         "icon": "i-calendar",
         "featured": false,
-        "summary": "교회 내 모임 공간과 실 예약 현황을 손쉽게 관리하는 예약 웹앱입니다."
+        "summary": "교회 내 모임 공간과 실 예약 현황을 손쉽게 관리하는 예약 웹앱입니다.",
+        "keywords": "booking community"
       },
       {
         "id": "albajangbu-baze",
@@ -3700,10 +3791,11 @@
         "url": "https://albajangbu.albajangbu-xh16.workers.dev/",
         "category": "tools",
         "host": "Cloudflare · Run",
-        "stack": ["Cloudflare Workers", "Finance"],
+        "stack": ["Cloudflare Workers"],
         "icon": "i-wallet",
         "featured": false,
-        "summary": "Cloudflare Workers 기반으로 배포한 알바 급여·장부 관리 서비스입니다."
+        "summary": "Cloudflare Workers 기반으로 배포한 알바 급여·장부 관리 서비스입니다.",
+        "keywords": "급여 finance"
       }
     ],
     "timeline": [
@@ -3854,7 +3946,7 @@
         <button type="button" class="cmd-trigger" id="btnOpenCmd" aria-label="빠른 검색 열기">
           <svg class="icon icon-sm" aria-hidden="true"><use href="#i-search"/></svg>
           <span class="cmd-label">검색</span>
-          <span class="cmd-kbd">⌘K</span>
+          <span class="cmd-kbd" id="cmdKbd">Ctrl K</span>
         </button>
         <button type="button" class="icon-btn bordered" id="btnThemeToggle" aria-label="다크 모드 전환" title="테마 전환">
           <svg class="icon" id="themeIcon" aria-hidden="true"><use href="#i-moon"/></svg>
@@ -3926,16 +4018,16 @@
               <dt>자신 있는 기술</dt>
               <dd>Java, Spring Boot, Spring Framework, Flutter, React</dd>
             </div>
-            <div class="contact-row">
+            <div class="contact-row contact-row-copy">
               <dt>이메일</dt>
               <dd>
-                <a href="mailto:ai330928@gmail.com">ai330928@gmail.com</a>
-                <a href="mailto:ai3309@naver.com">ai3309@naver.com</a>
+                <span class="contact-copy-line"><a href="mailto:ai330928@gmail.com">ai330928@gmail.com</a><button type="button" class="copy-btn" data-copy="ai330928@gmail.com" aria-label="지메일 주소 복사"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-copy"/></svg><span>복사</span></button></span>
+                <span class="contact-copy-line"><a href="mailto:ai3309@naver.com">ai3309@naver.com</a><button type="button" class="copy-btn" data-copy="ai3309@naver.com" aria-label="네이버 메일 주소 복사"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-copy"/></svg><span>복사</span></button></span>
               </dd>
             </div>
-            <div class="contact-row">
+            <div class="contact-row contact-row-copy">
               <dt>카카오톡</dt>
-              <dd><span class="contact-id">ID ai3309</span></dd>
+              <dd><span class="contact-copy-line"><span class="contact-id">ID ai3309</span><button type="button" class="copy-btn" data-copy="ai3309" aria-label="카카오톡 ID 복사"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-copy"/></svg><span>복사</span></button></span></dd>
             </div>
             <div class="contact-row">
               <dt>인스타그램</dt>
@@ -4102,7 +4194,7 @@
         <article class="letter-item">
           <span class="letter-label">할 수 있는 일</span>
           <h3 class="letter-title">직접 만들어 배포한 프로젝트가 28개입니다</h3>
-          <p>로그인 없이 쓰는 Flutter 가계부 MoneyNote, 창고 관리 흐름을 체험하는 WMS Simulator, Three.js로 만든 3D 웹뷰어, 7가지 도구를 담은 Meridian Suite처럼 웹, 웹앱, 앱을 직접 만들었습니다. GitHub Pages로 22개, Firebase로 5개, Cloudflare Workers로 2개를 배포해 운영하고 있습니다.</p>
+          <p>로그인 없이 쓰는 Flutter 가계부 MoneyNote, 창고 관리 흐름을 체험하는 WMS Simulator, Three.js로 만든 3D 웹뷰어, 7가지 도구를 담은 Meridian Suite처럼 웹, 웹앱, 앱을 직접 만들었습니다. GitHub Pages로 22개, Firebase로 4개, Cloudflare Workers로 2개를 배포해 운영하고 있습니다.</p>
           <button type="button" class="text-link-arrow letter-link" data-goto="projects">
             <span>프로젝트 28개 보기</span>
             <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg>
@@ -4212,7 +4304,7 @@
                     </div>
                     <div class="stack-row">
                       <span class="stack-name">Firebase</span>
-                      <span class="stack-note">5개 웹앱 운영</span>
+                      <span class="stack-note">4개 웹앱 운영</span>
                     </div>
                     <div class="stack-row">
                       <span class="stack-name">Cloudflare Workers</span>
@@ -4402,8 +4494,12 @@
 
     </div>
 
-    <div class="sheet-foot">
+    <div class="sheet-foot" id="detailFoot">
       <button type="button" class="btn-secondary-flat" id="detailDismissBtn" style="flex:0 0 auto">닫기</button>
+      <a href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary-flat detail-code-btn" id="detailCodeLink" hidden>
+        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-github"/></svg>
+        <span>코드 보기</span>
+      </a>
       <a href="#" target="_blank" rel="noopener noreferrer" class="btn-primary-solid" id="detailOpenExternal" style="flex:1">
         <span>사이트 열기</span>
         <svg class="icon icon-sm" aria-hidden="true"><use href="#i-external"/></svg>
@@ -4578,6 +4674,24 @@
         }
       }
 
+      async function copyText(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+          document.body.appendChild(ta);
+          ta.select();
+          let ok = false;
+          try { ok = document.execCommand("copy"); } catch {}
+          ta.remove();
+          return ok;
+        }
+      }
+
       function showToast(message, icon = "i-check") {
         const stack = document.getElementById("toastStack");
         const item = document.createElement("div");
@@ -4677,7 +4791,8 @@
         const cRect = containerEl.getBoundingClientRect();
         const aRect = activeEl.getBoundingClientRect();
         if (aRect.width === 0) return;
-        const left = aRect.left - cRect.left - 4;
+        // 표시 막대가 놓인 자리(왼쪽 여백·테두리)를 빼야 글자와 정확히 겹침
+        const left = aRect.left - cRect.left - containerEl.clientLeft - pillEl.offsetLeft;
         pillEl.style.width = `${aRect.width}px`;
         pillEl.style.transform = `translateX(${left}px)`;
       }
@@ -4877,7 +4992,7 @@
         reportViewer.classList.add("open");
         reportViewer.setAttribute("aria-hidden", "false");
         document.documentElement.classList.add("report-open");
-        document.getElementById("reportBackBtn").focus({ preventScroll: true });
+        holdBackground(document.getElementById("reportBackBtn"));
       }
 
       function hideReportUI() {
@@ -5140,21 +5255,74 @@
         });
       }
 
+      /* ── 검색 ── 한글로 친 기술 이름도 찾고, Java를 쳤을 때 JavaScript가 섞이지 않게 함 */
+      const TECH_ALIAS = {
+        "자바": "java", "자바스크립트": "javascript", "js": "javascript", "스프링": "spring", "스프링부트": "spring boot", "스프링 부트": "spring boot", "springboot": "spring boot",
+        "플러터": "flutter", "다트": "dart", "리액트": "react", "파이썬": "python", "파이어베이스": "firebase", "수파베이스": "supabase",
+        "부트스트랩": "bootstrap", "오라클": "oracle", "클라우드플레어": "cloudflare", "localstorage": "local storage", "threejs": "three.js"
+      };
+      function searchWords(text) {
+        const q = String(text || "").trim().toLowerCase().replace(/\s+/g, " ");
+        return !q ? [] : TECH_ALIAS[q] ? [q, TECH_ALIAS[q]] : [q];
+      }
+      function matchesWords(hay, words) {
+        return words.some((w) => (w === "java" ? /java(?!script)/.test(hay) : w === "자바" ? /자바(?!스크립트)/.test(hay) : hay.includes(w)));
+      }
+      function projectHay(p) {
+        const stack = p.stack || [];
+        const web = stack.includes("JavaScript") ? "html css" : stack.includes("Flutter") ? "dart" : "";
+        return `${p.title} ${p.summary || ""} ${p.url} ${p.host} ${stack.join(" ")} ${web} ${p.keywords || ""} ${getCategoryLabel(p.category)}`.toLowerCase();
+      }
+
+      // 소개 탭에 있는 학교 프로젝트와 기술도 검색에서 찾아가게 함 (화면에 적힌 글을 그대로 읽음)
+      let storyIndex = null;
+      function getStoryIndex() {
+        if (storyIndex) return storyIndex;
+        const text = (el) => (el ? el.textContent.trim() : "");
+        const schools = [...document.querySelectorAll("#storySchoolSection .school-card")].map((card) => {
+          const tech = [...card.querySelectorAll(".chip-list li")].map(text);
+          const title = text(card.querySelector(".case-title")), kicker = text(card.querySelector(".case-kicker"));
+          return { target: "storySchoolSection", kicker, title, note: tech.slice(0, 4).join(", "), hay: `${title} ${kicker} ${tech.join(" ")}`.toLowerCase() };
+        });
+        const skills = [...document.querySelectorAll("#storySkillsSection .stack-name, #storySkillsSection .chip-list li")]
+          .flatMap((el) => text(el).split("·").map((t) => t.trim())).filter(Boolean);
+        storyIndex = { schools, skills: [...new Set(skills)] };
+        return storyIndex;
+      }
+      // 기술 목록으로 이어 주는 줄은 맞는 프로젝트가 하나도 없을 때만 보여 줌
+      function findStoryHits(text, projectCount) {
+        const words = searchWords(text);
+        if (!words.length || words[0].length < 2 && !TECH_ALIAS[words[0]]) return [];
+        const { schools, skills } = getStoryIndex();
+        const hits = schools.filter((x) => matchesWords(x.hay, words));
+        const skill = skills.find((x) => words.includes(x.toLowerCase())) || skills.find((x) => matchesWords(x.toLowerCase(), words));
+        if (skill && !hits.length && !projectCount) hits.push({ target: "storySkillsSection", kicker: "소개", title: "다루는 기술과 도구", note: skill });
+        return hits;
+      }
+      function goToStory(targetId) {
+        navigate("story");
+        requestAnimationFrame(() => {
+          const el = document.getElementById(targetId);
+          if (!el) return;
+          el.scrollIntoView({ behavior: "instant", block: "start" });
+          el.focus({ preventScroll: true });
+        });
+      }
+
+      const FEATURED_ORDER = ["wms-sim", "devportal-os", "draftxi", "sejong-apps"];
+      const featuredRank = (p) => { const i = FEATURED_ORDER.indexOf(p.id); return i < 0 ? 99 : i; };
+
       function getFilteredProjects() {
-        const q = state.search.trim().toLowerCase();
-        let list = getAllProjects().filter((p) => {
+        const words = searchWords(state.search);
+        const list = getAllProjects().filter((p) => {
           if (state.category !== "all" && p.category !== state.category) return false;
           if (state.host !== "all" && p.host !== state.host) return false;
-          if (q) {
-            const hay = `${p.title} ${p.summary || ""} ${p.url} ${p.host} ${(p.stack || []).join(" ")} ${getCategoryLabel(p.category)}`.toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
-          return true;
+          return !words.length || matchesWords(projectHay(p), words);
         });
 
-        if (state.sort === "title") {
-          list.sort((a, b) => a.title.localeCompare(b.title, "ko"));
-        }
+        // 기본 순서에서는 대표작 네 개가 맨 앞
+        if (state.sort === "title") list.sort((a, b) => a.title.localeCompare(b.title, "ko"));
+        else list.sort((a, b) => featuredRank(a) - featuredRank(b));
         return list;
       }
 
@@ -5176,6 +5344,23 @@
         document.getElementById("btnViewList").classList.toggle("active", state.viewMode === "list");
         document.getElementById("btnViewList").setAttribute("aria-pressed", String(state.viewMode === "list"));
 
+        const storyHits = findStoryHits(state.search, list.length);
+        const storyHtml = storyHits.map((h) => `
+          <button type="button" class="school-hit" data-story-target="${h.target}">
+            <span class="school-hit-text">
+              <span class="school-hit-kicker">${escapeHtml(h.kicker)}</span>
+              <span class="school-hit-title">${escapeHtml(h.title)}</span>
+              <span class="school-hit-tech">${escapeHtml(h.note)}</span>
+            </span>
+            ${iconSvg("i-arrow-right")}
+          </button>`).join("");
+
+        if (list.length === 0 && storyHits.length) {
+          meta.innerHTML = `소개 탭에서 <strong>${storyHits.length}</strong>개 찾음`;
+          container.innerHTML = storyHtml;
+          return;
+        }
+
         if (list.length === 0) {
           container.innerHTML = `
             <div class="empty-state">
@@ -5189,9 +5374,9 @@
         }
 
         if (state.viewMode === "list") {
-          container.innerHTML = `<div class="projects-list">${list.map(renderProjectRow).join("")}</div>`;
+          container.innerHTML = `<div class="projects-list">${list.map(renderProjectRow).join("")}</div>` + storyHtml;
         } else {
-          container.innerHTML = `<div class="projects-grid">${list.map((p) => renderProjectCard(p)).join("")}</div>`;
+          container.innerHTML = `<div class="projects-grid">${list.map((p) => renderProjectCard(p)).join("")}</div>` + storyHtml;
         }
       }
 
@@ -5212,13 +5397,9 @@
 
       function renderHomeView() {
         renderHeroLauncher();
-        const FEATURED_ORDER = ["wms-sim", "devportal-os", "draftxi", "sejong-apps"];
         const featured = INITIAL_DATA.projects
           .filter((p) => p.featured)
-          .sort((a, b) => {
-            const ia = FEATURED_ORDER.indexOf(a.id), ib = FEATURED_ORDER.indexOf(b.id);
-            return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
-          })
+          .sort((a, b) => featuredRank(a) - featuredRank(b))
           .slice(0, 5);
         document.getElementById("featuredGrid").innerHTML = featured.map((p) => renderShotCard(p)).join("");
 
@@ -5287,6 +5468,21 @@
         if (s && s.layer && s.layer !== "frame" && !isAnyOverlayOpen()) stepBack();
       }
 
+      // 창이 열린 동안에는 뒤 화면을 만질 수 없게 하고, 닫으면 누르던 자리로 초점을 돌려줌
+      const BEHIND = ["#appBar", "#mainContent", "#bottomTabBar", "#btnToTop"].map((q) => document.querySelector(q)).filter(Boolean);
+      let returnFocus = null;
+      function holdBackground(focusEl) {
+        if (!returnFocus) returnFocus = document.activeElement;
+        BEHIND.forEach((el) => { el.inert = true; });
+        if (focusEl) focusEl.focus({ preventScroll: true });
+      }
+      function releaseBackground() {
+        BEHIND.forEach((el) => { el.inert = false; });
+        const el = returnFocus;
+        returnFocus = null;
+        if (el && el.isConnected && el !== document.body && !el.matches("input, select, textarea")) el.focus({ preventScroll: true });
+      }
+
       function hideOverlays() {
         hideReportUI();
         detailSheet.classList.remove("open");
@@ -5297,6 +5493,7 @@
         backdrop.setAttribute("aria-hidden", "true");
         state.activeDetailId = null;
         document.body.style.overflow = "";
+        releaseBackground();
       }
 
       function openDetail(id) {
@@ -5332,6 +5529,10 @@
         const openLink = document.getElementById("detailOpenExternal");
         openLink.href = isSafeUrl(project.url) ? project.url : "#";
         openLink.dataset.openSite = project.id;
+        const codeLink = document.getElementById("detailCodeLink");
+        codeLink.hidden = !project.repo;
+        if (project.repo) codeLink.href = project.repo;
+        document.getElementById("detailFoot").classList.toggle("has-code", !!project.repo);
 
         const tagsHtml = [
           ...(project.stack || []).map((t) => `<span class="meta-chip">${escapeHtml(t)}</span>`),
@@ -5349,6 +5550,7 @@
         detailSheet.classList.add("open");
         detailSheet.setAttribute("aria-hidden", "false");
         document.body.style.overflow = "hidden";
+        holdBackground(document.getElementById("detailCloseBtn"));
       }
 
       /* Command Palette */
@@ -5374,18 +5576,19 @@
           }
         ];
 
-        const projectItems = getAllProjects().map((p) => ({
+        const projectItems = getAllProjects().sort((a, b) => featuredRank(a) - featuredRank(b)).map((p) => ({
           group: "프로젝트",
           label: p.title,
           meta: p.host,
-          sub: p.summary,
+          sub: projectHay(p),
           icon: p.icon || "i-layers",
           run: () => openDetail(p.id)
         }));
 
+        const storyItems = findStoryHits(q, projectItems.filter((x) => matchesWords(`${x.label} ${x.meta} ${x.sub}`.toLowerCase(), searchWords(q))).length).map((h) => ({ group: "소개", label: h.title, meta: h.note, icon: "i-timeline", run: () => goToStory(h.target) }));
         const all = [...projectItems, ...actions];
         state.cmdItems = q
-          ? all.filter((item) => `${item.label} ${item.meta} ${item.sub || ""}`.toLowerCase().includes(q)).slice(0, 18)
+          ? [...storyItems, ...all.filter((item) => matchesWords(`${item.label} ${item.meta} ${item.sub || ""}`.toLowerCase(), searchWords(q)))].slice(0, 18)
           : [...actions.slice(0, 4), ...projectItems.slice(0, 8), ...actions.slice(4)];
         state.cmdIndex = 0;
 
@@ -5428,6 +5631,7 @@
         cmdModal.classList.add("open");
         cmdModal.setAttribute("aria-hidden", "false");
         document.body.style.overflow = "hidden";
+        holdBackground(null);
         setTimeout(() => document.getElementById("cmdInput").focus(), 60);
       }
 
@@ -5523,6 +5727,20 @@
           }
           if (e.target.closest("#reportBackBtn, #reportBottomBack")) {
             closeAllOverlays();
+            return;
+          }
+
+          const copyBtn = e.target.closest("[data-copy]");
+          if (copyBtn) {
+            copyText(copyBtn.dataset.copy).then((ok) => {
+              showToast(ok ? `${copyBtn.dataset.copy} 복사했어요` : "복사하지 못했어요. 길게 눌러 복사해 주세요", ok ? "i-check" : "i-x");
+            });
+            return;
+          }
+
+          const storyHit = e.target.closest("[data-story-target]");
+          if (storyHit) {
+            goToStory(storyHit.dataset.storyTarget);
             return;
           }
 
@@ -5623,6 +5841,9 @@
 
         // App Bar controls
         document.getElementById("btnBack").addEventListener("click", handleBack);
+        if (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) document.getElementById("cmdKbd").textContent = "⌘K";
+        // 글꼴이 늦게 들어와 글자 폭이 바뀌면 메뉴 표시를 다시 맞춤
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateNavUI);
         document.getElementById("btnBrandHome").addEventListener("click", () => navigate("home"));
         document.getElementById("btnOpenCmd").addEventListener("click", openCmdPalette);
         document.getElementById("btnThemeToggle").addEventListener("click", (e) => {
@@ -5643,10 +5864,11 @@
         // Search suggestions: recent + popular
         const suggestBox = document.getElementById("searchSuggest");
         const RECENT_KEY = "mypage.recentSearches";
-        const POPULAR = ["Firebase", "PWA", "시뮬레이션", "교회", "노트", "3D", "축구", "Cloudflare"];
+        const POPULAR = ["Java", "Spring", "Flutter", "React", "Firebase", "PWA", "Three.js", "시뮬레이션", "교회"];
         const countFor = (q) => {
-          q = q.toLowerCase();
-          return getAllProjects().filter((p) => `${p.title} ${p.summary || ""} ${p.url} ${p.host} ${(p.stack || []).join(" ")} ${getCategoryLabel(p.category)}`.toLowerCase().includes(q)).length;
+          const words = searchWords(q);
+          const n = getAllProjects().filter((p) => matchesWords(projectHay(p), words)).length;
+          return n + findStoryHits(q, n).length;
         };
         const readRecent = () => { try { return JSON.parse(localStorage.getItem(RECENT_KEY) || "[]").slice(0, 5); } catch (e) { return []; } };
         const saveRecent = (q) => {
@@ -5660,7 +5882,7 @@
           const recent = readRecent().filter((q) => countFor(q) > 0);
           suggestBox.innerHTML =
             (recent.length ? `<p class="search-suggest-title">최근 검색어<button type="button" class="search-suggest-clear" data-suggest-clear>지우기</button></p><div class="search-suggest-row">${recent.map(chip).join("")}</div>` : "") +
-            `<p class="search-suggest-title">자주 찾는 검색어</p><div class="search-suggest-row">${POPULAR.map((q) => [q, countFor(q)]).filter(([, n]) => n > 0).map(([q, n]) => `<button type="button" class="search-suggest-chip" data-suggest="${escapeHtml(q)}">${escapeHtml(q)} <span class="search-suggest-num">${n}</span></button>`).join("")}</div>`;
+            `<p class="search-suggest-title">추천 검색어</p><div class="search-suggest-row">${POPULAR.map((q) => [q, countFor(q)]).filter(([, n]) => n > 0).map(([q, n]) => `<button type="button" class="search-suggest-chip" data-suggest="${escapeHtml(q)}">${escapeHtml(q)} <span class="search-suggest-num">${n}</span></button>`).join("")}</div>`;
         };
         const toggleSuggest = () => {
           const open = document.activeElement === searchInput && searchInput.value.trim() === "";
@@ -5733,16 +5955,7 @@
         document.getElementById("detailDismissBtn").addEventListener("click", closeAllOverlays);
         document.getElementById("detailCopyUrlBtn").addEventListener("click", async () => {
           const url = document.getElementById("detailUrlText").textContent;
-          try {
-            await navigator.clipboard.writeText(url);
-          } catch {
-            const ta = document.createElement("textarea");
-            ta.value = url;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand("copy");
-            ta.remove();
-          }
+          await copyText(url);
           document.getElementById("detailCopyIcon").innerHTML = `<use href="#i-check"/>`;
           document.getElementById("detailCopyLabel").textContent = "복사됨";
           showToast("URL을 클립보드에 복사했습니다", "i-check");
