@@ -2863,13 +2863,16 @@
     .detail-code-btn { flex: 0 0 auto; }
     .detail-code-btn[hidden] { display: none; }
     @media (max-width: 480px) {
-      .contact-row { grid-template-columns: 84px minmax(0, 1fr); }
+      .contact-row { grid-template-columns: 72px minmax(0, 1fr); }
+      .contact-row dt { word-break: keep-all; }
+      .copy-btn { width: 40px; padding: 0; justify-content: center; }
+      .copy-btn span { display: none; }
       .sheet-foot { gap: 8px; }
       .sheet-foot.has-code #detailDismissBtn { display: none; }
     }
-    @media (max-width: 360px) {
-      .copy-btn { width: 36px; padding: 0; justify-content: center; }
-      .copy-btn span { display: none; }
+    @media (max-width: 340px) {
+      .contact-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+      .contact-row-copy dt { line-height: inherit; }
     }
     .school-hit {
       display: flex; align-items: center; gap: 12px; width: 100%; margin: 0; padding: 16px 18px;
