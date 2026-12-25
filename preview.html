@@ -889,7 +889,7 @@
        ============================================================ */
     .projects-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 12px;
     }
 
@@ -2515,6 +2515,7 @@
       color: var(--accent-text);
     }
     .card-meta {
+      flex-wrap: wrap; /* 좁은 폰에서는 배포처가 아랫줄로 */
       padding-top: 0;
       border-top: none;
       font-size: var(--fs-caption);
