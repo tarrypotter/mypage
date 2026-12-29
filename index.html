@@ -178,8 +178,10 @@
       color: var(--ink-primary);
       line-height: 1.55;
       letter-spacing: -0.011em;
+      min-height: 100vh;
       min-height: 100dvh;
       overflow-x: hidden;
+      overflow-x: clip; /* hidden이면 body가 따로 스크롤 상자가 되어 아이폰에서 고정 메뉴 계산이 꼬일 수 있음 */
       touch-action: manipulation;
       padding-top: calc(var(--appbar-h) + var(--safe-top));
       padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 16px);
@@ -3357,6 +3359,10 @@
     @keyframes viewFwd { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
     @keyframes viewBack { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
     .detail-sheet { transition: transform .42s cubic-bezier(.32, .72, 0, 1), opacity .25s, visibility 0s linear .42s; }
+
+    /* 아이폰에서 키보드가 닫힌 뒤 화면이 밀린 채 남았을 때: 밀린 만큼 고정 메뉴를 제자리로 (settleViewport) */
+    .vv-stuck .app-bar, .vv-stuck .overlay-backdrop, .vv-stuck .tab-bar, .vv-stuck .to-top, .vv-stuck .toast-stack, .vv-stuck .offline-bar,
+    .vv-stuck .app-frame, .vv-stuck .report-viewer, .vv-stuck .detail-sheet, .vv-stuck .dialog-modal { translate: 0 var(--vv-top, 0px); }
   </style>
 </head>
 <body>
@@ -4850,7 +4856,7 @@
         const backBtn = document.getElementById("btnBack");
         if (backBtn) {
           const canBack = canGoBack();
-          backBtn.disabled = !canBack && window.scrollY < 40;
+          backBtn.disabled = !canBack && pageY() < 40;
           backBtn.title = canBack ? "이전 화면으로 이동" : "맨 위로 이동";
         }
 
@@ -4876,13 +4882,108 @@
       let pos = 0;
       let backTimer = null;
 
+      /* ── 고정 메뉴가 화면 바닥에서 떨어지지 않게 ──
+         아이폰은 키보드가 닫힐 때(특히 안에서 연 프로젝트에서 글을 쓰다 닫을 때) 화면을 올려 둔 만큼을 되돌리지 않아
+         위·아래 고정 메뉴가 그만큼 떠 있을 수 있음. 세 가지로 막음
+         1) 글 쓰는 창이 열린 동안 뒤 화면을 고정해 함께 밀리지 않게 함 (lockPage)
+         2) 창이나 키보드가 닫히면 스크롤을 한 번 다시 맞춤
+         3) 그래도 밀려 있으면 밀린 만큼 메뉴를 옮김 (.vv-stuck) */
+      let lockedY = null;
+
+      function pageY() {
+        return lockedY === null ? window.scrollY : lockedY;
+      }
+
+      function lockPage() {
+        if (lockedY !== null || !(IS_APP || IS_TOUCH)) return;
+        const main = document.getElementById("mainContent");
+        const top = main.getBoundingClientRect().top;
+        lockedY = Math.max(0, window.scrollY);
+        Object.assign(main.style, { position: "fixed", top: `${top}px`, left: "0", right: "0" });
+        document.body.style.minHeight = "0";
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+
+      function unlockPage() {
+        if (lockedY === null) return;
+        const y = lockedY;
+        const main = document.getElementById("mainContent");
+        lockedY = null;
+        Object.assign(main.style, { position: "", top: "", left: "", right: "" });
+        document.body.style.minHeight = "";
+        window.scrollTo({ top: y, behavior: "instant" });
+        settleSoon();
+      }
+
+      // 키보드가 올라와 있는지. 안에서 연 프로젝트의 글 칸은 볼 수 없으니 화면 높이로 앎
+      function isTyping() {
+        const el = document.activeElement;
+        const vv = window.visualViewport;
+        if (!el || !vv || !(el.isContentEditable || el.matches("input, textarea, iframe"))) return false;
+        return vv.height * vv.scale < Math.max(window.innerHeight, document.documentElement.clientHeight) - 120;
+      }
+
+      function viewportShift() {
+        const vv = window.visualViewport;
+        return !vv || vv.scale > 1.01 || isTyping() ? 0 : Math.max(0, Math.round(vv.offsetTop));
+      }
+
+      function markShift(px) {
+        const root = document.documentElement;
+        root.classList.toggle("vv-stuck", px > 1);
+        if (px > 1) root.style.setProperty("--vv-top", `${px}px`);
+        else root.style.removeProperty("--vv-top");
+      }
+
+      let touchedAt = 0; // 손을 대고 있으면 마지막으로 닿은 때, 떼면 0
+      let movedAt = 0;
+      const touching = () => Date.now() - touchedAt < 1500;
+      let settleTimer = null;
+
+      function settleSoon(ms = 350) {
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(settleViewport, ms);
+      }
+
+      // 눈에 띄지 않게 1px 움직였다 돌아와 화면 위치를 다시 계산하게 함
+      function settleViewport() {
+        if (!(IS_APP || IS_TOUCH) || document.hidden || isTyping()) return;
+        if (touching() || Date.now() - movedAt < 200) { settleSoon(); return; } // 움직이는 중에는 끼어들지 않음
+        const y = window.scrollY;
+        window.scrollTo({ top: y > 0 ? y - 1 : 1, behavior: "instant" });
+        requestAnimationFrame(() => {
+          if (Math.abs(window.scrollY - y) <= 1) window.scrollTo({ top: y, behavior: "instant" });
+          setTimeout(() => { if (!touching()) markShift(viewportShift()); }, 120);
+        });
+      }
+
+      function watchViewport() {
+        if (!(IS_APP || IS_TOUCH)) return;
+        ["touchstart", "touchmove"].forEach((n) => document.addEventListener(n, () => { touchedAt = Date.now(); }, { passive: true }));
+        ["touchend", "touchcancel"].forEach((n) => document.addEventListener(n, (e) => { if (!e.touches.length) touchedAt = 0; }, { passive: true }));
+        window.addEventListener("scroll", () => { movedAt = Date.now(); }, { passive: true });
+        document.addEventListener("focusout", () => settleSoon());
+        window.addEventListener("pageshow", () => settleSoon());
+        window.addEventListener("orientationchange", () => settleSoon(600));
+        document.addEventListener("visibilitychange", () => { if (!document.hidden) settleSoon(); });
+        const vv = window.visualViewport;
+        if (!vv) return;
+        const check = () => {
+          const shift = viewportShift();
+          if (document.documentElement.classList.contains("vv-stuck")) markShift(shift);
+          else if (shift > 1) settleSoon();
+        };
+        vv.addEventListener("resize", check);
+        vv.addEventListener("scroll", check);
+      }
+
       function curEntry() {
         return history.state && history.state.mp ? history.state : null;
       }
 
       function rememberScroll() {
         const s = curEntry();
-        if (s && !s.layer) history.replaceState({ ...s, y: window.scrollY }, "");
+        if (s && !s.layer) history.replaceState({ ...s, y: pageY() }, "");
       }
 
       function pushEntry(layer, id, extra) {
@@ -4890,7 +4991,7 @@
         // 창에서 다른 화면으로 바로 넘어가면 그 칸을 바꿔 씁니다. 상세 창 위에 연 프로젝트만 한 칸 더 쌓습니다.
         const swap = !!s.layer && layer !== "frame";
         if (!swap) rememberScroll();
-        const next = { mp: 1, i: swap ? s.i : s.i + 1, view: state.view, layer: layer || null, id: id || null, y: layer ? window.scrollY : 0, ...extra };
+        const next = { mp: 1, i: swap ? s.i : s.i + 1, view: state.view, layer: layer || null, id: id || null, y: layer ? pageY() : 0, ...extra };
         history[swap ? "replaceState" : "pushState"](next, "", layer ? undefined : `#${state.view}`);
         pos = next.i;
       }
@@ -4917,6 +5018,7 @@
 
       function applyEntry(s) {
         pos = s.i;
+        if (s.layer !== "frame" && s.layer !== "cmd") unlockPage();
         const view = VIEWS.includes(s.view) ? s.view : "home";
         if (view !== state.view) showView(view, s.y);
         else updateNavUI();
@@ -4947,7 +5049,7 @@
           hideOverlays();
           pos += 1;
           if (VIEWS.includes(h) && h !== state.view) showView(h, 0);
-          history.replaceState({ mp: 1, i: pos, view: state.view, layer: null, id: null, y: window.scrollY }, "");
+          history.replaceState({ mp: 1, i: pos, view: state.view, layer: null, id: null, y: pageY() }, "");
           updateNavUI();
           return;
         }
@@ -5137,6 +5239,7 @@
 
         document.body.appendChild(el);
         document.body.style.overflow = "hidden";
+        lockPage();
         frame = { el, t, backKey, len: history.length };
         el.getBoundingClientRect();
         el.classList.add("on");
@@ -5148,11 +5251,14 @@
         if (!frame) return;
         const el = frame.el;
         frame = null;
+        const box = el.querySelector("iframe");
         try {
-          const doc = el.querySelector("iframe").contentDocument;
+          const doc = box.contentDocument;
           if (doc && doc.activeElement && doc.activeElement.blur) doc.activeElement.blur();
         } catch (e) {}
+        box.blur(); // 다른 주소의 앱에서 글을 쓰던 중이어도 키보드를 먼저 닫음
         el.classList.remove("on");
+        unlockPage();
         if (!detailSheet.classList.contains("open")) document.body.style.overflow = "";
         if (now) el.remove();
         else setTimeout(() => el.remove(), 1200);
@@ -5530,6 +5636,7 @@
         backdrop.setAttribute("aria-hidden", "true");
         state.activeDetailId = null;
         document.body.style.overflow = "";
+        if (!frame) unlockPage();
         releaseBackground();
       }
 
@@ -5669,6 +5776,7 @@
         cmdModal.setAttribute("aria-hidden", "false");
         document.body.style.overflow = "hidden";
         holdBackground(null);
+        lockPage();
         setTimeout(() => document.getElementById("cmdInput").focus(), 60);
       }
 
@@ -5676,7 +5784,7 @@
          11. JSON BACKUP / RESTORE / RESET
          ============================================================ */
       function updateScrollEffects() {
-        const y = window.scrollY;
+        const y = pageY();
         const appBar = document.getElementById("appBar");
         appBar.classList.toggle("scrolled", y > 12);
 
@@ -5741,6 +5849,7 @@
          ============================================================ */
       function bindEvents() {
         window.addEventListener("scroll", updateScrollEffects, { passive: true });
+        watchViewport();
         window.addEventListener("resize", () => {
           placeTabPill();
           const desktopNav = document.getElementById("desktopNav");
