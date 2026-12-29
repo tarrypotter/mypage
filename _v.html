@@ -1,0 +1,22 @@
+<!DOCTYPE html><meta charset=utf-8><body style="margin:0;font:11px monospace"><div id=box style="position:absolute;right:0;top:0;width:480px;height:600px;overflow:hidden"></div><pre id=o style="width:55vw;white-space:pre-wrap;margin:4px"></pre><script>
+const w=ms=>new Promise(r=>setTimeout(r,ms));const o=document.getElementById('o'),box=document.getElementById('box');let fails=0;
+const only=new URLSearchParams(location.search).get('s');const mode=new URLSearchParams(location.search).get('m')||'as-app&';
+const S=only?only.split(',').map(x=>x.split('x').map(Number)):[[393,852],[320,568],[852,393],[744,1133],[1024,768]];
+(async()=>{for(const [W,H] of S){const f=document.createElement('iframe');f.width=W;f.height=H;const k=Math.min(470/W,590/H,1);f.style.cssText='border:1px solid red;transform-origin:0 0;transform:scale('+k+')';box.innerHTML='';f.src='_p.html?'+mode+'fakevv';box.append(f);await new Promise(r=>f.onload=r);await w(900);
+const win=f.contentWindow,d=f.contentDocument,$=q=>d.querySelector(q),vv=win.visualViewport;const R=q=>$(q).getBoundingClientRect();const big=win.getComputedStyle($('.tab-bar')).display==='none';
+const L=[];const t=(n,c,x='')=>{if(!c)fails++;L.push((c?'ok ':'FAIL ')+n+(c?'':' '+x))};
+const bars=(n,sh=0)=>{t(n+' appbar',Math.abs(R('.app-bar').top-sh)<1,R('.app-bar').top);if(!big)t(n+' tabbar',Math.abs(R('.tab-bar').bottom-H-sh)<1,R('.tab-bar').bottom);t(n+' noX',d.documentElement.scrollWidth<=W,d.documentElement.scrollWidth)};
+const end=()=>win.scrollTo({top:1e6,behavior:'instant'});
+for(const v of ['home','story','projects']){$(big?'.desktop-nav-btn[data-nav='+v+']':'.tab-btn[data-nav='+v+']').click();await w(450);bars(v+' top');end();await w(200);bars(v+' end');if(!big)t(v+' footer above bar',R('.site-footer').bottom<=R('.tab-bar').top+1,R('.site-footer').bottom)}
+await w(600);const y0=win.scrollY,m0=R('#mainContent').top;const links=[...d.querySelectorAll('[data-view=projects] a[data-open-site]')];
+for(const how of ['bar','back']){links[links.length-1].click();await w(250);t(how+' behind same place',Math.abs(R('#mainContent').top-m0)<1.5,R('#mainContent').top+' vs '+m0);t(how+' locked',d.documentElement.scrollHeight<=H+1,d.documentElement.scrollHeight);t(how+' frame full',Math.abs(R('.app-frame.on').height-H)<1);await w(900);
+ $('.app-frame.on iframe').focus();vv.kb=300;vv.offsetTop=282;vv.dispatchEvent(new Event('resize'));await w(700);t(how+' kb up: no shift',!d.documentElement.classList.contains('vv-stuck'));
+ if(how==='bar')$('.app-frame.on .app-frame-back').click();else win.history.back();await w(60);vv.kb=0;vv.dispatchEvent(new Event('resize'));await w(1500);
+ t(how+' y back',Math.abs(win.scrollY-y0)<=1,win.scrollY+' vs '+y0);bars(how+' stuck282 corrected',282);vv.offsetTop=0;vv.dispatchEvent(new Event('scroll'));await w(500);bars(how+' recovered');t(how+' class off',!d.documentElement.classList.contains('vv-stuck'));t(how+' focus not frame',d.activeElement.tagName!=='IFRAME',d.activeElement.tagName)}
+$('#btnOpenCmd').click();await w(400);t('cmd behind same',Math.abs(R('#mainContent').top-m0)<1.5,R('#mainContent').top);t('cmd input focus',d.activeElement.id==='cmdInput'||!d.hasFocus());win.history.back();await w(900);t('cmd close y',Math.abs(win.scrollY-y0)<=1,win.scrollY);bars('cmd closed');
+$('#btnOpenCmd').click();await w(300);const i=$('#cmdInput');i.value='연락처';i.dispatchEvent(new win.Event('input'));$('#cmdList [data-cmd-idx]').click();await w(1800);t('contact jump',$('.view-panel.active').dataset.view==='home'&&R('#contact').top<H,R('#contact').top);bars('contact');
+win.history.back();await w(900);t('back to projects y',$('.view-panel.active').dataset.view==='projects'&&Math.abs(win.scrollY-y0)<=2,win.scrollY+' '+$('.view-panel.active').dataset.view);
+const inp=$('#projectSearchInput');win.scrollTo({top:0,behavior:'instant'});inp.focus();vv.kb=300;vv.offsetTop=120;vv.dispatchEvent(new Event('resize'));await w(500);t('search typing no shift',!d.documentElement.classList.contains('vv-stuck'));inp.blur();vv.kb=0;vv.dispatchEvent(new Event('resize'));await w(1200);bars('search stuck120',120);vv.offsetTop=0;vv.dispatchEvent(new Event('scroll'));await w(300);bars('search recovered');
+o.textContent+=W+'x'+H+' : '+L.filter(x=>x[0]==='o').length+' ok'+L.filter(x=>x[0]==='F').map(x=>'\n  '+x).join('')+'\n'}
+o.textContent+='DONE fails='+fails})().catch(e=>{o.textContent+='ERR '+e.stack});
+</script>
